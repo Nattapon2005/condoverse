@@ -1,0 +1,123 @@
+/* Shared residence UI. Every selector excludes the original Earth landing page,
+   including when route styles remain loaded after client-side navigation. */
+html body:not(:has(.earth-page)) {
+  --background:#09071f; --surface:#17132f; --surface-secondary:#221b3e;
+  --ink:#f4f1ff; --muted:#b1a8c6; --accent:#e952d4; --warm:#baa5dc;
+  --glass:#9282b8; --line:#bfa5e329; --tech-ice:#50d3e2;
+  --available:#6ddbb4; --reserved:#d1a0ff; --sold:#f0aaaf;
+  color:var(--ink); color-scheme:dark;
+  background:radial-gradient(ellipse at 90% 0%,#21467832,transparent 45%),radial-gradient(ellipse at 0% 10%,#5d235139,transparent 40%),var(--background);
+}
+html body:not(:has(.earth-page)) :is(.site-header,.viewer-header) { background:#100c27e8; border-color:var(--line); backdrop-filter:blur(16px); }
+html body:not(:has(.earth-page)) .site-header .brand { color:#ee75de; letter-spacing:.2em; text-shadow:none; }
+html body:not(:has(.earth-page)) .site-header nav a { color:#c9bfdc; }
+html body:not(:has(.earth-page)) .site-header nav a:hover { color:#f797e8; text-shadow:none; }
+html body:not(:has(.earth-page)) .footer { background:#0c0922; border-color:var(--line); color:var(--muted); gap:20px; }
+html body:not(:has(.earth-page)) :is(.eyebrow,.fx-kicker) { color:#b4a2d8; }
+html body:not(:has(.earth-page)) :is(.project-title h1,.room-heading h1,.booking-heading h1,.auth-form h2,.condo-submission-page h1,.system-state h1) { font-family:inherit; font-weight:600; letter-spacing:-.045em; }
+html body:not(:has(.earth-page)) :is(.panel,.booking-summary,.booking-card,.saved-card,.project-card,.condo-form,.condo-login,.submission-card,.residence-summary,.insight-card,.property-facts,.project-location,.bulk-panel,.record-dialog,.confirm-dialog,.dialog-header,.upload-panel,.mapping-guide,.location-result,.fx-dossier,.fx-tour-dossier,.fx-fact,.project-location-map,.project-map-unavailable,.scene-recovery-content,.model-loading,.viewer-sidebar,.selected-room) {
+  background:linear-gradient(145deg,#1c1737,#13112a); color:var(--ink); border-color:var(--line); border-radius:16px; box-shadow:inset 0 1px 0 #e2caff05,0 12px 35px #00000012;
+}
+html body:not(:has(.earth-page)) :is(.btn,.fx-button,.auth-experience .auth-submit,.collection-filters > .btn,.project-map-actions .project-map-directions) {
+  background:linear-gradient(110deg,#b72bde,#e115ad); border-color:#ea60d44d; color:#fff; border-radius:10px; box-shadow:0 7px 24px #b520af14; font-weight:600;
+}
+html body:not(:has(.earth-page)) :is(.btn,.fx-button,.auth-experience .auth-submit,.collection-filters > .btn,.project-map-actions .project-map-directions):hover { background:linear-gradient(110deg,#c347e6,#ec39bc); color:#fff; border-color:#f48de26b; }
+html body:not(:has(.earth-page)) :is(.btn.light,.btn.outline,.icon-btn,.fx-photo-close,.fx-photo-viewer-prev,.fx-photo-viewer-next,.project-map-actions a:not(.project-map-directions)) { background:#28203f; color:#e7dcf5; border-color:#b498d33b; box-shadow:none; }
+html body:not(:has(.earth-page)) :is(.btn.light,.btn.outline,.fx-photo-close,.fx-photo-viewer-prev,.fx-photo-viewer-next,.project-map-actions a:not(.project-map-directions)) { border-radius:10px; }
+html body:not(:has(.earth-page)) .icon-btn { border-radius:50%; }
+html body:not(:has(.earth-page)) :is(.btn.light,.btn.outline,.icon-btn):hover { background:#3b2952; border-color:#b990d9; color:white; }
+html body:not(:has(.earth-page)) :is(input,select,textarea,.auth-experience input) { background:#100d25; color:var(--ink); border-color:#a18cbd55; border-radius:10px; accent-color:#cb54dd; box-shadow:none; }
+html body:not(:has(.earth-page)) option { background:#201734; color:#f4f1ff; }
+html body:not(:has(.earth-page)) :is(input,textarea)::placeholder { color:#9d91b2; opacity:1; }
+html body:not(:has(.earth-page)) :is(input,select,textarea,.auth-experience input):focus { background:#1a1230; color:white; border-color:#a292ef; outline:2px solid #a292ef; outline-offset:2px; box-shadow:0 0 0 4px #a292ef10; }
+html body:not(:has(.earth-page)) :is(a,button,input,select,textarea,[tabindex]):focus-visible { outline:2px solid #60d5e6; outline-offset:4px; }
+html body:not(:has(.earth-page)) :is(.text-button,.auth-switch a) { color:#ef93e5; text-underline-offset:4px; }
+html body:not(:has(.earth-page)) :is(.notice,.mapping-note) { background:#37294c; color:#eee2ff; border:1px solid #b79add55; border-radius:12px; }
+html body:not(:has(.earth-page)) .error-box { background:#3c1c33; color:#ffc6d6; border-color:#de729b66; border-radius:12px; }
+html body:not(:has(.earth-page)) .badge { border-radius:20px; padding:5px 11px; }
+html body:not(:has(.earth-page)) .badge.PENDING { background:#bc8a361f; color:#f1ce86; }
+html body:not(:has(.earth-page)) .badge.RESERVED { background:#a776e82a; color:#d8b8ff; }
+html body:not(:has(.earth-page)) .badge.REJECTED { background:#c4486824; color:#ffa6bb; }
+/* Authentication keeps its image, form structure and password controls. */
+html body:not(:has(.earth-page)) .auth-page.auth-experience { background:#0c0922; }
+html body:not(:has(.earth-page)) .auth-experience .auth-panel { background:radial-gradient(ellipse at top right,#53316c55,transparent 60%),#0e0b26; }
+html body:not(:has(.earth-page)) .auth-experience .auth-form { background:linear-gradient(145deg,#211735ee,#15112cee); border-color:#c5a0e739; box-shadow:0 28px 80px #0003; }
+html body:not(:has(.earth-page)) .auth-experience .auth-visual::after { background:linear-gradient(180deg,#170e3533,transparent 20%,#28124999 65%,#100825f2); }
+html body:not(:has(.earth-page)) .auth-experience .auth-visual h1 { font-family:inherit; font-weight:600; }
+html body:not(:has(.earth-page)) :is(.auth-emblem,.auth-story-marker) { background:#38214c88; color:#e4b5f9; border-color:#d9a7ed44; }
+html body:not(:has(.earth-page)) :is(.auth-form .eyebrow,.auth-story .eyebrow,.auth-benefits svg) { color:#caabf2; }
+html body:not(:has(.earth-page)) :is(.auth-back,.auth-input-icon,.auth-experience .auth-form > .muted,.auth-experience .auth-switch,.auth-experience .auth-footnote) { color:#b8abc9; }
+/* Room detail and booking surfaces. */
+html body:not(:has(.earth-page)) .room-heading { padding:26px 0; border-bottom:1px solid var(--line); }
+html body:not(:has(.earth-page)) .room-overview { gap:30px; }
+html body:not(:has(.earth-page)) .room-overview > aside { background:linear-gradient(145deg,#201637,#131029); border:1px solid var(--line); padding:28px; border-radius:20px; }
+html body:not(:has(.earth-page)) .room-overview > aside h2 { font-size:clamp(1.7rem,2.5vw,2.5rem); }
+html body:not(:has(.earth-page)) .room-preview { border:1px solid var(--line); border-radius:20px; overflow:hidden; background:#100e25; }
+html body:not(:has(.earth-page)) .room-specs { gap:20px; padding:20px 0; }
+html body:not(:has(.earth-page)) .room-specs strong { color:#b8b3ff; }
+html body:not(:has(.earth-page)) .property-facts h2 { font-size:1.2rem; }
+html body:not(:has(.earth-page)) .booking-heading { max-width:900px; padding-top:30px; }
+html body:not(:has(.earth-page)) .booking-heading h1 { font-size:clamp(2rem,4vw,3.8rem); }
+html body:not(:has(.earth-page)) .booking-grid { gap:28px; max-width:none; }
+html body:not(:has(.earth-page)) .booking-summary { align-self:start; overflow:hidden; }
+html body:not(:has(.earth-page)) .booking-summary h2 { font-size:1.7rem; }
+html body:not(:has(.earth-page)) .summary-price { flex-wrap:wrap; border-color:var(--line); }
+html body:not(:has(.earth-page)) .summary-price strong { color:#ef9cde; }
+html body:not(:has(.earth-page)) .fine-print { color:#ada0c1; background:#ffffff04; border-radius:8px; padding:10px; }
+/* Submission form and review history. */
+html body:not(:has(.earth-page)) .condo-submission-page { max-width:1120px; padding-top:50px; }
+html body:not(:has(.earth-page)) .condo-submission-page h1 { font-size:clamp(2rem,4vw,3.6rem); }
+html body:not(:has(.earth-page)) .condo-form { border-top:2px solid #b75bd9; }
+html body:not(:has(.earth-page)) .condo-form .location-search { background:#100d25; border-color:var(--line); border-radius:12px; }
+html body:not(:has(.earth-page)) .condo-history article { background:#1a142e; padding:20px; border:1px solid var(--line); border-radius:12px; margin-bottom:12px; }
+html body:not(:has(.earth-page)) .condo-history article > span { color:#d4b3ee; font-size:.8rem; }
+html body:not(:has(.earth-page)) .condo-history article small { color:var(--muted); }
+/* Project presentation and 3D DOM controls; canvas, camera and lighting untouched. */
+html body:not(:has(.earth-page)) :is(.fx-project,.fx-viewer) { --fx-ice:#6ddce4; --fx-gold:#d3a0ef; --fx-muted:#b0a5c3; --fx-line:#c5a5e529; background:#09071f; color:var(--ink); }
+html body:not(:has(.earth-page)) .fx-project em { color:#7bd8e5; }
+html body:not(:has(.earth-page)) :is(.fx-story-stage,.fx-photo-ring.fx-coverflow,.fx-photo-dialog.fx-photo-dialog) { background:#100d26; border-color:var(--line); }
+html body:not(:has(.earth-page)) .fx-facts { background:var(--line); border-color:var(--line); }
+html body:not(:has(.earth-page)) :is(.fx-coverflow-floor,.fx-coverflow-card) { border-color:#b8a0dd44; }
+html body:not(:has(.earth-page)) :is(.fx-photo-viewer-stage,.fx-chapter-tabs button[aria-selected=true]) { background:#a78ada12; }
+html body:not(:has(.earth-page)) :is(.fx-fact dt,.fx-coverflow-meta,.fx-coverflow-category,.project-map-footer p,.project-map-footer small,.residence-card-footer small,.residence-scroll-hint) { color:#b8accb; }
+html body:not(:has(.earth-page)) :is(.viewer-page,.fx-empty-viewer,.fx-photo-thumbnails) { background:#0d0a23; }
+html body:not(:has(.earth-page)) .viewer-sidebar { border-radius:0; }
+html body:not(:has(.earth-page)) :is(.viewer-title,.room-view-info,.viewer-stage-bottom > .row,.room-toolbar,.hotspot,.walk-help,.walk-pad button,.panorama-scenes select,.transition-label) { background:#18112de8; color:#f3eaff; border-color:#ceb4f03b; border-radius:12px; box-shadow:0 8px 30px #0002; backdrop-filter:blur(14px); }
+html body:not(:has(.earth-page)) .fx-viewer .residence-sidebar .room-option.active { background:#46295a; border-color:#c899ec66; box-shadow:inset 3px 0 #bd8dea; }
+html body:not(:has(.earth-page)) :is(.room-toolbar button.active,.residence-view-switch .btn.light[aria-pressed=true]) { background:#7850ad; color:white; border-color:#bc92df; }
+html body:not(:has(.earth-page)) .residence-card-details span { background:#b195d90b; color:#bfb1d3; border-color:var(--line); }
+html body:not(:has(.earth-page)) :is(.record-dialog,.fx-photo-dialog)::backdrop { background:#07031bd9; backdrop-filter:blur(8px); }
+html body:not(:has(.earth-page)) .confirm-backdrop { background:#07031bd9; backdrop-filter:blur(8px); }
+/* Data-heavy admin and account retain their existing layout and quieter surfaces. */
+html body:not(:has(.earth-page)) .fx-viewer.viewer-page { background:#0c0922; }
+html body:not(:has(.earth-page)) .fx-viewer .viewer-header { background:#130e29f5; border-color:#b79add29; }
+html body:not(:has(.earth-page)) .fx-viewer .residence-sidebar { background:#19132e; border-color:#b89bd630; scrollbar-color:#71588c #19132e; }
+html body:not(:has(.earth-page)) .fx-viewer .residence-sidebar :is(.room-option,.floor-option,.selected-room) { background:#251b3a; border-color:#b69bd42e; }
+html body:not(:has(.earth-page)) .fx-viewer .residence-sidebar :is(.room-option,.floor-option):hover { background:#38264e; border-color:#a97cd5; }
+html body:not(:has(.earth-page)) :is(.building-select-trigger,.building-select-menu,.residence-view-switch) { background:#241a38; border-color:#a98bc63f; color:#f2eafa; }
+html body:not(:has(.earth-page)) .building-select-trigger[aria-expanded=true] { background:#38234f; border-color:#ac8add; }
+html body:not(:has(.earth-page)) .building-select-menu li:is([data-active=true],[aria-selected=true]) { background:#4b2f62; border-color:#b99bdd40; }
+html body:not(:has(.earth-page)) :is(.building-select-check,.building-select-icon,.building-select-trigger[aria-expanded=true] .building-select-chevron) { color:#c9a3ee; }
+html body:not(:has(.earth-page)) .admin-layout.admin-layout { --background:#101027; --surface:#201d38; --surface-secondary:#302742; --accent:#c19af3; --line:#c2a4e326; }
+html body:not(:has(.earth-page)) .resident-workspace.resident-workspace { --accent:#d2a2f4; --line:#b8a2da29; }
+html body:not(:has(.earth-page)) .admin-layout :is(.admin-table,.bulk-panel,.submission-card,.upload-panel,.mapping-guide) { background:#211d38; border-color:var(--line); }
+html body:not(:has(.earth-page)) .admin-layout table th { background:#302743; color:#c9bbdf; }
+html body:not(:has(.earth-page)) .admin-layout tbody tr:hover { background:#b899e50b; }
+html body:not(:has(.earth-page)) .admin-layout .btn:not(.light) { background:linear-gradient(110deg,#8461c7,#b346b6); border-color:#ba8cdd55; color:white; }
+html body:not(:has(.earth-page)) .admin-layout .btn.light { background:#33283f; border-color:#bca1d33b; color:#e9dcf9; }
+html body:not(:has(.earth-page)) :is(.status-meter progress,.model-loading progress) { accent-color:#a47cde; }
+/* Empty and error routes are part of the same visual system. */
+html body:not(:has(.earth-page)) .system-state { min-height:85svh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:15px; }
+html body:not(:has(.earth-page)) .system-state::before { content:'◇'; display:grid; place-items:center; width:100px; height:100px; border:1px solid #ae7cdb60; border-radius:28px; font-size:65px; color:#ce90f0; background:radial-gradient(at top right,#772c9144,#211339); margin-bottom:15px; }
+html body:not(:has(.earth-page)) .system-state h1 { font-size:clamp(2rem,4vw,4rem); margin:0; }
+html body:not(:has(.earth-page)) .system-state > p { max-width:480px; }
+html body:not(:has(.earth-page)) .loading { color:#d0bde7; background:radial-gradient(ellipse,#35244e55,transparent 60%),#09071f; }
+@media(max-width:700px) {
+  html body:not(:has(.earth-page)) .footer { flex-wrap:wrap; padding-block:28px; }
+  html body:not(:has(.earth-page)) :is(.room-overview > aside,.booking-grid .panel,.property-facts) { padding:22px; }
+  html body:not(:has(.earth-page)) .booking-grid { gap:22px; }
+  html body:not(:has(.earth-page)) .room-heading { flex-wrap:wrap; gap:20px; }
+  html body:not(:has(.earth-page)) .system-state .row { flex-wrap:wrap; justify-content:center; }
+  html body:not(:has(.earth-page)) .condo-submission-page { padding-top:32px; }
+}
+@media(prefers-reduced-motion:reduce) { html body:not(:has(.earth-page)) :is(.btn,.icon-btn,.fx-button,.auth-submit) { transition:none; transform:none; } }

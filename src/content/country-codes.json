@@ -1,0 +1,1247 @@
+[
+  {
+    "code": "AD",
+    "th": "อันดอร์รา",
+    "en": "Andorra"
+  },
+  {
+    "code": "AE",
+    "th": "สหรัฐอาหรับเอมิเรตส์",
+    "en": "United Arab Emirates"
+  },
+  {
+    "code": "AF",
+    "th": "อัฟกานิสถาน",
+    "en": "Afghanistan"
+  },
+  {
+    "code": "AG",
+    "th": "แอนติกาและบาร์บูดา",
+    "en": "Antigua & Barbuda"
+  },
+  {
+    "code": "AI",
+    "th": "แองกวิลลา",
+    "en": "Anguilla"
+  },
+  {
+    "code": "AL",
+    "th": "แอลเบเนีย",
+    "en": "Albania"
+  },
+  {
+    "code": "AM",
+    "th": "อาร์เมเนีย",
+    "en": "Armenia"
+  },
+  {
+    "code": "AO",
+    "th": "แองโกลา",
+    "en": "Angola"
+  },
+  {
+    "code": "AQ",
+    "th": "แอนตาร์กติกา",
+    "en": "Antarctica"
+  },
+  {
+    "code": "AR",
+    "th": "อาร์เจนตินา",
+    "en": "Argentina"
+  },
+  {
+    "code": "AS",
+    "th": "อเมริกันซามัว",
+    "en": "American Samoa"
+  },
+  {
+    "code": "AT",
+    "th": "ออสเตรีย",
+    "en": "Austria"
+  },
+  {
+    "code": "AU",
+    "th": "ออสเตรเลีย",
+    "en": "Australia"
+  },
+  {
+    "code": "AW",
+    "th": "อารูบา",
+    "en": "Aruba"
+  },
+  {
+    "code": "AX",
+    "th": "หมู่เกาะโอลันด์",
+    "en": "Åland Islands"
+  },
+  {
+    "code": "AZ",
+    "th": "อาเซอร์ไบจาน",
+    "en": "Azerbaijan"
+  },
+  {
+    "code": "BA",
+    "th": "บอสเนียและเฮอร์เซโกวีนา",
+    "en": "Bosnia & Herzegovina"
+  },
+  {
+    "code": "BB",
+    "th": "บาร์เบโดส",
+    "en": "Barbados"
+  },
+  {
+    "code": "BD",
+    "th": "บังกลาเทศ",
+    "en": "Bangladesh"
+  },
+  {
+    "code": "BE",
+    "th": "เบลเยียม",
+    "en": "Belgium"
+  },
+  {
+    "code": "BF",
+    "th": "บูร์กินาฟาโซ",
+    "en": "Burkina Faso"
+  },
+  {
+    "code": "BG",
+    "th": "บัลแกเรีย",
+    "en": "Bulgaria"
+  },
+  {
+    "code": "BH",
+    "th": "บาห์เรน",
+    "en": "Bahrain"
+  },
+  {
+    "code": "BI",
+    "th": "บุรุนดี",
+    "en": "Burundi"
+  },
+  {
+    "code": "BJ",
+    "th": "เบนิน",
+    "en": "Benin"
+  },
+  {
+    "code": "BL",
+    "th": "เซนต์บาร์เธเลมี",
+    "en": "St. Barthélemy"
+  },
+  {
+    "code": "BM",
+    "th": "เบอร์มิวดา",
+    "en": "Bermuda"
+  },
+  {
+    "code": "BN",
+    "th": "บรูไน",
+    "en": "Brunei"
+  },
+  {
+    "code": "BO",
+    "th": "โบลิเวีย",
+    "en": "Bolivia"
+  },
+  {
+    "code": "BQ",
+    "th": "เนเธอร์แลนด์แคริบเบียน",
+    "en": "Caribbean Netherlands"
+  },
+  {
+    "code": "BR",
+    "th": "บราซิล",
+    "en": "Brazil"
+  },
+  {
+    "code": "BS",
+    "th": "บาฮามาส",
+    "en": "Bahamas"
+  },
+  {
+    "code": "BT",
+    "th": "ภูฏาน",
+    "en": "Bhutan"
+  },
+  {
+    "code": "BV",
+    "th": "เกาะบูเว",
+    "en": "Bouvet Island"
+  },
+  {
+    "code": "BW",
+    "th": "บอตสวานา",
+    "en": "Botswana"
+  },
+  {
+    "code": "BY",
+    "th": "เบลารุส",
+    "en": "Belarus"
+  },
+  {
+    "code": "BZ",
+    "th": "เบลีซ",
+    "en": "Belize"
+  },
+  {
+    "code": "CA",
+    "th": "แคนาดา",
+    "en": "Canada"
+  },
+  {
+    "code": "CC",
+    "th": "หมู่เกาะโคโคส (คีลิง)",
+    "en": "Cocos (Keeling) Islands"
+  },
+  {
+    "code": "CD",
+    "th": "คองโก - กินชาซา",
+    "en": "Congo - Kinshasa"
+  },
+  {
+    "code": "CF",
+    "th": "สาธารณรัฐแอฟริกากลาง",
+    "en": "Central African Republic"
+  },
+  {
+    "code": "CG",
+    "th": "คองโก - บราซซาวิล",
+    "en": "Congo - Brazzaville"
+  },
+  {
+    "code": "CH",
+    "th": "สวิตเซอร์แลนด์",
+    "en": "Switzerland"
+  },
+  {
+    "code": "CI",
+    "th": "โกตดิวัวร์",
+    "en": "Côte d’Ivoire"
+  },
+  {
+    "code": "CK",
+    "th": "หมู่เกาะคุก",
+    "en": "Cook Islands"
+  },
+  {
+    "code": "CL",
+    "th": "ชิลี",
+    "en": "Chile"
+  },
+  {
+    "code": "CM",
+    "th": "แคเมอรูน",
+    "en": "Cameroon"
+  },
+  {
+    "code": "CN",
+    "th": "จีน",
+    "en": "China"
+  },
+  {
+    "code": "CO",
+    "th": "โคลอมเบีย",
+    "en": "Colombia"
+  },
+  {
+    "code": "CR",
+    "th": "คอสตาริกา",
+    "en": "Costa Rica"
+  },
+  {
+    "code": "CU",
+    "th": "คิวบา",
+    "en": "Cuba"
+  },
+  {
+    "code": "CV",
+    "th": "เคปเวิร์ด",
+    "en": "Cape Verde"
+  },
+  {
+    "code": "CW",
+    "th": "คูราเซา",
+    "en": "Curaçao"
+  },
+  {
+    "code": "CX",
+    "th": "เกาะคริสต์มาส",
+    "en": "Christmas Island"
+  },
+  {
+    "code": "CY",
+    "th": "ไซปรัส",
+    "en": "Cyprus"
+  },
+  {
+    "code": "CZ",
+    "th": "เช็ก",
+    "en": "Czechia"
+  },
+  {
+    "code": "DE",
+    "th": "เยอรมนี",
+    "en": "Germany"
+  },
+  {
+    "code": "DJ",
+    "th": "จิบูตี",
+    "en": "Djibouti"
+  },
+  {
+    "code": "DK",
+    "th": "เดนมาร์ก",
+    "en": "Denmark"
+  },
+  {
+    "code": "DM",
+    "th": "โดมินิกา",
+    "en": "Dominica"
+  },
+  {
+    "code": "DO",
+    "th": "สาธารณรัฐโดมินิกัน",
+    "en": "Dominican Republic"
+  },
+  {
+    "code": "DZ",
+    "th": "แอลจีเรีย",
+    "en": "Algeria"
+  },
+  {
+    "code": "EC",
+    "th": "เอกวาดอร์",
+    "en": "Ecuador"
+  },
+  {
+    "code": "EE",
+    "th": "เอสโตเนีย",
+    "en": "Estonia"
+  },
+  {
+    "code": "EG",
+    "th": "อียิปต์",
+    "en": "Egypt"
+  },
+  {
+    "code": "EH",
+    "th": "ซาฮาราตะวันตก",
+    "en": "Western Sahara"
+  },
+  {
+    "code": "ER",
+    "th": "เอริเทรีย",
+    "en": "Eritrea"
+  },
+  {
+    "code": "ES",
+    "th": "สเปน",
+    "en": "Spain"
+  },
+  {
+    "code": "ET",
+    "th": "เอธิโอเปีย",
+    "en": "Ethiopia"
+  },
+  {
+    "code": "FI",
+    "th": "ฟินแลนด์",
+    "en": "Finland"
+  },
+  {
+    "code": "FJ",
+    "th": "ฟิจิ",
+    "en": "Fiji"
+  },
+  {
+    "code": "FK",
+    "th": "หมู่เกาะฟอล์กแลนด์",
+    "en": "Falkland Islands"
+  },
+  {
+    "code": "FM",
+    "th": "ไมโครนีเซีย",
+    "en": "Micronesia"
+  },
+  {
+    "code": "FO",
+    "th": "หมู่เกาะแฟโร",
+    "en": "Faroe Islands"
+  },
+  {
+    "code": "FR",
+    "th": "ฝรั่งเศส",
+    "en": "France"
+  },
+  {
+    "code": "GA",
+    "th": "กาบอง",
+    "en": "Gabon"
+  },
+  {
+    "code": "GB",
+    "th": "สหราชอาณาจักร",
+    "en": "United Kingdom"
+  },
+  {
+    "code": "GD",
+    "th": "เกรเนดา",
+    "en": "Grenada"
+  },
+  {
+    "code": "GE",
+    "th": "จอร์เจีย",
+    "en": "Georgia"
+  },
+  {
+    "code": "GF",
+    "th": "เฟรนช์เกียนา",
+    "en": "French Guiana"
+  },
+  {
+    "code": "GG",
+    "th": "เกิร์นซีย์",
+    "en": "Guernsey"
+  },
+  {
+    "code": "GH",
+    "th": "กานา",
+    "en": "Ghana"
+  },
+  {
+    "code": "GI",
+    "th": "ยิบรอลตาร์",
+    "en": "Gibraltar"
+  },
+  {
+    "code": "GL",
+    "th": "กรีนแลนด์",
+    "en": "Greenland"
+  },
+  {
+    "code": "GM",
+    "th": "แกมเบีย",
+    "en": "Gambia"
+  },
+  {
+    "code": "GN",
+    "th": "กินี",
+    "en": "Guinea"
+  },
+  {
+    "code": "GP",
+    "th": "กวาเดอลูป",
+    "en": "Guadeloupe"
+  },
+  {
+    "code": "GQ",
+    "th": "อิเควทอเรียลกินี",
+    "en": "Equatorial Guinea"
+  },
+  {
+    "code": "GR",
+    "th": "กรีซ",
+    "en": "Greece"
+  },
+  {
+    "code": "GS",
+    "th": "เกาะเซาท์จอร์เจียและหมู่เกาะเซาท์แซนด์วิช",
+    "en": "South Georgia & South Sandwich Islands"
+  },
+  {
+    "code": "GT",
+    "th": "กัวเตมาลา",
+    "en": "Guatemala"
+  },
+  {
+    "code": "GU",
+    "th": "กวม",
+    "en": "Guam"
+  },
+  {
+    "code": "GW",
+    "th": "กินี-บิสเซา",
+    "en": "Guinea-Bissau"
+  },
+  {
+    "code": "GY",
+    "th": "กายอานา",
+    "en": "Guyana"
+  },
+  {
+    "code": "HK",
+    "th": "เขตปกครองพิเศษฮ่องกงแห่งสาธารณรัฐประชาชนจีน",
+    "en": "Hong Kong SAR China"
+  },
+  {
+    "code": "HM",
+    "th": "เกาะเฮิร์ดและหมู่เกาะแมกดอนัลด์",
+    "en": "Heard & McDonald Islands"
+  },
+  {
+    "code": "HN",
+    "th": "ฮอนดูรัส",
+    "en": "Honduras"
+  },
+  {
+    "code": "HR",
+    "th": "โครเอเชีย",
+    "en": "Croatia"
+  },
+  {
+    "code": "HT",
+    "th": "เฮติ",
+    "en": "Haiti"
+  },
+  {
+    "code": "HU",
+    "th": "ฮังการี",
+    "en": "Hungary"
+  },
+  {
+    "code": "ID",
+    "th": "อินโดนีเซีย",
+    "en": "Indonesia"
+  },
+  {
+    "code": "IE",
+    "th": "ไอร์แลนด์",
+    "en": "Ireland"
+  },
+  {
+    "code": "IL",
+    "th": "อิสราเอล",
+    "en": "Israel"
+  },
+  {
+    "code": "IM",
+    "th": "เกาะแมน",
+    "en": "Isle of Man"
+  },
+  {
+    "code": "IN",
+    "th": "อินเดีย",
+    "en": "India"
+  },
+  {
+    "code": "IO",
+    "th": "บริติชอินเดียนโอเชียนเทร์ริทอรี",
+    "en": "British Indian Ocean Territory"
+  },
+  {
+    "code": "IQ",
+    "th": "อิรัก",
+    "en": "Iraq"
+  },
+  {
+    "code": "IR",
+    "th": "อิหร่าน",
+    "en": "Iran"
+  },
+  {
+    "code": "IS",
+    "th": "ไอซ์แลนด์",
+    "en": "Iceland"
+  },
+  {
+    "code": "IT",
+    "th": "อิตาลี",
+    "en": "Italy"
+  },
+  {
+    "code": "JE",
+    "th": "เจอร์ซีย์",
+    "en": "Jersey"
+  },
+  {
+    "code": "JM",
+    "th": "จาเมกา",
+    "en": "Jamaica"
+  },
+  {
+    "code": "JO",
+    "th": "จอร์แดน",
+    "en": "Jordan"
+  },
+  {
+    "code": "JP",
+    "th": "ญี่ปุ่น",
+    "en": "Japan"
+  },
+  {
+    "code": "KE",
+    "th": "เคนยา",
+    "en": "Kenya"
+  },
+  {
+    "code": "KG",
+    "th": "คีร์กีซสถาน",
+    "en": "Kyrgyzstan"
+  },
+  {
+    "code": "KH",
+    "th": "กัมพูชา",
+    "en": "Cambodia"
+  },
+  {
+    "code": "KI",
+    "th": "คิริบาส",
+    "en": "Kiribati"
+  },
+  {
+    "code": "KM",
+    "th": "คอโมโรส",
+    "en": "Comoros"
+  },
+  {
+    "code": "KN",
+    "th": "เซนต์คิตส์และเนวิส",
+    "en": "St. Kitts & Nevis"
+  },
+  {
+    "code": "KP",
+    "th": "เกาหลีเหนือ",
+    "en": "North Korea"
+  },
+  {
+    "code": "KR",
+    "th": "เกาหลีใต้",
+    "en": "South Korea"
+  },
+  {
+    "code": "KW",
+    "th": "คูเวต",
+    "en": "Kuwait"
+  },
+  {
+    "code": "KY",
+    "th": "หมู่เกาะเคย์แมน",
+    "en": "Cayman Islands"
+  },
+  {
+    "code": "KZ",
+    "th": "คาซัคสถาน",
+    "en": "Kazakhstan"
+  },
+  {
+    "code": "LA",
+    "th": "ลาว",
+    "en": "Laos"
+  },
+  {
+    "code": "LB",
+    "th": "เลบานอน",
+    "en": "Lebanon"
+  },
+  {
+    "code": "LC",
+    "th": "เซนต์ลูเซีย",
+    "en": "St. Lucia"
+  },
+  {
+    "code": "LI",
+    "th": "ลิกเตนสไตน์",
+    "en": "Liechtenstein"
+  },
+  {
+    "code": "LK",
+    "th": "ศรีลังกา",
+    "en": "Sri Lanka"
+  },
+  {
+    "code": "LR",
+    "th": "ไลบีเรีย",
+    "en": "Liberia"
+  },
+  {
+    "code": "LS",
+    "th": "เลโซโท",
+    "en": "Lesotho"
+  },
+  {
+    "code": "LT",
+    "th": "ลิทัวเนีย",
+    "en": "Lithuania"
+  },
+  {
+    "code": "LU",
+    "th": "ลักเซมเบิร์ก",
+    "en": "Luxembourg"
+  },
+  {
+    "code": "LV",
+    "th": "ลัตเวีย",
+    "en": "Latvia"
+  },
+  {
+    "code": "LY",
+    "th": "ลิเบีย",
+    "en": "Libya"
+  },
+  {
+    "code": "MA",
+    "th": "โมร็อกโก",
+    "en": "Morocco"
+  },
+  {
+    "code": "MC",
+    "th": "โมนาโก",
+    "en": "Monaco"
+  },
+  {
+    "code": "MD",
+    "th": "มอลโดวา",
+    "en": "Moldova"
+  },
+  {
+    "code": "ME",
+    "th": "มอนเตเนโกร",
+    "en": "Montenegro"
+  },
+  {
+    "code": "MF",
+    "th": "เซนต์มาร์ติน",
+    "en": "St. Martin"
+  },
+  {
+    "code": "MG",
+    "th": "มาดากัสการ์",
+    "en": "Madagascar"
+  },
+  {
+    "code": "MH",
+    "th": "หมู่เกาะมาร์แชลล์",
+    "en": "Marshall Islands"
+  },
+  {
+    "code": "MK",
+    "th": "มาซิโดเนียเหนือ",
+    "en": "North Macedonia"
+  },
+  {
+    "code": "ML",
+    "th": "มาลี",
+    "en": "Mali"
+  },
+  {
+    "code": "MM",
+    "th": "เมียนมา (พม่า)",
+    "en": "Myanmar (Burma)"
+  },
+  {
+    "code": "MN",
+    "th": "มองโกเลีย",
+    "en": "Mongolia"
+  },
+  {
+    "code": "MO",
+    "th": "เขตปกครองพิเศษมาเก๊าแห่งสาธารณรัฐประชาชนจีน",
+    "en": "Macao SAR China"
+  },
+  {
+    "code": "MP",
+    "th": "หมู่เกาะนอร์เทิร์นมาเรียนา",
+    "en": "Northern Mariana Islands"
+  },
+  {
+    "code": "MQ",
+    "th": "มาร์ตินีก",
+    "en": "Martinique"
+  },
+  {
+    "code": "MR",
+    "th": "มอริเตเนีย",
+    "en": "Mauritania"
+  },
+  {
+    "code": "MS",
+    "th": "มอนต์เซอร์รัต",
+    "en": "Montserrat"
+  },
+  {
+    "code": "MT",
+    "th": "มอลตา",
+    "en": "Malta"
+  },
+  {
+    "code": "MU",
+    "th": "มอริเชียส",
+    "en": "Mauritius"
+  },
+  {
+    "code": "MV",
+    "th": "มัลดีฟส์",
+    "en": "Maldives"
+  },
+  {
+    "code": "MW",
+    "th": "มาลาวี",
+    "en": "Malawi"
+  },
+  {
+    "code": "MX",
+    "th": "เม็กซิโก",
+    "en": "Mexico"
+  },
+  {
+    "code": "MY",
+    "th": "มาเลเซีย",
+    "en": "Malaysia"
+  },
+  {
+    "code": "MZ",
+    "th": "โมซัมบิก",
+    "en": "Mozambique"
+  },
+  {
+    "code": "NA",
+    "th": "นามิเบีย",
+    "en": "Namibia"
+  },
+  {
+    "code": "NC",
+    "th": "นิวแคลิโดเนีย",
+    "en": "New Caledonia"
+  },
+  {
+    "code": "NE",
+    "th": "ไนเจอร์",
+    "en": "Niger"
+  },
+  {
+    "code": "NF",
+    "th": "เกาะนอร์ฟอล์ก",
+    "en": "Norfolk Island"
+  },
+  {
+    "code": "NG",
+    "th": "ไนจีเรีย",
+    "en": "Nigeria"
+  },
+  {
+    "code": "NI",
+    "th": "นิการากัว",
+    "en": "Nicaragua"
+  },
+  {
+    "code": "NL",
+    "th": "เนเธอร์แลนด์",
+    "en": "Netherlands"
+  },
+  {
+    "code": "NO",
+    "th": "นอร์เวย์",
+    "en": "Norway"
+  },
+  {
+    "code": "NP",
+    "th": "เนปาล",
+    "en": "Nepal"
+  },
+  {
+    "code": "NR",
+    "th": "นาอูรู",
+    "en": "Nauru"
+  },
+  {
+    "code": "NU",
+    "th": "นีอูเอ",
+    "en": "Niue"
+  },
+  {
+    "code": "NZ",
+    "th": "นิวซีแลนด์",
+    "en": "New Zealand"
+  },
+  {
+    "code": "OM",
+    "th": "โอมาน",
+    "en": "Oman"
+  },
+  {
+    "code": "PA",
+    "th": "ปานามา",
+    "en": "Panama"
+  },
+  {
+    "code": "PE",
+    "th": "เปรู",
+    "en": "Peru"
+  },
+  {
+    "code": "PF",
+    "th": "เฟรนช์โปลินีเซีย",
+    "en": "French Polynesia"
+  },
+  {
+    "code": "PG",
+    "th": "ปาปัวนิวกินี",
+    "en": "Papua New Guinea"
+  },
+  {
+    "code": "PH",
+    "th": "ฟิลิปปินส์",
+    "en": "Philippines"
+  },
+  {
+    "code": "PK",
+    "th": "ปากีสถาน",
+    "en": "Pakistan"
+  },
+  {
+    "code": "PL",
+    "th": "โปแลนด์",
+    "en": "Poland"
+  },
+  {
+    "code": "PM",
+    "th": "แซงปีแยร์และมีเกอลง",
+    "en": "St. Pierre & Miquelon"
+  },
+  {
+    "code": "PN",
+    "th": "หมู่เกาะพิตแคร์น",
+    "en": "Pitcairn Islands"
+  },
+  {
+    "code": "PR",
+    "th": "เปอร์โตริโก",
+    "en": "Puerto Rico"
+  },
+  {
+    "code": "PS",
+    "th": "ดินแดนปาเลสไตน์",
+    "en": "Palestinian Territories"
+  },
+  {
+    "code": "PT",
+    "th": "โปรตุเกส",
+    "en": "Portugal"
+  },
+  {
+    "code": "PW",
+    "th": "ปาเลา",
+    "en": "Palau"
+  },
+  {
+    "code": "PY",
+    "th": "ปารากวัย",
+    "en": "Paraguay"
+  },
+  {
+    "code": "QA",
+    "th": "กาตาร์",
+    "en": "Qatar"
+  },
+  {
+    "code": "RE",
+    "th": "เรอูนียง",
+    "en": "Réunion"
+  },
+  {
+    "code": "RO",
+    "th": "โรมาเนีย",
+    "en": "Romania"
+  },
+  {
+    "code": "RS",
+    "th": "เซอร์เบีย",
+    "en": "Serbia"
+  },
+  {
+    "code": "RU",
+    "th": "รัสเซีย",
+    "en": "Russia"
+  },
+  {
+    "code": "RW",
+    "th": "รวันดา",
+    "en": "Rwanda"
+  },
+  {
+    "code": "SA",
+    "th": "ซาอุดีอาระเบีย",
+    "en": "Saudi Arabia"
+  },
+  {
+    "code": "SB",
+    "th": "หมู่เกาะโซโลมอน",
+    "en": "Solomon Islands"
+  },
+  {
+    "code": "SC",
+    "th": "เซเชลส์",
+    "en": "Seychelles"
+  },
+  {
+    "code": "SD",
+    "th": "ซูดาน",
+    "en": "Sudan"
+  },
+  {
+    "code": "SE",
+    "th": "สวีเดน",
+    "en": "Sweden"
+  },
+  {
+    "code": "SG",
+    "th": "สิงคโปร์",
+    "en": "Singapore"
+  },
+  {
+    "code": "SH",
+    "th": "เซนต์เฮเลนา",
+    "en": "St. Helena"
+  },
+  {
+    "code": "SI",
+    "th": "สโลวีเนีย",
+    "en": "Slovenia"
+  },
+  {
+    "code": "SJ",
+    "th": "สฟาลบาร์และยานไมเอน",
+    "en": "Svalbard & Jan Mayen"
+  },
+  {
+    "code": "SK",
+    "th": "สโลวะเกีย",
+    "en": "Slovakia"
+  },
+  {
+    "code": "SL",
+    "th": "เซียร์ราลีโอน",
+    "en": "Sierra Leone"
+  },
+  {
+    "code": "SM",
+    "th": "ซานมาริโน",
+    "en": "San Marino"
+  },
+  {
+    "code": "SN",
+    "th": "เซเนกัล",
+    "en": "Senegal"
+  },
+  {
+    "code": "SO",
+    "th": "โซมาเลีย",
+    "en": "Somalia"
+  },
+  {
+    "code": "SR",
+    "th": "ซูรินาเม",
+    "en": "Suriname"
+  },
+  {
+    "code": "SS",
+    "th": "ซูดานใต้",
+    "en": "South Sudan"
+  },
+  {
+    "code": "ST",
+    "th": "เซาตูเมและปรินซิปี",
+    "en": "São Tomé & Príncipe"
+  },
+  {
+    "code": "SV",
+    "th": "เอลซัลวาดอร์",
+    "en": "El Salvador"
+  },
+  {
+    "code": "SX",
+    "th": "ซินต์มาร์เทน",
+    "en": "Sint Maarten"
+  },
+  {
+    "code": "SY",
+    "th": "ซีเรีย",
+    "en": "Syria"
+  },
+  {
+    "code": "SZ",
+    "th": "เอสวาตีนี",
+    "en": "Eswatini"
+  },
+  {
+    "code": "TC",
+    "th": "หมู่เกาะเติกส์และหมู่เกาะเคคอส",
+    "en": "Turks & Caicos Islands"
+  },
+  {
+    "code": "TD",
+    "th": "ชาด",
+    "en": "Chad"
+  },
+  {
+    "code": "TF",
+    "th": "เฟรนช์เซาเทิร์นเทร์ริทอรีส์",
+    "en": "French Southern Territories"
+  },
+  {
+    "code": "TG",
+    "th": "โตโก",
+    "en": "Togo"
+  },
+  {
+    "code": "TH",
+    "th": "ประเทศไทย",
+    "en": "Thailand"
+  },
+  {
+    "code": "TJ",
+    "th": "ทาจิกิสถาน",
+    "en": "Tajikistan"
+  },
+  {
+    "code": "TK",
+    "th": "โตเกเลา",
+    "en": "Tokelau"
+  },
+  {
+    "code": "TL",
+    "th": "ติมอร์-เลสเต",
+    "en": "Timor-Leste"
+  },
+  {
+    "code": "TM",
+    "th": "เติร์กเมนิสถาน",
+    "en": "Turkmenistan"
+  },
+  {
+    "code": "TN",
+    "th": "ตูนิเซีย",
+    "en": "Tunisia"
+  },
+  {
+    "code": "TO",
+    "th": "ตองกา",
+    "en": "Tonga"
+  },
+  {
+    "code": "TR",
+    "th": "ตุรกี",
+    "en": "Türkiye"
+  },
+  {
+    "code": "TT",
+    "th": "ตรินิแดดและโตเบโก",
+    "en": "Trinidad & Tobago"
+  },
+  {
+    "code": "TV",
+    "th": "ตูวาลู",
+    "en": "Tuvalu"
+  },
+  {
+    "code": "TW",
+    "th": "ไต้หวัน",
+    "en": "Taiwan"
+  },
+  {
+    "code": "TZ",
+    "th": "แทนซาเนีย",
+    "en": "Tanzania"
+  },
+  {
+    "code": "UA",
+    "th": "ยูเครน",
+    "en": "Ukraine"
+  },
+  {
+    "code": "UG",
+    "th": "ยูกันดา",
+    "en": "Uganda"
+  },
+  {
+    "code": "UM",
+    "th": "หมู่เกาะรอบนอกของสหรัฐอเมริกา",
+    "en": "U.S. Outlying Islands"
+  },
+  {
+    "code": "US",
+    "th": "สหรัฐอเมริกา",
+    "en": "United States"
+  },
+  {
+    "code": "UY",
+    "th": "อุรุกวัย",
+    "en": "Uruguay"
+  },
+  {
+    "code": "UZ",
+    "th": "อุซเบกิสถาน",
+    "en": "Uzbekistan"
+  },
+  {
+    "code": "VA",
+    "th": "นครวาติกัน",
+    "en": "Vatican City"
+  },
+  {
+    "code": "VC",
+    "th": "เซนต์วินเซนต์และเกรนาดีนส์",
+    "en": "St. Vincent & Grenadines"
+  },
+  {
+    "code": "VE",
+    "th": "เวเนซุเอลา",
+    "en": "Venezuela"
+  },
+  {
+    "code": "VG",
+    "th": "หมู่เกาะบริติชเวอร์จิน",
+    "en": "British Virgin Islands"
+  },
+  {
+    "code": "VI",
+    "th": "หมู่เกาะเวอร์จินของสหรัฐอเมริกา",
+    "en": "U.S. Virgin Islands"
+  },
+  {
+    "code": "VN",
+    "th": "เวียดนาม",
+    "en": "Vietnam"
+  },
+  {
+    "code": "VU",
+    "th": "วานูอาตู",
+    "en": "Vanuatu"
+  },
+  {
+    "code": "WF",
+    "th": "วาลลิสและฟุตูนา",
+    "en": "Wallis & Futuna"
+  },
+  {
+    "code": "WS",
+    "th": "ซามัว",
+    "en": "Samoa"
+  },
+  {
+    "code": "YE",
+    "th": "เยเมน",
+    "en": "Yemen"
+  },
+  {
+    "code": "YT",
+    "th": "มายอต",
+    "en": "Mayotte"
+  },
+  {
+    "code": "ZA",
+    "th": "แอฟริกาใต้",
+    "en": "South Africa"
+  },
+  {
+    "code": "ZM",
+    "th": "แซมเบีย",
+    "en": "Zambia"
+  },
+  {
+    "code": "ZW",
+    "th": "ซิมบับเว",
+    "en": "Zimbabwe"
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "name": "condoverse",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build --webpack",
+    "postinstall": "prisma generate",
+    "start": "next start --hostname 127.0.0.1",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts tests/*.test.mjs",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:import-legacy": "node scripts/import-legacy-projects.mjs",
+    "test:models": "tsx --test tests/models.test.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "@react-three/drei": "^10.7.0",
+    "@react-three/fiber": "^9.3.0",
+    "bcryptjs": "^3.0.2",
+    "cloudinary": "^2.7.0",
+    "framer-motion": "^12.23.0",
+    "gsap": "^3.15.0",
+    "lucide-react": "^0.468.0",
+    "next": "latest",
+    "next-auth": "^4.24.13",
+    "react": "~19.2.0",
+    "react-dom": "~19.2.0",
+    "react-hook-form": "^7.62.0",
+    "three": "^0.180.0",
+    "three-mesh-bvh": "^0.8.3",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@tailwindcss/postcss": "^4.1.13",
+    "@types/node": "^22.18.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.180.0",
+    "dotenv": "^17.2.2",
+    "eslint": "^9.35.0",
+    "eslint-config-next": "latest",
+    "prettier": "^3.9.6",
+    "prisma": "^6.19.0",
+    "sharp": "^0.35.4",
+    "tailwindcss": "^4.1.13",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}

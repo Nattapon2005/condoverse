@@ -1,0 +1,58 @@
+﻿/* Keep the model workspace aligned with the shared public navigation. */
+html body:not(:has(.earth-page)) .fx-viewer.viewer-page {
+  min-height: calc(100svh - var(--site-navigation-height));
+  background: #0b081c;
+}
+html body .fx-viewer .fx-viewer-mission { min-height: 68px; padding: 12px 4px; gap: 20px; }
+html body .fx-viewer .viewer-context { min-width: 0; gap: 18px; }
+html body .fx-viewer .viewer-back {
+  display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
+  min-height: 40px; padding: 8px 13px; border: 1px solid #b69ae533;
+  border-radius: 12px; color: #d6c8ed; background: #b69ae50a; font-size: 12px;
+}
+html body .fx-viewer .viewer-back:hover { background: #b69ae51c; border-color: #b69ae577; }
+html body .fx-viewer .viewer-breadcrumb { min-width: 0; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #b7abc9; }
+html body .fx-viewer .viewer-breadcrumb button { color: #e1d5f4; text-decoration: none; text-align: left; }
+html body .fx-viewer .fx-viewer-steps { flex-shrink: 0; color: #aa9bbd; }
+html body .fx-viewer .fx-viewer-steps > span.active { color: #b3ebef; }
+html body:not(:has(.earth-page)) .fx-viewer .viewer-main {
+  height: calc(100svh - var(--site-navigation-height) - 68px); min-height: 560px;
+}
+html body:not(:has(.earth-page)) .fx-viewer .building-stage {
+  background: #100e24; border: 1px solid #b69ae533; border-radius: 20px;
+}
+html body:not(:has(.earth-page)) .fx-viewer .viewer-sidebar { border-radius: 20px; border-color: #b69ae533; }
+html body:not(:has(.earth-page)) .fx-viewer .viewer-title {
+  background: #1a1530eb; border-color: #b69ae533; border-left-color: #a9e4ed;
+  border-radius: 14px; box-shadow: 0 12px 32px #0003;
+}
+html body .fx-viewer .viewer-back:focus-visible,
+html body .fx-viewer .viewer-breadcrumb button:focus-visible { outline: 2px solid #b3ebef; outline-offset: 3px; }
+@media (max-width: 1000px) {
+  html body .fx-viewer .fx-viewer-mission { flex-wrap: wrap; gap: 10px; }
+  html body:not(:has(.earth-page)) .fx-viewer .viewer-main { height: calc(100svh - var(--site-navigation-height) - 110px); }
+}
+@media (max-width: 700px) {
+  html body .fx-viewer .viewer-context { flex-wrap: wrap; gap: 10px; }
+  html body .fx-viewer .fx-viewer-mission { padding-block: 14px; }
+  html body .fx-viewer .viewer-breadcrumb { font-size: 11px; }
+  html body:not(:has(.earth-page)) .fx-viewer .viewer-main { height: auto; min-height: 0; }
+  html body:not(:has(.earth-page)) .fx-viewer .building-stage { border-radius: 16px; }
+}
+/* Replace the legacy fixed sidebar so it follows the shared header height. */
+html body:not(:has(.earth-page)) .fx-viewer.viewer-page { padding: 0 16px; }
+html body .fx-viewer .fx-viewer-mission { height: auto; }
+html body:not(:has(.earth-page)) .fx-viewer .viewer-main {
+  display: grid; grid-template-columns: minmax(0, 1fr) 372px; padding: 0 0 16px; gap: 16px;
+}
+html body:not(:has(.earth-page)) .fx-viewer .residence-sidebar {
+  position: relative; inset: auto; width: auto; height: 100%; min-height: 0;
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  html body:not(:has(.earth-page)) .fx-viewer .viewer-main { grid-template-columns: minmax(0, 1fr) 300px; }
+}
+@media (max-width: 700px), (max-height: 540px) {
+  html body:not(:has(.earth-page)) .fx-viewer .viewer-main { display: flex; flex-direction: column; height: auto; min-height: 0; }
+  html body:not(:has(.earth-page)) .fx-viewer .residence-sidebar { height: auto; width: 100%; }
+  html body .fx-viewer .viewer-breadcrumb { display: flex; }
+}

@@ -1,0 +1,424 @@
+.collection-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 44px;
+}
+.collection-heading h1 {
+  font-size: clamp(2.7rem, 4.5vw, 4.7rem);
+  margin-bottom: 0;
+}
+.collection-heading h1 span {
+  color: #a8a49b;
+}
+.collection-heading > .muted {
+  font-size: 0.9rem;
+  max-width: 330px;
+}
+.filter-bar {
+  display: flex;
+  gap: 20px;
+  align-items: end;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.filter-bar > div {
+  flex: 1;
+  min-width: 100px;
+}
+.filter-bar select {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #d4d3cd;
+  padding: 7px 0;
+  font-size: 0.875rem;
+}
+.filter-bar label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.availability-filter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  padding: 12px 0;
+}
+.availability-filter input {
+  width: 16px;
+  accent-color: var(--accent);
+}
+.collection-count {
+  padding: 30px 0 15px;
+  font-size: 0.875rem;
+}
+.collection-count p {
+  margin: 0;
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px 30px;
+}
+.project-card-photo {
+  height: 380px;
+  position: relative;
+  overflow: hidden;
+}
+.project-card-photo > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.project-card-photo img {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+}
+.project-card-photo:hover img {
+  transform: scale(1.035);
+}
+.project-photo-tag {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  background: #f7f6f2eb;
+  padding: 7px 12px;
+  font-size: 0.73rem;
+}
+.project-card-photo > .favorite-wrap {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+}
+.favorite {
+  background: #ffffffeb;
+  border-color: transparent;
+}
+.favorite.saved {
+  color: var(--accent);
+}
+.favorite-wrap small {
+  display: block;
+  background: white;
+  max-width: 180px;
+  padding: 8px;
+}
+.project-card-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0 10px;
+}
+.project-card-info h2 {
+  font-size: 1.8rem;
+  letter-spacing: -0.03em;
+  margin: 8px 0 10px;
+}
+.project-card-info .eyebrow {
+  font-size: 0.65rem;
+  margin: 0;
+}
+.project-card-info .muted {
+  font-size: 0.8rem;
+  margin: 0;
+}
+.project-card-bottom {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  font-size: 0.8rem;
+}
+.project-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding-top: 34px;
+  padding-bottom: 30px;
+  gap: 24px;
+}
+.project-title h1 {
+  font-size: clamp(2.8rem, 5vw, 5.5rem);
+  margin: 0;
+}
+.project-title .eyebrow {
+  margin-bottom: 15px;
+}
+.project-showcase {
+  width: calc(100% - 2 * var(--page-gutter));
+  max-width: calc(var(--page-width) - 2 * var(--page-gutter));
+  margin-inline: auto;
+  border-radius: 12px;
+  height: 65vh;
+  min-height: 380px;
+  max-height: 800px;
+  position: relative;
+  overflow: hidden;
+  background: #adb4b3;
+}
+.project-showcase > img,
+.project-showcase > canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+.project-showcase img {
+  object-position: center 45%;
+}
+.sequence-hidden {
+  visibility: hidden;
+}
+.showcase-caption {
+  position: absolute;
+  bottom: 30px;
+  left: 5vw;
+  z-index: 1;
+  color: white;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-shadow: 0 1px 5px #000;
+}
+.project-story {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 10%;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+.description {
+  max-width: 540px;
+  line-height: 1.9;
+}
+.project-location {
+  margin-top: 28px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+.project-location a {
+  color: var(--accent);
+  flex-wrap: wrap;
+}
+.amenities {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 35px;
+  font-size: 0.85rem;
+}
+.amenities > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.amenities svg {
+  color: var(--accent);
+}
+.residence-summary {
+  border: 1px solid var(--line);
+  padding: 35px;
+  background: white;
+  align-self: start;
+  width: 100%;
+}
+.residence-summary h2 {
+  font-size: 2.5rem;
+}
+.residence-summary > .muted {
+  font-size: 0.83rem;
+  margin-bottom: 10px;
+}
+.summary-stats {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0 30px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--line);
+}
+.summary-stats strong {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 400;
+}
+.summary-stats span {
+  font-size: 0.73rem;
+  color: var(--muted);
+}
+.residence-summary > .btn {
+  width: 100%;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.fine-print {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+  margin: 15px 0 0;
+}
+.room-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  align-items: center;
+}
+.room-heading h1 {
+  font-size: 3.5rem;
+  margin: 12px 0;
+}
+.room-overview {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 50px;
+  padding: 40px 0 70px;
+}
+.room-preview {
+  background: #e5e6df;
+  min-height: 430px;
+  position: relative;
+}
+.room-preview canvas {
+  height: 430px !important;
+}
+.room-preview > .btn {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+}
+.room-specs {
+  display: flex;
+  gap: 28px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 22px 0;
+}
+.room-specs > span {
+  display: grid;
+  gap: 7px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.room-specs strong {
+  font-size: 1.2rem;
+  color: var(--ink);
+  font-weight: 400;
+}
+@media (max-width: 950px) {
+  .filter-bar {
+    flex-wrap: wrap;
+  }
+  .filter-bar > div {
+    flex-basis: 20%;
+  }
+  .collection-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+  .project-card-photo {
+    height: 300px;
+  }
+  .project-story {
+    gap: 5%;
+  }
+  .residence-summary {
+    padding: 24px;
+  }
+  .room-overview {
+    gap: 25px;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .project-card-photo {
+    height: 330px;
+  }
+  .collection-heading {
+    margin-bottom: 28px;
+  }
+  .collection-heading > .muted {
+    margin-bottom: 0;
+  }
+  .filter-bar {
+    gap: 16px;
+    padding: 18px;
+  }
+  .filter-bar > div {
+    flex-basis: 40%;
+  }
+  .collection-count {
+    font-size: 0.75rem;
+    gap: 20px;
+  }
+  .project-title {
+    display: block;
+    padding-top: 25px;
+  }
+  .project-title > .muted {
+    margin-top: 18px;
+  }
+  .project-showcase {
+    height: 45vh;
+    min-height: 320px;
+  }
+  .project-story {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+  .project-top .badge {
+    font-size: 0.65rem;
+  }
+  .room-heading {
+    align-items: start;
+  }
+  .room-heading h1 {
+    font-size: 2.6rem;
+  }
+  .room-overview {
+    grid-template-columns: 1fr;
+  }
+  .room-preview {
+    min-height: 350px;
+  }
+  .room-preview canvas {
+    height: 350px !important;
+  }
+}
+.residence-room-gallery {
+  margin-top: 3rem;
+}
+.residence-room-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.residence-room-images img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.property-facts { padding: 28px; border: 1px solid var(--line); border-radius: 16px; margin: 30px 0; }
+.property-facts h2 { font-size: 1.3rem; }.property-facts dl { display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px; }.property-facts dt { color:var(--muted);font-size:.8rem; }.property-facts dd { margin:6px 0 0;overflow-wrap:anywhere; }

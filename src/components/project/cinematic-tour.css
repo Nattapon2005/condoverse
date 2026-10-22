@@ -1,0 +1,231 @@
+/* Architectural photographs with a shared navigation and location overlay. */
+.fx-project .fx-tour .fx-hero-intro h1 {
+    font-size: clamp(2.8rem, 6.2vw, 7rem);
+    line-height: 0.98;
+    overflow-wrap: anywhere;
+}
+.fx-tour .fx-hero-intro {
+    max-width: 850px;
+}
+
+.fx-tour-dossier {
+    position: absolute;
+    z-index: 2;
+    right: 5%;
+    bottom: 23%;
+    width: 290px;
+    padding: 24px;
+    border: 1px solid #a3d3df40;
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px #0003;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 20px 60px #0003;
+}
+.fx-tour-dossier-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 9px/1.6 monospace;
+    letter-spacing: 0.13em;
+    color: #a3d3df;
+}
+.fx-tour-dossier p {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 20px 0 12px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #eef5f6;
+}
+.fx-tour-dossier code {
+    display: block;
+    color: #b4cbd5;
+    font-size: 11px;
+}
+.fx-tour-dossier a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #a3d3df30;
+    font-size: 12px;
+    color: #d5bb8e;
+}
+
+
+
+@media (max-width: 1000px) {
+    .fx-tour-dossier {
+        width: 230px;
+        right: 4%;
+        padding: 18px;
+    }
+}
+@media (max-width: 700px) {
+    .fx-tour-dossier {
+        left: 26px;
+        right: 26px;
+        bottom: 140px;
+        width: auto;
+        padding: 14px 18px;
+    }
+    .fx-tour-dossier p {
+        margin: 8px 0;
+        font-size: 12px;
+    }
+    .fx-tour-dossier code {
+        font-size: 10px;
+    }
+    .fx-tour-dossier a {
+        margin-top: 10px;
+        padding-top: 10px;
+    }
+    .fx-project .fx-tour .fx-hero-sticky {
+        min-height: 940px;
+    }
+    .fx-project .fx-tour .fx-hero-intro {
+        top: 23%;
+        width: calc(100% - 52px);
+    }
+    .fx-project .fx-tour .fx-hero-intro h1 {
+        font-size: clamp(2.25rem, 9vw, 3.8rem);
+    }
+    .fx-tour-index {
+        width: 34%;
+        font-size: 9px;
+    }
+    .fx-tour .fx-hero-bottom {
+        gap: 12px;
+    }
+    .fx-tour .fx-scroll-cue {
+        gap: 8px;
+    }
+    .fx-tour .fx-scroll-cue span {
+        max-width: 65px;
+        font-size: 8px;
+    }
+}
+.fx-tour-viewport {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.fx-tour-camera {
+    position: absolute;
+    inset: -2%;
+    will-change: transform;
+}
+.fx-tour-scene {
+    position: absolute;
+    inset: 0;
+    will-change: opacity;
+    backface-visibility: hidden;
+}
+.fx-tour-scene img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    will-change: transform;
+}
+.fx-tour .fx-hero-shade {
+    z-index: 1;
+}
+.fx-tour .fx-hero-coordinate,
+.fx-tour .fx-hero-intro,
+.fx-tour .fx-hero-bottom,
+.fx-tour .fx-image-credit {
+    z-index: 2;
+}
+/* The collection marker is now the only span; do not apply the old location alignment. */
+.fx-tour .fx-hero-coordinate > .fx-status-dot {
+    margin-left: 0;
+}
+.fx-tour-play {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 1px solid #d5e6ec45;
+    border-radius: 50%;
+    color: #eff4f3;
+    background: #06121b33;
+    cursor: pointer;
+    transition:
+        background 0.3s,
+        border-color 0.3s;
+}
+.fx-tour-play:hover {
+    background: #a3d3df30;
+    border-color: #d5bb8e;
+}
+.fx-tour-play:focus-visible {
+    outline: 2px solid #d5bb8e;
+    outline-offset: 6px;
+}
+.fx-tour .fx-hero-intro {
+    top: 24%;
+    width: 58%;
+}
+.fx-tour .fx-hero-intro h1 {
+    font-size: clamp(2.8rem, 6.6vw, 7.4rem);
+}
+@media (max-height: 800px) and (min-width: 701px) {
+    .fx-tour .fx-hero-intro h1 {
+        font-size: clamp(2.8rem, 5.8vw, 6rem);
+        margin-bottom: 22px;
+    }
+    .fx-tour .fx-hero-description {
+        font-size: 13px;
+        margin-bottom: 0;
+    }
+    .fx-tour .fx-hero-intro .fx-kicker {
+        margin-bottom: 18px;
+    }
+}
+@media (max-width: 700px) {
+    .fx-tour .fx-hero-sticky {
+        min-height: 740px;
+    }
+    .fx-tour .fx-hero-intro {
+        top: 26%;
+        left: 26px;
+        width: calc(100% - 52px);
+    }
+    .fx-tour .fx-hero-intro h1 {
+        font-size: clamp(2.5rem, 10vw, 4.4rem);
+    }
+    .fx-tour .fx-hero-bottom {
+        align-items: center;
+        flex-direction: row;
+        bottom: 48px;
+    }
+    .fx-tour-play {
+        width: 38px;
+        height: 38px;
+    }
+    .fx-tour .fx-scroll-cue {
+        width: fit-content;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fx-project .fx-tour {
+        height: auto;
+        min-height: 740px;
+    }
+    .fx-tour-camera,
+    .fx-tour-scene,
+    .fx-tour-scene img {
+        transform: none !important;
+        will-change: auto;
+    }
+    .fx-tour-play {
+        display: none;
+    }
+}

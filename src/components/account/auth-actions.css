@@ -1,0 +1,66 @@
+﻿/* Quiet, consistent authentication controls. No motion or decorative glow. */
+html body .auth-action,
+#condoverse-navigation .account-signin.auth-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1px solid #ffffff26;
+  border-radius: 8px;
+  background: #211d32;
+  color: #e9e5f2;
+  font: 500 13px/1.4 Arial, Helvetica, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: none;
+  transition: none;
+  animation: none;
+  transform: none;
+  -webkit-tap-highlight-color: transparent;
+}
+html body .auth-action::before,
+html body .auth-action::after { content: none; }
+html body .auth-action svg { flex-shrink: 0; }
+html body .auth-action:is(:hover, :active),
+#condoverse-navigation .account-signin.auth-action:is(:hover, :active) {
+  transform: none; box-shadow: none; text-shadow: none;
+}
+html body .auth-action:not(:disabled):hover { background: #2c263e; border-color: #ffffff40; }
+html body .auth-action:not(:disabled):active { background: #181423; }
+html body .auth-action:focus-visible { outline: 2px solid #c6b7eb; outline-offset: 4px; }
+html body .auth-action:disabled { cursor: wait; opacity: .65; }
+html body .auth-action svg,
+html body .auth-action:hover svg,
+html body .auth-action:active svg { transition: none; animation: none; transform: none; }
+html body .auth-signout-wrap { display: grid; gap: 8px; }
+html body .auth-signout-wrap .auth-signout {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  box-sizing: border-box; width: 100%; min-height: 44px; padding: 11px 16px;
+  border: 1px solid #d3a5b52e; border-radius: 8px;
+  font: 500 13px/1.4 Arial, Helvetica, sans-serif; text-decoration: none;
+  cursor: pointer; box-shadow: none; transition: none; animation: none; transform: none;
+  background: #211a29; border-color: #d3a5b52e; color: #dec2cc;
+}
+html body .auth-signout-wrap .auth-signout:not(:disabled):hover { background: #30222e; border-color: #d3a5b55c; color: #f0d3de; }
+html body .auth-action-error { color: #f5b3cb; font-size: 12px; line-height: 1.6; margin: 0; max-width: 260px; }
+html body .auth-experience .auth-submit.auth-action {
+  width: 100%; min-height: 50px; justify-content: space-between;
+  padding-inline: 20px; background: #d9ceee; border-color: #d9ceee;
+  color: #21192e; font-weight: 600;
+}
+html body .auth-experience .auth-submit.auth-action:not(:disabled):hover { background: #e8dff6; border-color: #e8dff6; color: #21192e; }
+html body .auth-experience .auth-submit.auth-action:not(:disabled):active { background: #cbbcdf; }
+#condoverse-navigation .account-signin.auth-action {
+  width: auto; min-width: 98px; height: 40px; min-height: 40px;
+  background: #e4dcef; border-color: #e4dcef; color: #261d34; font-weight: 600;
+}
+#condoverse-navigation .account-signin.auth-action:hover { background: #f0eaf7; border-color: #f0eaf7; color: #261d34; }
+#condoverse-navigation .account-signin.auth-action:active { background: #cfc2e0; border-color: #cfc2e0; }
+#condoverse-navigation .account-menu-trigger,
+#condoverse-navigation .account-menu-trigger:is(:hover, :active) { transition: none; animation: none; transform: none; box-shadow: none; }
+@media (max-width: 700px) {
+  #condoverse-navigation .account-signin.auth-action { min-width: 44px; width: 44px; height: 44px; padding: 0; }
+  #condoverse-navigation .auth-login-label { display: none; }
+}

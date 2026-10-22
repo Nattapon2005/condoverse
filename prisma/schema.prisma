@@ -1,0 +1,351 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "mysql"
+  url = env("DATABASE_URL")
+}
+enum Role {
+  USER
+  ADMIN
+}
+enum RoomStatus {
+  AVAILABLE
+  RESERVED
+  SOLD
+  MAINTENANCE
+  HIDDEN
+}
+enum BookingStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+enum AssetType {
+  IMAGE
+  GLB
+  GLTF
+  PANORAMA
+  FLOOR_PLAN
+  SEQUENCE
+  VIDEO
+  TEXTURE
+}
+enum SubmissionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+model User {
+  id String @id @default(cuid())
+  name String
+  email String @unique
+  passwordHash String
+  phone String?
+  avatar String? @db.MediumText
+  role Role @default(USER)
+  bookings Booking[]
+  favorites Favorite[]
+  recentViews RecentView[]
+  ownerSubscriptions OwnerSubscription[]
+  condoSubmissions CondoSubmission[] @relation("SubmissionOwner")
+  reviewedSubmissions CondoSubmission[] @relation("SubmissionReviewer")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Project {
+  id String @id @default(cuid())
+  name String
+  slug String @unique
+  description String @db.Text
+  address String
+  subdistrict String?
+  postalCode String?
+  contactName String?
+  contactPhone String?
+  developer String?
+  completionYear Int?
+  totalBuildings Int?
+  totalFloors Int?
+  totalUnits Int?
+  constructionStatus String?
+  tenure String?
+  listingType String @default("SALE")
+  rentalPrice Decimal? @db.Decimal(14,2)
+  commonFee Decimal? @db.Decimal(14,2)
+  depositMonths Int?
+  minimumLeaseMonths Int?
+  availableFrom DateTime?
+  contactRole String?
+  contactEmail String?
+  contactLine String?
+  publicContactFields Json?
+  countryCode String?
+  provinceCode String?
+  districtCode String?
+  subdistrictCode String?
+  duplicateKey String? @unique @db.VarChar(64)
+  lastVerifiedAt DateTime?
+  lastVerifiedBy String?
+  documents PrivateDocument[]
+  district String
+  province String
+  country String
+  latitude Float?
+  longitude Float?
+  startingPrice Decimal @db.Decimal(14,2)
+  coverImage String
+  gallery Json?
+  amenities Json?
+  sequence Json?
+  status String @default("ACTIVE")
+  published Boolean @default(false)
+  buildings Building[]
+  assets Asset[]
+  favorites Favorite[]
+  recentViews RecentView[]
+  sourceSubmission CondoSubmission? @relation("ApprovedProject")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([published,status])
+  @@index([country,province])
+}
+model CondoSubmission {
+  id String @id @default(cuid())
+  ownerId String
+  owner User @relation("SubmissionOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+  projectName String
+  description String @db.Text
+  addressLine String
+  subdistrict String
+  district String
+  province String
+  postalCode String
+  country String
+  latitude Float
+  longitude Float
+  startingPrice Decimal @db.Decimal(14,2)
+  contactName String
+  contactPhone String
+  details Json?
+  countryCode String?
+  provinceCode String?
+  districtCode String?
+  subdistrictCode String?
+  duplicateKey String? @unique @db.VarChar(64)
+  status SubmissionStatus @default(PENDING)
+  reviewNote String? @db.Text
+  reviewerId String?
+  reviewer User? @relation("SubmissionReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+  reviewedAt DateTime?
+  projectId String? @unique
+  project Project? @relation("ApprovedProject", fields: [projectId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status,createdAt])
+  @@index([ownerId,createdAt])
+}
+model Building {
+  id String @id @default(cuid())
+  projectId String
+  project Project @relation(fields:[projectId],references:[id],onDelete:Restrict)
+  name String
+  slug String
+  description String @db.Text
+  floorCount Int
+  modelAssetId String?
+  modelAsset Asset? @relation("BuildingAsset",fields:[modelAssetId],references:[id],onDelete:SetNull)
+  status String @default("ACTIVE")
+  floors Floor[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([projectId,slug])
+}
+model Floor {
+  id String @id @default(cuid())
+  buildingId String
+  building Building @relation(fields:[buildingId],references:[id],onDelete:Restrict)
+  floorNumber Int
+  name String
+  modelAssetId String?
+  modelAsset Asset? @relation("FloorAsset",fields:[modelAssetId],references:[id],onDelete:SetNull)
+  rooms Room[]
+  mappings ModelMapping[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([buildingId,floorNumber])
+}
+model RoomType {
+  id String @id @default(cuid())
+  name String
+  description String @db.Text
+  bedrooms Int
+  bathrooms Int
+  sizeSqm Float
+  modelAssetId String?
+  modelAsset Asset? @relation("RoomModelAsset",fields:[modelAssetId],references:[id],onDelete:SetNull)
+  floorPlanAssetId String?
+  floorPlanAsset Asset? @relation("RoomPlanAsset",fields:[floorPlanAssetId],references:[id],onDelete:SetNull)
+  gallery Json?
+  hotspots Json?
+  rooms Room[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Room {
+  id String @id @default(cuid())
+  floorId String
+  floor Floor @relation(fields:[floorId],references:[id],onDelete:Restrict)
+  roomTypeId String
+  roomType RoomType @relation(fields:[roomTypeId],references:[id],onDelete:Restrict)
+  roomNumber String
+  price Decimal @db.Decimal(14,2)
+  listingType String @default("SALE")
+  rentalPrice Decimal? @db.Decimal(14,2)
+  commonFee Decimal? @db.Decimal(14,2)
+  depositMonths Int?
+  minimumLeaseMonths Int?
+  availableFrom DateTime?
+  furnishing String?
+  balconySqm Float?
+  parkingSpaces Int?
+  status RoomStatus @default(AVAILABLE)
+  direction String
+  viewDescription String
+  published Boolean @default(true)
+  gallery Json?
+  panoramas Json?
+  bookings Booking[]
+  favorites Favorite[]
+  recentViews RecentView[]
+  mappings ModelMapping[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([floorId,roomNumber])
+  @@index([status,published,roomTypeId])
+}
+model Booking {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Restrict)
+  roomId String
+  room Room @relation(fields:[roomId],references:[id],onDelete:Restrict)
+  price Decimal @db.Decimal(14,2)
+  status BookingStatus @default(PENDING)
+  activeRoomId String? @unique
+  transactionType String @default("SALE")
+  phone String
+  notes String? @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([userId,createdAt])
+  @@index([status,createdAt])
+}
+model Favorite {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  projectId String?
+  project Project? @relation(fields:[projectId],references:[id],onDelete:Cascade)
+  roomId String?
+  room Room? @relation(fields:[roomId],references:[id],onDelete:Cascade)
+  createdAt DateTime @default(now())
+  @@unique([userId,projectId])
+  @@unique([userId,roomId])
+}
+model RecentView {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  projectId String?
+  project Project? @relation(fields:[projectId],references:[id],onDelete:Cascade)
+  roomId String?
+  room Room? @relation(fields:[roomId],references:[id],onDelete:Cascade)
+  viewedAt DateTime @default(now())
+  @@unique([userId,projectId])
+  @@unique([userId,roomId])
+  @@index([userId,viewedAt])
+}
+model Asset {
+  id String @id @default(cuid())
+  name String
+  type AssetType
+  url String
+  metadata Json?
+  projectId String?
+  project Project? @relation(fields:[projectId],references:[id],onDelete:SetNull)
+  buildings Building[] @relation("BuildingAsset")
+  floors Floor[] @relation("FloorAsset")
+  roomTypes RoomType[] @relation("RoomModelAsset")
+  floorPlans RoomType[] @relation("RoomPlanAsset")
+  mappings ModelMapping[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([type,projectId])
+}
+model ModelMapping {
+  id String @id @default(cuid())
+  assetId String
+  asset Asset @relation(fields:[assetId],references:[id],onDelete:Cascade)
+  nodeName String
+  floorId String?
+  floor Floor? @relation(fields:[floorId],references:[id],onDelete:Cascade)
+  roomId String?
+  room Room? @relation(fields:[roomId],references:[id],onDelete:Cascade)
+  @@unique([assetId,nodeName])
+}
+model RateLimit {
+  key String @id
+  count Int @default(1)
+  expiresAt DateTime
+  @@index([expiresAt])
+}
+
+model AuditLog {
+  id String @id @default(cuid())
+  actorId String?
+  actorName String
+  entity String
+  recordId String
+  action String
+  reason String? @db.Text
+  before Json?
+  after Json?
+  createdAt DateTime @default(now())
+  @@index([entity,recordId,createdAt])
+  @@index([createdAt])
+}
+
+model PrivateDocument {
+  id String @id @default(cuid())
+  projectId String
+  project Project @relation(fields:[projectId],references:[id],onDelete:Restrict)
+  name String
+  category String
+  mimeType String
+  size Int
+  content Bytes @db.LongBlob
+  uploadedById String
+  createdAt DateTime @default(now())
+  @@index([projectId,createdAt])
+}
+
+// Owner plans are activated by an administrator; no payment gateway is connected.
+model OwnerSubscription {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  cycle String @db.VarChar(10)
+  amount Int
+  status String @default("PENDING") @db.VarChar(12)
+  startsAt DateTime?
+  endsAt DateTime?
+  reviewedById String?
+  reviewNote String? @db.Text
+  reviewedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([userId,status,endsAt])
+  @@index([status,createdAt])
+}

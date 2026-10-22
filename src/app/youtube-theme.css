@@ -1,0 +1,424 @@
+/* Shared dark theme. Every rule excludes the Earth landing, including client navigation. */
+html body:not(:has(.earth-page)) {
+  --background: #0f0f0f;
+  --surface: #181818;
+  --surface-secondary: #272727;
+  --ink: #f1f1f1;
+  --muted: #aaa;
+  --accent: #3ea6ff;
+  --warm: #aaa;
+  --glass: #777;
+  --line: #ffffff26;
+  --tech-ice: #3ea6ff;
+  color: var(--ink);
+  background: var(--background);
+  color-scheme: dark;
+}
+html body:not(:has(.earth-page)) :is(.fx-project, .fx-viewer) {
+  --fx-ice: #aaa;
+  --fx-gold: #3ea6ff;
+  --fx-muted: #aaa;
+  --fx-line: #ffffff26;
+  background: var(--background);
+  color: var(--ink);
+}
+/* Surfaces: forms, account, administration, gallery, project details and viewer chrome. */
+html
+  body:not(:has(.earth-page))
+  :is(
+    .panel,
+    .filter-bar.collection-filters,
+    .auth-page.auth-experience,
+    .auth-experience .auth-panel,
+    .auth-experience .auth-form,
+    .booking-summary,
+    .booking-card,
+    .saved-card,
+    .project-card,
+    .condo-form,
+    .condo-login,
+    .submission-card,
+    .residence-summary,
+    .insight-card,
+    .admin-sidebar,
+    .admin-header,
+    .admin-table,
+    .admin-stat-grid > a,
+    .bulk-panel,
+    .record-dialog,
+    .confirm-dialog,
+    .dialog-header,
+    .upload-panel,
+    .mapping-guide,
+    .location-result,
+    .fx-dossier,
+    .fx-tour-dossier,
+    .fx-fact,
+    .fx-story-stage,
+    .fx-photo-ring.fx-coverflow,
+    .fx-photo-dialog.fx-photo-dialog,
+    .project-location-map,
+    .project-map-unavailable,
+    .scene-recovery-content,
+    .model-loading,
+    .viewer-sidebar,
+    .selected-room
+  ) {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: none;
+}
+html
+  body:not(:has(.earth-page))
+  :is(
+    .admin-layout,
+    .viewer-page,
+    .fx-hero,
+    .fx-empty-viewer,
+    .fx-photo-thumbnails
+  ) {
+  background: var(--background);
+}
+html
+  body:not(:has(.earth-page))
+  :is(
+    .account-stats > a,
+    .collection-select-trigger,
+    .collection-select-popover,
+    .auth-emblem,
+    .auth-story-marker,
+    .project-map-pin,
+    .admin-user > span
+  ) {
+  background: var(--surface-secondary);
+  border-color: var(--line);
+  color: var(--ink);
+  box-shadow: none;
+}
+html body:not(:has(.earth-page)) :is(.fx-story::before, .fx-coverflow-halo) {
+  background: none;
+}
+html body:not(:has(.earth-page)) .fx-facts {
+  background: var(--line);
+  border-color: var(--line);
+}
+html
+  body:not(:has(.earth-page))
+  :is(
+    .fx-coverflow-floor,
+    .fx-coverflow-card,
+    .fx-photo-ring.fx-coverflow .fx-coverflow-card.is-active
+  ) {
+  border-color: #ffffff40;
+  box-shadow: 0 16px 40px #0006;
+}
+html
+  body:not(:has(.earth-page))
+  :is(.fx-photo-viewer-stage, .fx-chapter-tabs button[aria-selected="true"]) {
+  background: #ffffff08;
+}
+/* Text retains hierarchy without the previous gold/cyan tint. */
+html
+  body:not(:has(.earth-page))
+  :is(
+    .auth-experience .auth-form > .muted,
+    .auth-experience .auth-switch,
+    .auth-experience .auth-footnote,
+    .auth-back,
+    .auth-input-icon,
+    .collection-select-caption,
+    .collection-select-caption > span,
+    .collection-select-popover small,
+    .collection-select-chevron,
+    .collection-select-icon,
+    .collection-filters .collection-select > label,
+    .collection-filters .availability-filter,
+    .fx-story-heading > p,
+    .fx-fact dt,
+    .fx-fact-index,
+    .fx-fact-index > span,
+    .fx-photo-viewer-header > div > span,
+    .fx-photo-viewer-caption span,
+    .fx-photo-viewer-caption a,
+    .fx-coverflow-meta,
+    .fx-coverflow-category,
+    .project-map-heading > div > span,
+    .project-map-footer > p,
+    .project-map-footer > small,
+    .project-map-unavailable span,
+    .residence-summary span,
+    .residence-summary > small,
+    .residence-list-heading small,
+    .residence-card-details span,
+    .residence-card-footer small,
+    .residence-scroll-hint,
+    .residence-sidebar .sidebar-top label,
+    .fx-tour-dossier-label,
+    .fx-tour-dossier code
+  ) {
+  color: var(--muted);
+}
+html
+  body:not(:has(.earth-page))
+  :is(
+    .fx-fact dd,
+    .project-map-heading h3,
+    .auth-experience label,
+    .residence-sidebar .residence-card-footer strong
+  ) {
+  color: var(--ink);
+}
+html
+  body:not(:has(.earth-page))
+  :is(
+    .auth-form .eyebrow,
+    .auth-story .eyebrow,
+    .auth-benefits svg,
+    .auth-switch a,
+    .residence-selected-label
+  ) {
+  color: var(--accent);
+}
+html body:not(:has(.earth-page)) :is(.brand, nav a):hover {
+  text-shadow: none;
+}
+/* YouTube-style white primary actions, gray secondary actions, blue text links. */
+html
+  body:not(:has(.earth-page))
+  :is(
+    .btn,
+    .fx-button,
+    .auth-experience .auth-submit,
+    .collection-filters > .btn,
+    .project-map-actions .project-map-directions
+  ) {
+  background: #f1f1f1;
+  color: #0f0f0f;
+  border-color: #f1f1f1;
+  box-shadow: none;
+}
+html
+  body:not(:has(.earth-page))
+  :is(
+    .btn,
+    .fx-button,
+    .auth-experience .auth-submit,
+    .collection-filters > .btn,
+    .project-map-actions .project-map-directions
+  ):hover {
+  background: #d9d9d9;
+  color: #0f0f0f;
+  border-color: #d9d9d9;
+  box-shadow: none;
+}
+html
+  body:not(:has(.earth-page))
+  :is(
+    .btn.light,
+    .btn.outline,
+    .icon-btn,
+    .fx-photo-close,
+    .fx-photo-viewer-prev,
+    .fx-photo-viewer-next,
+    .project-map-actions a:not(.project-map-directions)
+  ) {
+  background: #272727;
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: none;
+}
+html
+  body:not(:has(.earth-page))
+  :is(
+    .btn.light,
+    .btn.outline,
+    .icon-btn,
+    .fx-photo-close,
+    .fx-photo-viewer-prev,
+    .fx-photo-viewer-next,
+    .project-map-actions a:not(.project-map-directions)
+  ):hover {
+  background: #3f3f3f;
+  color: #fff;
+  border-color: #777;
+}
+html body:not(:has(.earth-page)) :is(.text-button, .auth-switch a) {
+  color: var(--accent);
+}
+html
+  body:not(:has(.earth-page))
+  :is(
+    input,
+    select,
+    textarea,
+    .auth-experience input,
+    .collection-filters .availability-filter input
+  ) {
+  background: #121212;
+  color: var(--ink);
+  border-color: #444;
+  accent-color: var(--accent);
+  box-shadow: none;
+}
+html body:not(:has(.earth-page)) option {
+  background: #212121;
+  color: var(--ink);
+}
+html body:not(:has(.earth-page)) :is(input, textarea)::placeholder {
+  color: #aaa;
+}
+html body:not(:has(.earth-page)) :is(input, select, textarea):focus,
+html body:not(:has(.earth-page)) .auth-experience input:focus {
+  background: #121212;
+  color: var(--ink);
+  border-color: var(--accent);
+  outline-color: var(--accent);
+  box-shadow: none;
+}
+html
+  body:not(:has(.earth-page))
+  :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: var(--accent);
+}
+html
+  body:not(:has(.earth-page))
+  .collection-filters
+  .availability-filter
+  input:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 4px #121212;
+}
+html
+  body:not(:has(.earth-page))
+  :is(
+    .account-nav > a.active,
+    .admin-sidebar nav > a.active,
+    .collection-select-popover li[aria-selected="true"],
+    .collection-select-popover li.is-highlighted
+  ) {
+  background: #3f3f3f;
+  color: #fff;
+  border-color: #777;
+  box-shadow: none;
+}
+html
+  body:not(:has(.earth-page))
+  :is(
+    .collection-select[data-open="true"],
+    .collection-select[data-selected="true"]
+  )
+  .collection-select-trigger {
+  background: #3f3f3f;
+  border-color: #777;
+}
+html
+  body:not(:has(.earth-page))
+  :is(.collection-select-chevron, .collection-select-popover li > svg) {
+  color: var(--ink);
+}
+html
+  body:not(:has(.earth-page))
+  :is(
+    .account-nav > a,
+    .admin-sidebar nav > a,
+    .collection-select-trigger
+  ):hover {
+  background: #303030;
+  color: var(--ink);
+  border-color: #777;
+}
+html
+  body:not(:has(.earth-page))
+  :is(.project-card, .saved-card, .admin-stat-grid > a):hover {
+  border-color: #777;
+  box-shadow: none;
+}
+html
+  body:not(:has(.earth-page))
+  :is(
+    .viewer-title,
+    .room-view-info,
+    .viewer-stage-bottom > .row,
+    .viewer-stage-bottom .btn,
+    .room-toolbar,
+    .hotspot,
+    .walk-help,
+    .walk-pad button,
+    .panorama-scenes select,
+    .transition-label
+  ) {
+  background: #181818ed;
+  color: var(--ink);
+  border-color: #ffffff40;
+  box-shadow: none;
+}
+html
+  body:not(:has(.earth-page))
+  .fx-viewer
+  .residence-sidebar
+  .room-option.active {
+  background: #303030;
+  border-color: #aaa;
+  box-shadow: inset 3px 0 #f1f1f1;
+}
+html
+  body:not(:has(.earth-page))
+  .residence-sidebar
+  .selected-room-actions
+  .btn.light {
+  color: var(--ink);
+  border-color: #555;
+}
+html
+  body:not(:has(.earth-page))
+  :is(
+    .room-toolbar button.active,
+    .residence-view-switch .btn.light[aria-pressed="true"]
+  ) {
+  background: #f1f1f1;
+  color: #0f0f0f;
+}
+html body:not(:has(.earth-page)) .residence-card-details span {
+  background: #ffffff08;
+  border-color: var(--line);
+}
+html
+  body:not(:has(.earth-page))
+  :is(.record-dialog, .fx-photo-dialog)::backdrop {
+  background: #000c;
+}
+html body:not(:has(.earth-page)) .confirm-backdrop {
+  background: #000c;
+}
+html body:not(:has(.earth-page)) :is(.notice, .mapping-note) {
+  background: #272727;
+  border-color: #555;
+  color: var(--ink);
+}
+html body:not(:has(.earth-page)) .error-box {
+  background: #392020;
+  border-color: #aa4545;
+  color: #ffb4b4;
+}
+html body:not(:has(.earth-page)) .activity-bar {
+  background: linear-gradient(#3ea6ff, #267abf);
+}
+html
+  body:not(:has(.earth-page))
+  :is(.status-meter progress, .model-loading progress) {
+  accent-color: var(--accent);
+}
+html body:not(:has(.earth-page)) .auth-experience .auth-visual::after {
+  background: linear-gradient(
+    180deg,
+    #0002,
+    transparent 30%,
+    #0f0f0f99 65%,
+    #0f0f0fed
+  );
+}
+html body:not(:has(.earth-page)) .auth-experience .auth-visual {
+  background-color: #181818;
+}

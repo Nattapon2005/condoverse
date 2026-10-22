@@ -1,0 +1,533 @@
+.viewer-page {
+  width: calc(100% - 2 * var(--page-gutter));
+  max-width: calc(var(--page-width) - 2 * var(--page-gutter));
+  margin-inline: auto;
+  min-height: 100svh;
+  background: #e8eae4;
+}
+.model-loading {
+  display: grid;
+  gap: 12px;
+  width: min(270px, 72vw);
+  padding: 20px;
+  border: 1px solid #c6cbc1;
+  border-radius: 12px;
+  background: #fbfaf7;
+  color: #26362e;
+  text-align: center;
+  box-shadow: 0 8px 30px #00000012;
+}
+.model-loading progress { width: 100%; accent-color: #355d48; }
+.model-loading small { line-height: 1.5; }
+.scene-recovery { position: relative; height: 100%; min-height: 260px; overflow: hidden; padding-block: 150px 80px; box-sizing: border-box; }
+.scene-recovery-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .3; }
+.scene-recovery-content { position: relative; z-index: 3; max-width: 340px; padding: 20px; margin: 20px; background: #0b1922; color: #eef3f2; border: 1px solid #36505e; border-radius: 12px; text-align: center; }
+.scene-recovery-content .notice { color: #eef3f2; background: transparent; border: 0; margin: 0; padding: 0; font-size: .85rem; line-height: 1.6; }
+.scene-recovery-content .room-unavailable { position: static; padding: 0; }
+.scene-recovery-content .btn { margin-top: 12px; }
+.viewer-stage-bottom { flex-wrap: wrap; }
+.viewer-header {
+  height: 76px;
+  background: var(--background);
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8rem;
+}
+.viewer-header .brand {
+  font-size: 0.95rem;
+}
+.viewer-breadcrumb {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: var(--muted);
+}
+.viewer-main {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  height: calc(100svh - 76px);
+  min-height: 650px;
+}
+.building-stage {
+  position: relative;
+  min-width: 0;
+}
+.building-stage > div:has(> canvas) {
+  height: 100% !important;
+}
+.viewer-title {
+  position: absolute;
+  top: 35px;
+  left: 40px;
+  z-index: 2;
+  pointer-events: none;
+}
+.viewer-title h1 {
+  font-size: 2.7rem;
+  margin: 8px 0;
+}
+.viewer-title p {
+  font-size: 0.8rem;
+}
+.viewer-title .eyebrow {
+  font-size: 0.65rem;
+}
+.viewer-sidebar {
+  background: #fbfaf7;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 1px solid var(--line);
+}
+.sidebar-top {
+  padding: 25px;
+}
+.sidebar-top .eyebrow {
+  font-size: 0.65rem;
+}
+.sidebar-top label {
+  font-size: 0.75rem;
+}
+.floor-heading {
+  padding: 17px 25px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+.floor-list {
+  overflow: auto;
+  flex: 1;
+  min-height: 120px;
+}
+.floor-option {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 25px;
+  text-align: left;
+}
+.floor-option:hover {
+  background: #eee9df;
+}
+.floor-number {
+  font-size: 1.4rem;
+  color: var(--accent);
+  font-weight: 300;
+}
+.floor-option > span:nth-child(2) {
+  flex: 1;
+  font-size: 0.85rem;
+}
+.floor-option small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.68rem;
+  margin-top: 4px;
+}
+.viewer-legend {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  padding: 22px 10px;
+  border-top: 1px solid var(--line);
+  font-size: 0.67rem;
+}
+.viewer-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.viewer-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.viewer-legend .AVAILABLE {
+  background: var(--available);
+}
+.viewer-legend .RESERVED {
+  background: var(--reserved);
+}
+.viewer-legend .SOLD {
+  background: var(--sold);
+}
+.viewer-stage-bottom {
+  position: absolute;
+  bottom: 24px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  font-size: 0.7rem;
+  color: #5e6868;
+}
+.viewer-stage-bottom .btn {
+  font-size: 0.7rem;
+  padding: 9px 12px;
+}
+.canvas-loading {
+  white-space: nowrap;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.transition-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffffde;
+  border: 1px solid var(--line);
+  padding: 14px 24px;
+  pointer-events: none;
+  font-size: 0.85rem;
+}
+.room-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 22px 25px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+}
+.room-option.active {
+  background: #eae4da;
+  box-shadow: inset 3px 0 var(--accent);
+}
+.room-option strong {
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+.room-option p {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin: 10px 0;
+}
+.room-option > span {
+  font-size: 0.9rem;
+}
+.room-option .badge {
+  font-size: 0.6rem;
+}
+.text-button {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  font-size: 0.75rem;
+}
+.selected-room {
+  padding: 24px;
+  border-top: 1px solid var(--line);
+  background: white;
+}
+.selected-room h2 {
+  font-size: 1.9rem;
+}
+.selected-room p {
+  font-size: 0.8rem;
+}
+.selected-room .eyebrow {
+  font-size: 0.65rem;
+}
+.selected-room .btn {
+  display: flex;
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px;
+}
+.disabled-link {
+  pointer-events: none;
+  opacity: 0.5;
+}
+.mapping-note {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin: 0;
+  padding: 15px 25px;
+  background: #f0eade;
+}
+.room-full-view {
+  height: calc(100svh - 76px);
+  min-height: 600px;
+  position: relative;
+}
+.room-full-view > .canvas-container {
+  width: 100%;
+  height: 100%;
+}
+.room-toolbar {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: #fcfbf8f5;
+  border: 1px solid var(--line);
+  display: flex;
+  padding: 6px;
+  box-shadow: 0 8px 30px #0001;
+}
+.room-toolbar button {
+  border: 0;
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 20px;
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+.room-toolbar button.active {
+  background: var(--ink);
+  color: white;
+}
+.room-view-info {
+  position: absolute;
+  top: 30px;
+  left: 35px;
+  z-index: 4;
+  pointer-events: none;
+}
+.room-view-info h1 {
+  font-size: 2.4rem;
+  margin: 8px 0;
+}
+.room-view-info p {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.room-view-actions {
+  position: absolute;
+  top: 30px;
+  right: 35px;
+  z-index: 5;
+  display: grid;
+  gap: 12px;
+}
+.room-view-actions .btn {
+  font-size: 0.75rem;
+}
+.hotspot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #c8b59b;
+  background: #fffffff0;
+  font-size: 0.7rem;
+  padding: 7px 10px;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px #0001;
+}
+.hotspot i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.walk-help {
+  position: absolute;
+  bottom: 115px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fffffff0;
+  padding: 10px 18px;
+  font-size: 0.75rem;
+  text-align: center;
+  z-index: 6;
+}
+.walk-pad {
+  position: absolute;
+  bottom: 115px;
+  left: 25px;
+  display: grid;
+  grid-template-columns: repeat(3, 42px);
+  gap: 4px;
+  z-index: 6;
+}
+.walk-pad button {
+  height: 42px;
+  background: #ffffffdc;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+}
+.panorama-scenes {
+  position: absolute;
+  top: 105px;
+  right: 35px;
+  z-index: 5;
+}
+.panorama-scenes select {
+  width: 180px;
+  background: #fffffff0;
+  font-size: 0.8rem;
+}
+.plan-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 100px 15% 120px;
+}
+.room-unavailable {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 30px;
+  text-align: center;
+}
+.room-unavailable .notice {
+  max-width: 450px;
+}
+.panorama-label {
+  color: white;
+  text-shadow: 0 1px 4px black;
+}
+.room-full-view.is-panorama .room-view-info p,
+.room-full-view.is-panorama .room-view-info h1 {
+  color: white;
+  text-shadow: 0 1px 5px black;
+}
+@media (max-width: 1000px) {
+  .viewer-main {
+    grid-template-columns: 1fr 300px;
+  }
+  .viewer-breadcrumb {
+    max-width: 350px;
+    font-size: 0.7rem;
+  }
+  .viewer-title {
+    left: 25px;
+    top: 25px;
+  }
+  .viewer-stage-bottom > .row {
+    display: none;
+  }
+  .viewer-stage-bottom {
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 700px) {
+  .viewer-header {
+    height: 66px;
+    padding: 0 20px;
+  }
+  .viewer-header .desktop,
+  .viewer-breadcrumb {
+    display: none;
+  }
+  .viewer-main {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+  .building-stage {
+    height: 60svh;
+    min-height: 420px;
+  }
+  .viewer-sidebar {
+    height: 600px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .viewer-title h1 {
+    font-size: 2.2rem;
+  }
+  .viewer-title p {
+    font-size: 0.7rem;
+  }
+  .viewer-title .eyebrow {
+    margin-bottom: 8px;
+  }
+  .sidebar-top {
+    padding: 20px;
+  }
+  .floor-list {
+    min-height: 200px;
+  }
+  .viewer-stage-bottom {
+    bottom: 15px;
+    right: 15px;
+  }
+  .room-full-view {
+    height: calc(100svh - 66px);
+    min-height: 620px;
+  }
+  .room-toolbar {
+    bottom: 20px;
+    width: calc(100% - 28px);
+    justify-content: space-between;
+  }
+  .room-toolbar button {
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    padding: 9px 5px;
+    font-size: 0.65rem;
+  }
+  .room-view-info {
+    left: 20px;
+    top: 20px;
+  }
+  .room-view-info h1 {
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+  .room-view-info p {
+    font-size: 0.65rem;
+    line-height: 1.4;
+    margin: 4px 0;
+  }
+  .room-viewer .viewer-header {
+    gap: 12px;
+    padding-inline: 16px;
+  }
+  .room-viewer .viewer-header > a {
+    flex-shrink: 0;
+  }
+  .room-viewer .viewer-header > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.65rem;
+  }
+  .room-view-actions {
+    right: 20px;
+    top: 100px;
+  }
+  .room-view-actions .btn {
+    padding: 9px 12px;
+    font-size: 0.65rem;
+  }
+  .walk-help {
+    bottom: 110px;
+    left: auto;
+    right: 20px;
+    transform: none;
+    width: 145px;
+    font-size: 0.67rem;
+  }
+  .panorama-scenes {
+    top: 160px;
+    right: 20px;
+  }
+  .panorama-scenes select {
+    width: 145px;
+  }
+  .plan-image {
+    padding: 140px 20px 110px;
+  }
+}

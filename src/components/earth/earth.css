@@ -1,0 +1,616 @@
+.earth-page {
+  height: 100svh;
+  min-height: 650px;
+  position: relative;
+  overflow: hidden;
+  background: #03090f;
+  color: #f3f3f1;
+}
+.earth-attribution {
+  position: absolute;
+  bottom: 8px;
+  right: 16px;
+  z-index: 35;
+  font-size: 10px;
+  color: #b5c0cb;
+}
+.earth-stage {
+  position: absolute;
+  inset: -5% -6% -8% 4%;
+  cursor: grab;
+}
+.earth-stage:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(3, 9, 15, 0.7),
+    transparent 35%,
+    transparent 80%,
+    rgba(3, 9, 15, 0.35)
+  );
+}
+.earth-header {
+  position: absolute;
+  left: 3.4%;
+  right: 3.4%;
+  top: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 40;
+}
+.earth-brand {
+  font-size: 1.7rem;
+  letter-spacing: 0.44em;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.earth-brand span {
+  display: block;
+  font-size: 0.61rem;
+  letter-spacing: 0.33em;
+  margin-top: 7px;
+}
+.earth-header nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 0.8rem;
+  color: #c1c5c7;
+}
+.earth-header nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.earth-account {
+  border: 1px solid #ffffff35;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+}
+.earth-left-panel {
+  position: absolute;
+  left: 3.4%;
+  top: clamp(125px, 18svh, 200px);
+  bottom: max(150px, 18svh);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  pointer-events: none;
+  z-index: 40;
+}
+.region-nav {
+  display: grid;
+  gap: 22px;
+  border-left: 1px solid #ffffff28;
+  padding: 5px 0;
+  pointer-events: auto;
+  flex-shrink: 0;
+}
+.region-nav button {
+  background: none;
+  border: 0;
+  text-align: left;
+  padding: 0 22px;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: #91969b;
+  position: relative;
+}
+.region-nav button.active {
+  color: #fff;
+}
+.region-nav button.active:before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffe7bd;
+  box-shadow: 0 0 16px 4px #ffd99350;
+  position: absolute;
+  left: -3px;
+  top: 7px;
+}
+.world-stats {
+  position: absolute;
+  right: 3.4%;
+  top: 130px;
+  width: 260px;
+}
+.world-stats > p {
+  font-size: 0.58rem;
+  letter-spacing: 0.35em;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #ffffff25;
+  color: #a8acaf;
+}
+.world-stats > div {
+  display: flex;
+  justify-content: space-between;
+}
+.world-stats strong {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: #d0d1d0;
+}
+.world-stats span {
+  display: block;
+  font-size: 0.56rem;
+  letter-spacing: 0.15em;
+  color: #939da3;
+  margin-top: 5px;
+}
+.earth-intro {
+  flex-shrink: 0;
+  pointer-events: none;
+}
+.earth-kicker {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  color: #b9a58b;
+}
+.earth-intro h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.6rem, 3.8vw, 4.2rem);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  margin: 20px 0 25px;
+  text-shadow: 0 2px 30px #000;
+}
+.earth-intro h1 span {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+  color: #a5afb8;
+  margin-top: 20px;
+}
+.earth-link {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #bdab92;
+  color: #e9dcc8;
+  font-size: 0.78rem;
+  padding: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  pointer-events: auto;
+}
+.earth-bottom {
+  position: absolute;
+  bottom: 47px;
+  left: 3.4%;
+  right: 3.4%;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.compass {
+  display: grid;
+  gap: 16px;
+  color: #b4b9bb;
+}
+.compass span {
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+}
+.earth-bottom-center {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.56rem;
+  letter-spacing: 0.24em;
+  color: #a4aeb5;
+}
+.globe-controls {
+  display: flex;
+  border: 1px solid #ffffff28;
+  pointer-events: auto;
+}
+.globe-controls button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-right: 1px solid #ffffff20;
+  background: #080e1580;
+  color: #c0c8ce;
+}
+.globe-controls button:last-child {
+  border: 0;
+}
+.earth-explore-footer {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.53rem;
+  letter-spacing: 0.19em;
+  color: #959fa8;
+}
+.earth-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 0;
+  height: 0;
+}
+.earth-marker > button {
+  flex-shrink: 0;
+  position: absolute;
+  left: -11px;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #dfcfac;
+  border-radius: 50%;
+  background: #f6d6a325;
+  box-shadow: 0 0 22px 7px #edbd6433;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.earth-marker > button i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff0ce;
+  box-shadow: 0 0 12px #ffe7a4;
+}
+.earth-marker.selected > button,
+.earth-marker > button:hover {
+  transform: scale(1.35);
+  background: #ffdaa24d;
+}
+.earth-marker b {
+  position: absolute;
+  left: 17px;
+  top: -11px;
+  background: #b59874;
+  border-radius: 10px;
+  font-size: 10px;
+  line-height: 17px;
+  width: 17px;
+  color: white;
+}
+.earth-marker > span {
+  position: absolute;
+  left: 28px;
+  top: -27px;
+  white-space: nowrap;
+  font-size: 0.66rem;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: white;
+  text-shadow: 0 1px 5px black;
+  pointer-events: none;
+  border-bottom: 1px solid #ffffff50;
+  padding-bottom: 3px;
+}
+.earth-marker > span:before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 19px;
+  width: 22px;
+  height: 1px;
+  background: #e8d5ac;
+  transform: rotate(-38deg);
+  transform-origin: right;
+}
+.earth-marker small {
+  display: block;
+  font-size: 0.49rem;
+  color: #b8c0c3;
+  letter-spacing: 0.09em;
+}
+.earth-marker.label-low > span { top: 16px; }
+.earth-marker.label-low > span:before { top: 3px; transform: rotate(38deg); }
+.condo-preview {
+  position: absolute;
+  z-index: 45;
+  left: 55%;
+  top: 58%;
+  width: 370px;
+  display: grid;
+  grid-template-columns: 115px 1fr;
+  background: rgba(8, 14, 21, 0.94);
+  border: 1px solid #ffffff30;
+  border-radius: 4px;
+  box-shadow: 0 18px 60px #0006;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+.condo-preview > img {
+  width: 115px;
+  height: 100%;
+  min-height: 185px;
+}
+.condo-preview > div {
+  padding: 19px 19px 15px;
+}
+.condo-preview h2 {
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  margin: 5px 0 10px;
+}
+.preview-location {
+  font-size: 0.65rem;
+  color: #a3adb6;
+}
+.condo-preview p {
+  font-size: 0.78rem;
+  margin-bottom: 5px;
+}
+.available-count {
+  font-size: 0.68rem;
+  color: #a9bda9;
+}
+.condo-preview a {
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 1px solid #ffffff20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  color: #e4c9a3;
+}
+.preview-close {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  background: none;
+  border: 0;
+  color: #b1bbc1;
+  padding: 3px;
+}
+.earth-discovery {
+  position: absolute;
+  z-index: 50;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(500px, 100%);
+  background: var(--background);
+  color: var(--ink);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  box-shadow: -20px 0 70px #0005;
+}
+.earth-discovery h2 {
+  font-size: 2.8rem;
+  margin: 0;
+}
+.discovery-results {
+  overflow: auto;
+  flex: 1;
+}
+.discovery-results article {
+  display: flex;
+  gap: 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.discovery-image {
+  border: 0;
+  padding: 0;
+  background: none;
+  width: 95px;
+  flex-shrink: 0;
+}
+.discovery-image img {
+  width: 100%;
+  height: 125px;
+}
+.discovery-results h3 {
+  font-size: 1.05rem;
+  margin: 4px 0 8px;
+}
+.discovery-results p {
+  font-size: 0.73rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.discovery-results a:last-child {
+  font-size: 0.73rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.earth-loading {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  color: #c4d3de;
+}
+.earth-loading span {
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+  margin-top: 14px;
+  color: #8d9caa;
+}
+.earth-canvas-loading {
+  white-space: nowrap;
+  color: #c7d1d9;
+  font-size: 0.8rem;
+}
+.earth-error {
+  position: absolute;
+  bottom: 130px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #16212c;
+  padding: 15px 25px;
+  font-size: 0.85rem;
+  border: 1px solid #ffffff30;
+  z-index: 40;
+}
+@media (min-width: 1600px) {
+  .earth-stage {
+    inset: -10% 0 -15% 8%;
+  }
+  .condo-preview {
+    left: 57%;
+  }
+}
+@media (max-width: 1000px) {
+  .earth-intro h1 {
+    font-size: 2.8rem;
+  }
+  .world-stats {
+    width: 210px;
+  }
+  .earth-stage {
+    inset: 0 -30% 0 -12%;
+  }
+  .condo-preview {
+    left: auto;
+    right: 5%;
+    top: 60%;
+  }
+  .earth-header nav > a:first-child {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .earth-page {
+    min-height: 700px;
+  }
+  .earth-header {
+    top: 24px;
+    left: 22px;
+    right: 22px;
+  }
+  .earth-brand {
+    font-size: 1.2rem;
+    letter-spacing: 0.29em;
+  }
+  .earth-brand span {
+    font-size: 0.48rem;
+    letter-spacing: 0.17em;
+  }
+  .earth-stage {
+    inset: 8% -60% 13% -55%;
+  }
+  .earth-left-panel {
+    left: 22px;
+    top: 130px;
+    bottom: 113px;
+  }
+  .region-nav {
+    gap: 16px;
+  }
+  .region-nav button {
+    font-size: 0.59rem;
+    padding-left: 15px;
+  }
+  .world-stats {
+    right: 22px;
+    top: 122px;
+    width: 145px;
+  }
+  .world-stats > p {
+    font-size: 0.44rem;
+    letter-spacing: 0.15em;
+  }
+  .world-stats strong {
+    font-size: 1.15rem;
+  }
+  .world-stats span {
+    font-size: 0.43rem;
+    letter-spacing: 0.07em;
+  }
+  .earth-intro h1 {
+    font-size: 2.1rem;
+    margin: 10px 0 14px;
+  }
+  .earth-intro h1 span {
+    font-size: 0.7rem;
+    margin-top: 10px;
+  }
+  .earth-kicker {
+    font-size: 0.45rem;
+  }
+  .earth-link {
+    font-size: 0.7rem;
+  }
+  .earth-bottom {
+    bottom: 30px;
+    left: 22px;
+    right: 22px;
+  }
+  .compass svg {
+    width: 30px;
+    height: 30px;
+  }
+  .compass {
+    gap: 7px;
+  }
+  .compass span {
+    font-size: 0.46rem;
+  }
+  .earth-bottom-center,
+  .earth-explore-footer {
+    display: none;
+  }
+  .condo-preview {
+    left: 22px;
+    right: 22px;
+    top: auto;
+    bottom: 115px;
+    width: auto;
+    grid-template-columns: 100px 1fr;
+  }
+  .condo-preview > img {
+    width: 100px;
+  }
+  .earth-discovery {
+    padding: 25px;
+  }
+  .earth-marker > span {
+    font-size: 0.57rem;
+  }
+  .earth-marker small {
+    font-size: 0.45rem;
+  }
+}
+@media (min-width: 701px) and (max-height: 800px) {
+  .earth-left-panel {
+    top: 125px;
+    bottom: 150px;
+    gap: 24px;
+  }
+  .region-nav { gap: 12px; }
+  .earth-intro h1 {
+    font-size: 2.6rem;
+    margin: 14px 0 18px;
+  }
+  .earth-intro h1 span { margin-top: 14px; }
+}

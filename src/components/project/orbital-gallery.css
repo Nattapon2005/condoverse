@@ -1,0 +1,108 @@
+/* Circular photo portals. Scoped to the project gallery; modal images stay uncropped. */
+html body:not(:has(.earth-page)) .orbital-gallery.fx-photo-ring.fx-coverflow {
+  --card-step: 255px;
+  min-height: 680px;
+  background: radial-gradient(ellipse at 50% 40%, #3ea6ff0d, transparent 55%), #121212;
+  border: 1px solid #ffffff20;
+  border-radius: 28px;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+html body .orbital-gallery::before {
+  inset: 52% -20% -35%;
+  background-image: linear-gradient(#ffffff0b 1px, transparent 1px), linear-gradient(90deg,#ffffff0b 1px,transparent 1px);
+  background-size: 60px 60px;
+}
+html body .orbital-gallery::after { background: linear-gradient(transparent 80%, #121212); }
+html body .orbital-gallery .fx-coverflow-space { inset: 88px 0 104px; perspective: 1200px; }
+html body:not(:has(.earth-page)) .orbital-gallery .fx-coverflow-card {
+  width: 350px; height: 470px; border: 0; border-radius: 0;
+  background: transparent; box-shadow: none; color: #f1f1f1;
+}
+html body:not(:has(.earth-page)) .orbital-gallery .fx-coverflow-card.is-active {
+  border: 0; box-shadow: none;
+}
+html body .orbital-gallery .fx-coverflow-card img {
+  inset: 12px; width: calc(100% - 24px); height: auto; aspect-ratio: 1;
+  border-radius: 50%; border: 1px solid #ffffff60;
+  box-shadow: 0 24px 45px #0009;
+  object-fit: cover; filter: brightness(.85) saturate(.8);
+}
+html body .orbital-gallery .fx-coverflow-card.is-active img { filter: none; }
+html body .orbital-gallery .fx-coverflow-card::before {
+  content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 1;
+  border-radius: 50%; border: 1px solid #ffffff38;
+  background: conic-gradient(from 35deg, #ffffff30, transparent 20%, #ffffff08 45%, #ffffff40 60%, transparent 80%);
+  box-shadow: inset 0 0 0 5px #ffffff04, 0 20px 50px #0006;
+  pointer-events: none;
+}
+html body .orbital-gallery .fx-coverflow-card.is-active::before {
+  border-color: #74bdff90;
+  box-shadow: inset 0 0 0 5px #ffffff06, 0 0 32px #3ea6ff18, 0 24px 50px #0008;
+}
+html body .orbital-gallery .fx-coverflow-card::after {
+  inset: 12px 12px auto; height: auto; aspect-ratio: 1; border-radius: 50%;
+  background: linear-gradient(150deg,#ffffff22,transparent 40%,#0003);
+  border: 0; box-shadow: inset 0 0 30px #0003;
+}
+html body .orbital-gallery .fx-coverflow-card-top {
+  inset: 283px 58px auto; z-index: 2; justify-content: center;
+  font: 10px monospace; letter-spacing: .12em;
+}
+html body .orbital-gallery .fx-coverflow-card-top > span:first-child { display: none; }
+html body .orbital-gallery .fx-coverflow-card-top > span:last-child {
+  padding: 6px 12px; border-radius: 20px; color: #fff;
+  background: #0f0f0fcc; border: 1px solid #ffffff38;
+}
+html body .orbital-gallery .fx-coverflow-card-caption {
+  inset: 365px 0 auto; padding: 0 12px; gap: 10px;
+  text-align: center; align-items: center; background: none; border-radius: 0;
+}
+html body .orbital-gallery .fx-coverflow-card-caption strong {
+  font-size: 25px; font-weight: 500; line-height: 1.2;
+  max-width: 100%; overflow-wrap: anywhere;
+}
+html body:not(:has(.earth-page)) .orbital-gallery .fx-coverflow-card .fx-coverflow-category { color: #aaa; font-size: 9px; letter-spacing: .18em; }
+html body:not(:has(.earth-page)) .orbital-gallery .fx-coverflow-card .fx-coverflow-cta {
+  background: #272727; border: 1px solid #ffffff25; color: #f1f1f1;
+  width: auto; min-width: 170px; padding: 10px 18px; gap: 18px; box-shadow: none;
+}
+html body:not(:has(.earth-page)) .orbital-gallery .fx-coverflow-card.is-active .fx-coverflow-cta { background: #f1f1f1; border-color: #f1f1f1; color: #0f0f0f; }
+html body .orbital-gallery .fx-coverflow-halo {
+  top: 120px; left: 18%; width: 64%; height: 320px;
+  border: 1px solid #ffffff18; transform: rotate(-16deg); background: none;
+  box-shadow: 0 0 0 18px #ffffff02; opacity: 1;
+}
+html body:not(:has(.earth-page)) .orbital-gallery .fx-coverflow-floor {
+  bottom: 85px; left: 12%; width: 76%; height: 110px;
+  border: 1px solid #ffffff24; border-bottom-color: #3ea6ff66;
+  box-shadow: 0 12px 25px #0005; background: radial-gradient(ellipse,#3ea6ff0b,transparent 65%);
+}
+html body .orbital-gallery .fx-coverflow-floor::after { border-color: #ffffff0c; }
+html body .orbital-gallery .fx-coverflow-meta { inset: 26px 28px auto; color: #aaa; }
+html body .orbital-gallery .fx-coverflow-pagination { bottom: 64px; gap: 8px; }
+html body .orbital-gallery .fx-coverflow-pagination button { min-width: 14px; width: 24px; height: 32px; display: grid; place-items: center; padding: 0; }
+html body .orbital-gallery .fx-coverflow-pagination button span { width: 5px; height: 5px; border-radius: 50%; background: #666; }
+html body .orbital-gallery .fx-coverflow-pagination button[aria-pressed=true] span { width: 8px; height: 8px; background: #f1f1f1; box-shadow: 0 0 0 4px #ffffff12; }
+html body .orbital-gallery .fx-slideshow-controls button {
+  width: 48px; height: 48px; background: #272727; border: 1px solid #ffffff35; color: #f1f1f1; box-shadow: 0 8px 24px #0006;
+}
+html body .orbital-gallery .fx-slideshow-controls button:hover { background: #3f3f3f; border-color: #aaa; }
+html body .orbital-gallery .fx-visual-caption { color: #aaa; }
+html body .orbital-gallery .fx-coverflow-progress > span { background: #3ea6ff; }
+html body:not(:has(.earth-page)) .fx-photo-gallery .fx-photo-filters button { background: #272727; color: #f1f1f1; border-color: #ffffff20; box-shadow: none; }
+html body:not(:has(.earth-page)) .fx-photo-gallery .fx-photo-filters button span { color: inherit; opacity: .65; }
+html body:not(:has(.earth-page)) .fx-photo-gallery .fx-photo-filters button[aria-pressed=true] { background: #f1f1f1; color: #0f0f0f; border-color: #f1f1f1; }
+@media (max-width: 700px) {
+  html body:not(:has(.earth-page)) .orbital-gallery.fx-photo-ring.fx-coverflow { min-height: 560px; --card-step: 150px; border-radius: 20px; }
+  html body .orbital-gallery .fx-coverflow-space { inset: 80px 0 85px; }
+  html body:not(:has(.earth-page)) .orbital-gallery .fx-coverflow-card { width: 250px; max-width: none; height: 360px; }
+  html body .orbital-gallery .fx-coverflow-card-top { inset: 189px 40px auto; }
+  html body .orbital-gallery .fx-coverflow-card-caption { top: 263px; padding: 0 16px; }
+  html body .orbital-gallery .fx-coverflow-card-caption strong { font-size: 21px; }
+  html body .orbital-gallery .fx-coverflow-card:not(.is-active) :is(.fx-coverflow-card-caption,.fx-coverflow-card-top) { visibility: hidden; }
+  html body .orbital-gallery .fx-coverflow-halo { top: 110px; left: -15%; width: 130%; height: 240px; }
+  html body .orbital-gallery .fx-coverflow-meta { inset: 22px 16px auto; font-size: 8px; letter-spacing: .05em; }
+  html body .orbital-gallery .fx-coverflow-pagination { max-width: 85%; gap: 3px; bottom: 60px; }
+  html body .orbital-gallery .fx-slideshow-controls button { width: 40px; height: 40px; }
+}

@@ -1,0 +1,28 @@
+.condo-submission-page { max-width: 1000px; margin: 0 auto; padding: 70px var(--page-gutter) 100px; }
+.condo-submission-page h1 { margin-bottom: 14px; }
+.owner-entry-banner { margin: 22px 0 30px; padding: 25px; border: 1px solid #ba98e735; border-radius: 20px; background: linear-gradient(120deg,#7953a827,#c76f9d10); }
+.owner-entry-banner > span { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #dbc0f8; }
+.owner-entry-banner p { color: #bbaace; font-size: 13px; line-height: 1.9; }
+.owner-entry-banner > div { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 18px; }
+.owner-entry-banner > div > span { display: flex; gap: 7px; align-items: center; color: #c9b4df; font-size: 11px; }
+.owner-track-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; color: #d3b7ef; font-size: 13px; }
+.condo-form, .condo-login { margin: 36px 0 60px; padding: 35px; background: white; border: 1px solid var(--line); }
+.condo-login { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.condo-login p { width: 100%; }
+.condo-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; }
+.condo-form-grid .full { grid-column: 1 / -1; }
+.condo-form-grid input, .condo-form-grid textarea { margin-top: 8px; }
+.condo-form .location-search { padding: 24px; margin: 26px 0; background: var(--background); border: 1px solid var(--line); }
+.condo-form .location-search .row { display: flex; gap: 10px; }
+.condo-form .location-search .row input { flex: 1; }
+.condo-form .location-search p, .condo-form .location-search small { color: var(--muted); }
+.condo-form .location-result { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.condo-form .location-result span { flex: 1; }
+.condo-form .location-result small { display: block; }
+.condo-form .location-result a { text-decoration: underline; }
+.condo-history { border-top: 1px solid var(--line); padding-top: 35px; }
+.condo-history h2 { font-size: 2rem; }
+.condo-history article { display: flex; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--line); padding: 15px 0; }
+.condo-history article strong { flex: 1; }
+.condo-history article p { width: 100%; }
+@media (max-width: 650px) { .condo-form, .condo-login { padding: 20px; } .condo-form-grid { grid-template-columns: 1fr; } .condo-form .location-search .row, .condo-form .location-result { flex-direction: column; align-items: stretch; } }

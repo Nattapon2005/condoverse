@@ -1,0 +1,120 @@
+/* Paint only nearby cards using compositor-friendly transforms and opacity. */
+.fx-photo-ring.fx-coverflow {
+  --card-step: 215px;
+  min-height: 620px;
+}
+.fx-photo-ring .fx-coverflow-space { inset: 72px 0 118px; perspective: 1400px; }
+.fx-photo-ring .fx-coverflow-ring { transform: none; transform-style: flat; }
+.fx-photo-ring.fx-coverflow .fx-coverflow-card {
+  width: 320px;
+  filter: none;
+  -webkit-box-reflect: initial;
+  transform-style: flat;
+  will-change: transform, opacity;
+  transition: border-color .25s;
+  box-shadow: 0 12px 28px #0006;
+}
+.fx-photo-ring.fx-coverflow .fx-coverflow-card.is-active { filter: none; box-shadow: 0 24px 64px #0009, 0 0 0 1px #b2edff40, 0 0 38px #73d9f522; border-color: #b2edff; }
+.fx-photo-ring.fx-coverflow .fx-coverflow-card::after { box-shadow: none; background: linear-gradient(#07152c45, transparent 35%, #050d1b55); }
+.fx-photo-ring .fx-coverflow-card-caption { padding: 65px 22px 22px; gap: 12px; }
+.fx-photo-ring .fx-coverflow-card-caption strong { font-size: 25px; }
+.fx-photo-ring .fx-coverflow-card-top { inset: 20px 20px auto; font-size: 9px; }
+.fx-photo-ring .fx-coverflow-cta { padding: 10px; font-size: 11px; box-shadow: none; }
+.fx-photo-ring .fx-coverflow-halo { top: 140px; height: 100px; opacity: .4; }
+.fx-photo-ring .fx-coverflow-floor { bottom: 87px; height: 130px; }
+.fx-photo-ring .fx-coverflow-pagination { bottom: 69px; }
+.fx-photo-ring.fx-coverflow { background: radial-gradient(ellipse at 50% 40%, #12344770, transparent 65%), #050d16; border-color: #8bdaec30; }
+.fx-photo-ring .fx-coverflow-card:not(.is-active) img { filter: saturate(.55); }
+.fx-photo-ring .fx-coverflow-card img { transition: filter .35s; }
+.fx-photo-ring .fx-coverflow-card.is-active .fx-coverflow-category { color: #a9ecf4; letter-spacing: .2em; }
+.fx-photo-ring .fx-coverflow-card.is-active .fx-coverflow-cta { border-color: #a9ecf470; background: linear-gradient(110deg, #83d8ed1f, #83d8ed05); }
+.fx-photo-ring .fx-coverflow-card.is-active:hover .fx-coverflow-cta { background: #83d8ed30; }
+.fx-photo-ring .fx-coverflow-meta { color: #a9cdd9; }
+.fx-photo-ring .fx-coverflow-floor { border-color: #8bdded70; box-shadow: 0 0 35px #64c9e51a, inset 0 0 35px #64c9e510; }
+.fx-photo-ring .fx-coverflow-pagination button[aria-pressed=true] span { background: #b9f1fa; box-shadow: 0 0 12px #8ae3f9; }
+@media(prefers-reduced-motion:reduce) {
+  .fx-photo-ring.fx-coverflow .fx-coverflow-card { will-change: auto; }
+}
+
+/* Native modal: centered in the viewport, independent of the orbit layout. */
+.fx-photo-dialog.fx-photo-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(1120px, calc(100vw - 48px));
+  max-width: calc(100vw - 48px);
+  height: min(820px, calc(100dvh - 48px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #a3c7ea55;
+  border-radius: 22px;
+  background: #08121e;
+  color: #e1edf7;
+  cursor: default;
+  touch-action: auto;
+}
+.fx-photo-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; }
+.fx-photo-dialog::backdrop { background: #020810d9; backdrop-filter: blur(14px); }
+.fx-photo-viewer-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 24px; border-bottom: 1px solid #b5d4f218; }
+.fx-photo-viewer-header > div:first-child { min-width: 0; }
+.fx-photo-viewer-header > div > span { display: block; font: 9px monospace; letter-spacing: .16em; color: #83a1ba; margin-bottom: 5px; }
+.fx-photo-dialog .fx-photo-viewer-header h2 { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 500; letter-spacing: -.02em; }
+.fx-photo-viewer-tools { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+.fx-photo-viewer-tools > span { white-space: nowrap; }
+.fx-photo-dialog .fx-photo-close { position: static; width: 42px; height: 42px; flex-shrink: 0; border: 1px solid #acc8e33b; border-radius: 50%; background: #12263a; }
+.fx-photo-viewer-stage { position: relative; min-width: 0; min-height: 0; margin: 0 18px; padding: 16px 54px; display: grid; place-items: center; background: radial-gradient(ellipse, #152c4050, transparent 75%); }
+.fx-photo-dialog .fx-photo-viewer-image { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; border-radius: 6px; }
+.fx-photo-viewer-prev, .fx-photo-viewer-next { position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #b8d5ef50; border-radius: 50%; color: #e6f3ff; background: #13293ee8; cursor: pointer; }
+.fx-photo-viewer-prev { left: 0; }.fx-photo-viewer-next { right: 0; }
+.fx-photo-dialog button:hover { background-color: #24415c; }
+.fx-photo-dialog button:focus-visible, .fx-photo-dialog a:focus-visible { outline: 2px solid #cce7ff; outline-offset: 3px; }
+.fx-photo-viewer-caption { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 12px 28px 18px; }
+.fx-photo-viewer-caption > div { min-width: 0; }
+.fx-photo-viewer-caption span { display: block; color: #85a5c0; text-transform: uppercase; font: 9px monospace; letter-spacing: .15em; margin-bottom: 5px; }
+.fx-photo-viewer-caption h3 { margin: 0; font-size: 16px; line-height: 1.4; font-weight: 400; }
+.fx-photo-viewer-caption a { font-size: 10px; color: #8ea9bf; text-align: right; max-width: 35%; }
+.fx-photo-thumbnails { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; padding: 14px 24px 18px; border-top: 1px solid #b5d4f218; background: #050e18; scrollbar-width: thin; scrollbar-color: #45627d transparent; }
+.fx-photo-thumbnails button { flex: 0 0 78px; height: 56px; padding: 3px; border: 1px solid transparent; border-radius: 8px; background: transparent; opacity: .48; cursor: pointer; }
+.fx-photo-thumbnails button[aria-pressed=true] { border-color: #b2d5ff; opacity: 1; background: #a3c7ea18; }
+.fx-photo-thumbnails button:hover { opacity: 1; }
+.fx-photo-thumbnails img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; }
+@media(max-width:700px) {
+  .fx-photo-ring.fx-coverflow { --card-step: 120px; min-height: 520px; }
+  .fx-photo-ring .fx-coverflow-space { inset: 68px 0 115px; }
+  .fx-photo-ring.fx-coverflow .fx-coverflow-card { width: 65%; max-width: 290px; }
+  .fx-photo-ring .fx-coverflow-card-caption { padding: 48px 16px 18px; gap: 10px; }
+  .fx-photo-ring .fx-coverflow-card-caption strong { font-size: 21px; }
+  .fx-photo-ring .fx-coverflow-card-top { inset: 17px 14px auto; font-size: 8px; }
+  .fx-photo-ring .fx-coverflow-cta { padding: 9px; font-size: 10px; gap: 10px; }
+  .fx-photo-ring .fx-coverflow-floor { bottom: 94px; height: 88px; }
+  .fx-photo-ring .fx-coverflow-halo { top: 116px; height: 85px; }
+  .fx-photo-dialog.fx-photo-dialog { width: calc(100vw - 20px); max-width: calc(100vw - 20px); height: min(620px, calc(100dvh - 24px)); max-height: calc(100dvh - 24px); border-radius: 16px; }
+  .fx-photo-viewer-header { padding: 14px; gap: 12px; }
+  .fx-photo-dialog .fx-photo-viewer-header h2 { font-size: 13px; }
+  .fx-photo-viewer-header > div > span { font-size: 7px; letter-spacing: .1em; }
+  .fx-photo-viewer-tools { gap: 10px; }
+  .fx-photo-dialog .fx-photo-close { width: 38px; height: 38px; }
+  .fx-photo-viewer-stage { margin: 0 6px; padding: 10px 0 54px; }
+  .fx-photo-viewer-prev, .fx-photo-viewer-next { top: auto; bottom: 4px; transform: none; width: 38px; height: 38px; }
+  .fx-photo-viewer-prev { left: calc(50% - 47px); }.fx-photo-viewer-next { right: calc(50% - 47px); }
+  .fx-photo-viewer-caption { padding: 12px 16px; gap: 12px; }
+  .fx-photo-viewer-caption h3 { font-size: 13px; }
+  .fx-photo-viewer-caption a { font-size: 9px; }
+  .fx-photo-thumbnails { padding: 12px; gap: 7px; }
+  .fx-photo-thumbnails button { flex-basis: 64px; height: 48px; }
+}
+@media(max-height:550px) {
+  .fx-photo-viewer-header { padding-block: 8px; }
+  .fx-photo-viewer-caption { padding-block: 8px; }
+  .fx-photo-thumbnails { padding-block: 6px; }
+  .fx-photo-thumbnails button { height: 40px; flex-basis: 60px; }
+}
+
+/* Keep navigation independent of card count and inherited orbit dimensions. */
+.fx-photo-ring.fx-coverflow .fx-slideshow-controls {inset:0;pointer-events:none}
+.fx-photo-ring.fx-coverflow .fx-slideshow-controls button {position:absolute;backdrop-filter:none}
+.fx-photo-ring.fx-coverflow .fx-slideshow-controls button:first-child {top:44%;left:8%;transform:translateY(-50%)}
+.fx-photo-ring.fx-coverflow .fx-slideshow-controls button:last-child {top:44%;right:8%;transform:translateY(-50%)}
+.fx-photo-ring.fx-coverflow .fx-slideshow-controls button:nth-child(2):not(:last-child) {top:auto;bottom:12px;left:50%;transform:translateX(-50%)}
+@media(max-width:700px){.fx-photo-ring.fx-coverflow .fx-slideshow-controls button:first-child{left:3%}.fx-photo-ring.fx-coverflow .fx-slideshow-controls button:last-child{right:3%}}

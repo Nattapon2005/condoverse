@@ -1,0 +1,96 @@
+/* Project details: shared violet / cyan palette, isolated from the 3D viewer. */
+html body:not(:has(.earth-page)) .residence-detail {
+  --detail-line: #b5a0ff29;
+  --detail-muted: #b9b5d1;
+  --detail-cyan: #9cecf2;
+}
+html body .residence-detail::before {
+  inset: 0; background: radial-gradient(ellipse at 85% 35%, #813af514, transparent 60%);
+}
+html body .residence-detail .fx-story-heading { gap: 48px; margin-block: 36px; }
+html body .residence-detail .fx-story-heading h2 { font-weight: 450; line-height: 1.08; text-wrap: balance; }
+html body .residence-detail .fx-story-heading > p { color: var(--detail-muted); line-height: 1.95; }
+html body .residence-detail .fx-kicker { color: #c6acfa; letter-spacing: .18em; }
+html body:not(:has(.earth-page)) .residence-detail .fx-facts {
+  gap: 14px; border: 0; background: transparent; margin-bottom: 40px;
+}
+html body:not(:has(.earth-page)) .residence-detail .fx-fact {
+  border: 1px solid var(--detail-line); border-radius: 20px;
+  padding: 24px; background: linear-gradient(145deg, #211b3b, #100e23);
+  box-shadow: inset 0 1px #ffffff08, 0 12px 30px #03020c20;
+}
+html body .residence-detail .fx-fact:hover { border-color: #bda1ff66; }
+html body .residence-detail .fx-fact-index { color: #9990b8; }
+html body .residence-detail .fx-fact-index > span { color: var(--detail-cyan); }
+html body .residence-detail .fx-fact dd { color: #e8e4ff; font-weight: 400; margin-top: 24px; }
+html body .residence-detail .fx-fact dt { color: #c4bed8; }
+html body:not(:has(.earth-page)) .residence-detail .fx-story-stage { background: transparent; }
+html body:not(:has(.earth-page)) .residence-detail .fx-photo-filters { gap: 8px; margin-bottom: 18px; }
+html body:not(:has(.earth-page)) .residence-detail .fx-photo-filters button {
+  min-height: 44px; padding: 10px 20px; background: #17132c; color: #c6bfdc;
+  border: 1px solid var(--detail-line); box-shadow: none;
+  transition: background .2s, border-color .2s;
+}
+html body:not(:has(.earth-page)) .residence-detail .fx-photo-filters button[aria-pressed=true] {
+  background: linear-gradient(120deg, #d1c1ff, #a7e7f1); color: #16132c; border-color: #d1c1ff;
+  box-shadow: 0 4px 22px #b28aff20;
+}
+html body:not(:has(.earth-page)) .residence-detail .orbital-gallery.fx-photo-ring.fx-coverflow {
+  background: radial-gradient(ellipse at 50% 38%, #57429845, transparent 58%),
+    radial-gradient(ellipse at 80% 95%, #367d9124, transparent 50%), #0d0b20;
+  border-color: #b4a0ec38; border-radius: 28px;
+  box-shadow: inset 0 1px #ffffff0c, 0 24px 70px #03020e40;
+}
+html body .residence-detail .orbital-gallery::before {
+  background-image: linear-gradient(#b4a0ec16 1px, transparent 1px), linear-gradient(90deg, #9cecf212 1px, transparent 1px);
+}
+html body .residence-detail .orbital-gallery::after { background: linear-gradient(transparent 80%, #0d0b20); }
+html body .residence-detail .orbital-gallery .fx-coverflow-card.is-active::before {
+  border-color: #c4a9ffb0; background: conic-gradient(from 35deg, #c7a5ff55, transparent 25%, #9cecf244 65%, transparent);
+  box-shadow: inset 0 0 0 5px #c0a5ff09, 0 0 48px #a783ff30, 0 24px 50px #0008;
+}
+html body .residence-detail .orbital-gallery .fx-coverflow-card img { border-color: #d2c2ff66; }
+html body .residence-detail .orbital-gallery .fx-coverflow-card:not(.is-active) .fx-coverflow-card-caption { opacity: .55; }
+html body .residence-detail .orbital-gallery .fx-coverflow-card-caption strong { font-size: 24px; color: #f1edff; }
+html body:not(:has(.earth-page)) .residence-detail .orbital-gallery .fx-coverflow-category { color: #c1afd9; }
+html body:not(:has(.earth-page)) .residence-detail .orbital-gallery .fx-coverflow-cta {
+  background: #201a37; border-color: #bba0f544; color: #ded5f6;
+}
+html body:not(:has(.earth-page)) .residence-detail .orbital-gallery .is-active .fx-coverflow-cta {
+  background: linear-gradient(115deg, #d5c4ff, #abe9ef); border-color: #d5c4ff; color: #17112b; box-shadow: 0 5px 24px #b794ff25;
+}
+html body .residence-detail .orbital-gallery .fx-coverflow-halo { border-color: #ba9af52b; box-shadow: 0 0 0 18px #ba9af503; }
+html body:not(:has(.earth-page)) .residence-detail .orbital-gallery .fx-coverflow-floor { border-color: #b99af53b; border-bottom-color: #9cecf27a; background: radial-gradient(ellipse, #a98aff12, transparent 65%); }
+html body .residence-detail .orbital-gallery .fx-coverflow-meta,
+html body .residence-detail .orbital-gallery .fx-visual-caption { color: #bdb3d6; }
+html body .residence-detail .orbital-gallery .fx-slideshow-controls button { background: #201a38e8; border-color: #baa5ed60; color: #ece4ff; }
+html body .residence-detail .orbital-gallery .fx-slideshow-controls button:hover { background: #40305b; border-color: #cdb7ff; }
+html body .residence-detail .orbital-gallery .fx-coverflow-pagination button[aria-pressed=true] span { background: #bceff3; box-shadow: 0 0 0 4px #bceff316, 0 0 14px #bceff350; }
+html body .residence-detail .orbital-gallery .fx-coverflow-progress > span { background: linear-gradient(90deg, #b38af5, #9cecf2); }
+html body .residence-detail .fx-chapter-tabs { gap: 8px; padding: 7px; margin: 28px 0 0; border: 1px solid var(--detail-line); border-radius: 18px; background: #100d24; }
+html body .residence-detail .fx-chapter-tabs button { border-radius: 12px; padding: 18px 20px; color: #bbb3cf; gap: 14px; }
+html body:not(:has(.earth-page)) .residence-detail .fx-chapter-tabs button[aria-selected=true] { background: linear-gradient(110deg, #a786ed29, #87dbe610); color: #eee6ff; box-shadow: inset 0 0 0 1px #b697ef35; }
+html body .residence-detail .fx-chapter-tabs button::after { display: none; }
+html body .residence-detail .fx-chapter-tabs button > span { color: #b79ce5; }
+html body .residence-detail .fx-story-stage .fx-chapter-copy { max-width: none; margin-top: 16px; padding: 36px 40px; border-radius: 22px; border-color: var(--detail-line); background: radial-gradient(ellipse at 100% 0, #7d51b51c, transparent 65%), linear-gradient(120deg, #19152e, #0e1023); }
+html body .residence-detail .fx-chapter-copy h3 { font-size: clamp(25px, 3vw, 36px); line-height: 1.25; text-wrap: balance; }
+html body .residence-detail .fx-chapter-body { color: #c0bdd2; max-width: 900px; }
+html body .residence-detail .fx-chapter-copy ul { border-color: var(--detail-line); }
+html body .residence-detail .fx-chapter-copy li { color: #d5cce6; }
+html body .residence-detail .fx-chapter-copy li > span { background: #a5e6ed; }
+html body .residence-detail .fx-chapter-next { color: #b8ecf2; min-height: 44px; }
+html body .residence-detail .fx-story-source { color: #a79bbd; padding-inline: 4px; }
+html body .residence-detail .fx-story-source a { color: #cdbbe9; }
+@media (max-width: 700px) {
+  html body:not(:has(.earth-page)) .residence-detail .orbital-gallery.fx-photo-ring.fx-coverflow { min-height: 620px; }
+  html body .residence-detail .fx-story-heading { gap: 22px; }
+  html body:not(:has(.earth-page)) .residence-detail .fx-facts { gap: 10px; }
+  html body:not(:has(.earth-page)) .residence-detail .fx-fact { padding: 18px; border-radius: 16px; }
+  html body .residence-detail .fx-fact dd { font-size: 36px; }
+  html body:not(:has(.earth-page)) .residence-detail .fx-photo-filters button { padding: 10px 13px; }
+  html body .residence-detail .fx-chapter-tabs { gap: 4px; padding: 5px; }
+  html body .residence-detail .fx-chapter-tabs button { padding: 15px 8px; gap: 6px; font-size: 11px; }
+  html body .residence-detail .fx-chapter-tabs button > span { display: none; }
+  html body .residence-detail .fx-story-stage .fx-chapter-copy { padding: 26px 22px; }
+  html body .residence-detail .orbital-gallery .fx-coverflow-card-caption strong { font-size: 21px; }
+}

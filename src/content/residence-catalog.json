@@ -1,0 +1,252 @@
+[
+  {
+    "slug": "the-sky-vertex-sukhumvit",
+    "name": "The Room Sukhumvit 38",
+    "country": "Thailand",
+    "province": "Bangkok",
+    "district": "Khlong Toei",
+    "address": "Soi Sukhumvit 38, Phra Khanong",
+    "latitude": 13.716981,
+    "longitude": 100.5799881,
+    "description": "A quiet residential retreat in Bangkok, with landscaped spaces and a rooftop perspective on the city.",
+    "amenities": [
+      "Swimming pool",
+      "Garden",
+      "Fitness"
+    ],
+    "reference": "https://www.lh.co.th/th/the-room/the-room-sukhumvit-38",
+    "coordinateSource": "https://www.lh.co.th/th/the-room/the-room-sukhumvit-38",
+    "credit": "Land & Houses",
+    "assetRoot": "/images/seoul-cinematic",
+    "coverImage": "/images/seoul-cinematic/cover.webp",
+    "gallery": [
+      "/images/seoul-cinematic/cover.webp",
+      "/images/seoul-cinematic/living.webp"
+    ],
+    "sources": [
+      {
+        "id": 3,
+        "url": "https://lh-assets.lh.co.th/images/original/projects/94c66f67-f6c5-4ecb-9337-99d72ca58b38/projects-language/6e3ed7a6-e962-414e-861d-5d054e1293aa/thai/page-setting/d9da708a-59ed-4422-b001-4150370287d5/766b9c3a-eb21-46ff-9550-755bf4bc2ccd.jpeg"
+      },
+      {
+        "id": 0,
+        "url": "https://lh-assets.lh.co.th/images/original/projects/94c66f67-f6c5-4ecb-9337-99d72ca58b38/projects-language/6e3ed7a6-e962-414e-861d-5d054e1293aa/thai/page-setting/d9da708a-59ed-4422-b001-4150370287d5/3b5211c7-5d78-4185-b542-8e0daa474026.jpeg"
+      },
+      {
+        "id": 2,
+        "url": "https://lh-assets.lh.co.th/images/original/projects/94c66f67-f6c5-4ecb-9337-99d72ca58b38/projects-language/6e3ed7a6-e962-414e-861d-5d054e1293aa/thai/page-setting/d9da708a-59ed-4422-b001-4150370287d5/4a54ad1c-fad0-4910-97d8-3a9b4f02d2e6.jpeg"
+      },
+      {
+        "id": 12,
+        "url": "https://lh-assets.lh.co.th/images/original/projects/94c66f67-f6c5-4ecb-9337-99d72ca58b38/projects-language/6e3ed7a6-e962-414e-861d-5d054e1293aa/thai/page-setting/13586dfc-d582-4687-aa96-7bea6fd8db4f/c0e5fbdd-448b-4fc0-a8fd-7c9a6a9a0dea.jpeg"
+      }
+    ],
+    "sequence": {
+      "pattern": "/images/seoul-cinematic/desktop/{frame}.webp",
+      "frameCount": 192,
+      "mobilePattern": "/images/seoul-cinematic/mobile/{frame}.webp",
+      "mobileFrameCount": 192,
+      "fps": 60
+    }
+  },
+  {
+    "slug": "nimman-garden-residence",
+    "name": "dcondo rin",
+    "country": "Thailand",
+    "province": "Chiang Mai",
+    "district": "Fa Ham",
+    "address": "Fa Ham, Mueang Chiang Mai",
+    "latitude": 18.808083,
+    "longitude": 99.0140075,
+    "description": "Contemporary residences in Chiang Mai, with northern Thai architectural influences, landscaped gardens and shared spaces.",
+    "amenities": [
+      "Swimming pool",
+      "Garden",
+      "Fitness"
+    ],
+    "reference": "https://www.sansiri.com/en/condominium/dcondo-rin-chiangmai",
+    "coordinateSource": "https://www.sansiri.com/en/condominium/dcondo-rin-chiangmai",
+    "credit": "Sansiri",
+    "assetRoot": "/images/residences/dcondo",
+    "coverImage": "/images/residences/dcondo/cover.webp",
+    "gallery": [
+      "/images/residences/dcondo/cover.webp",
+      "/images/residences/dcondo/living.webp"
+    ],
+    "sources": [
+      {
+        "id": 0,
+        "url": "https://www.sansiri.com/uploads/project/2018/11/21/bf43ef91-1637-4839-bcba-795215203589.jpg"
+      },
+      {
+        "id": 10,
+        "url": "https://www.sansiri.com/uploads/gallery/2018/11/21/8c74a01b-0415-46a9-930d-7545cf3ee39c.jpg"
+      },
+      {
+        "id": 11,
+        "url": "https://www.sansiri.com/uploads/gallery/2018/11/21/a2c0d168-3246-4fa6-acbe-982e3e8105bf.jpg"
+      },
+      {
+        "id": 12,
+        "url": "https://www.sansiri.com/uploads/gallery/2018/11/21/dbee6de0-55b3-4c79-b0e2-6f7ab2931f09.jpg"
+      }
+    ],
+    "sequence": {
+      "pattern": "/images/residences/dcondo/desktop/{frame}.webp",
+      "frameCount": 192,
+      "mobilePattern": "/images/residences/dcondo/mobile/{frame}.webp",
+      "mobileFrameCount": 192,
+      "fps": 60
+    }
+  },
+  {
+    "slug": "the-straits",
+    "name": "Reflections at Keppel Bay",
+    "country": "Singapore",
+    "province": "Singapore",
+    "district": "Keppel Bay",
+    "address": "Keppel Bay View",
+    "latitude": 1.26682,
+    "longitude": 103.810698,
+    "description": "Sculptural waterfront residences designed by Daniel Libeskind, overlooking Keppel Bay and its landscaped waterfront.",
+    "amenities": [
+      "Swimming pool",
+      "Clubhouse",
+      "Waterfront promenade"
+    ],
+    "reference": "https://www.keppel.com/realestate/sg/Live/Reflections-at-Keppel-Bay",
+    "coordinateSource": "https://www.keppel.com/realestate/sg/Live/Reflections-at-Keppel-Bay",
+    "credit": "Keppel · Hufton+Crow",
+    "assetRoot": "/images/residences/reflections",
+    "coverImage": "/images/residences/reflections/cover.webp",
+    "gallery": [
+      "/images/residences/reflections/cover.webp",
+      "/images/residences/reflections/living.webp"
+    ],
+    "sources": [
+      {
+        "id": 0,
+        "url": "https://kll-delivery.sitecorecontenthub.cloud/api/public/content/acac925ab1174241a1d3f3231a3152ff?v=0338956a"
+      },
+      {
+        "id": 20,
+        "url": "https://kll-delivery.sitecorecontenthub.cloud/api/public/content/236fc7ca45944588b19361011d51fac8?v=77ca6ed5"
+      },
+      {
+        "id": 21,
+        "url": "https://kll-delivery.sitecorecontenthub.cloud/api/public/content/c83484b8e136481fa19f94a8724db437?v=72b70cfe"
+      },
+      {
+        "id": 20,
+        "url": "https://kll-delivery.sitecorecontenthub.cloud/api/public/content/236fc7ca45944588b19361011d51fac8?v=77ca6ed5"
+      }
+    ],
+    "sequence": {
+      "pattern": "/images/residences/reflections/desktop/{frame}.webp",
+      "frameCount": 192,
+      "mobilePattern": "/images/residences/reflections/mobile/{frame}.webp",
+      "mobileFrameCount": 192,
+      "fps": 60
+    }
+  },
+  {
+    "slug": "aoyama-house",
+    "name": "Toranomon Hills Residential Tower",
+    "country": "Japan",
+    "province": "Tokyo",
+    "district": "Minato",
+    "address": "1-1-1 Atago, Minato-ku",
+    "latitude": 35.66601,
+    "longitude": 139.748619,
+    "description": "A residential tower in central Tokyo, combining city views, art-filled shared spaces and a range of resident services.",
+    "amenities": [
+      "Spa",
+      "Pool",
+      "Concierge"
+    ],
+    "reference": "https://www.mori.co.jp/en/projects/toranomonhills/residential-tower/",
+    "coordinateSource": "https://www.scraperbase.com/Japan/Tokyo/Toranomon_Hills_Residential_Tower",
+    "credit": "Mori Building",
+    "assetRoot": "/images/residences/toranomon",
+    "coverImage": "/images/residences/toranomon/cover.webp",
+    "gallery": [
+      "/images/residences/toranomon/cover.webp",
+      "/images/residences/toranomon/living.webp"
+    ],
+    "sources": [
+      {
+        "id": 5,
+        "url": "https://www.mori.co.jp/_mori_assets/images/assets/3f2dbd9a710d4daaaa8451a27e512959/1ec680d658144bcabc9f98425e89aa41/projects_toranomon_residentialtower_kv___fm_webp___width_1200.jpg"
+      },
+      {
+        "id": 6,
+        "url": "https://www.mori.co.jp/_mori_assets/images/assets/3f2dbd9a710d4daaaa8451a27e512959/b90fe14a087a4f53958c2fde3234de7b/projects_toranomon_residentialtower_01___fm_webp___width_1200.JPG"
+      },
+      {
+        "id": 7,
+        "url": "https://www.mori.co.jp/_mori_assets/images/assets/3f2dbd9a710d4daaaa8451a27e512959/33f44dc967b54573b6ca89e8e0e3f277/projects_toranomon_residentialtower_02___fm_webp___width_1200.JPG"
+      },
+      {
+        "id": 7,
+        "url": "https://www.mori.co.jp/_mori_assets/images/assets/3f2dbd9a710d4daaaa8451a27e512959/33f44dc967b54573b6ca89e8e0e3f277/projects_toranomon_residentialtower_02___fm_webp___width_1200.JPG"
+      }
+    ],
+    "sequence": {
+      "pattern": "/images/residences/toranomon/desktop/{frame}.webp",
+      "frameCount": 192,
+      "mobilePattern": "/images/residences/toranomon/mobile/{frame}.webp",
+      "mobileFrameCount": 192,
+      "fps": 60
+    }
+  },
+  {
+    "slug": "seoul-garden",
+    "name": "ACRO Seoul Forest",
+    "country": "South Korea",
+    "province": "Seoul",
+    "district": "Seongdong-gu",
+    "address": "83-21 Wangsimni-ro, Seongdong-gu",
+    "latitude": 37.54443,
+    "longitude": 127.04384,
+    "description": "A residential development beside Seoul Forest, where sculptural towers meet parkland and the cultural life of Seongsu.",
+    "amenities": [
+      "Seoul Forest setting",
+      "Public plaza",
+      "Cultural spaces"
+    ],
+    "reference": "https://junglim.com/en/acro-seoul-forest/",
+    "coordinateSource": "https://mapcarta.com/W671194791",
+    "credit": "JUNGLIM Architecture",
+    "assetRoot": "/images/residences/acro",
+    "coverImage": "/images/residences/acro/cover.webp",
+    "gallery": [
+      "/images/residences/acro/cover.webp",
+      "/images/residences/acro/living.webp"
+    ],
+    "sources": [
+      {
+        "id": 3,
+        "url": "https://junglim.com/wp-content/uploads/2025/10/2016_acro-seoul-forest_slide-01.jpg"
+      },
+      {
+        "id": 4,
+        "url": "https://junglim.com/wp-content/uploads/2025/10/2016_acro-seoul-forest_slide-02.jpg"
+      },
+      {
+        "id": 5,
+        "url": "https://junglim.com/wp-content/uploads/2025/10/2016_acro-seoul-forest_slide-04.jpg"
+      },
+      {
+        "id": 6,
+        "url": "https://junglim.com/wp-content/uploads/2025/10/2016_acro-seoul-forest_slide-03.jpg"
+      }
+    ],
+    "sequence": {
+      "pattern": "/images/residences/acro/desktop/{frame}.webp",
+      "frameCount": 192,
+      "mobilePattern": "/images/residences/acro/mobile/{frame}.webp",
+      "mobileFrameCount": 192,
+      "fps": 60
+    }
+  }
+]

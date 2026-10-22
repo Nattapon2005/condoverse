@@ -1,0 +1,127 @@
+/* Owner pricing is isolated from global button and page themes. */
+html body .owner-plans.owner-plans.owner-plans {
+  --owner-border: #b7a3d425; --owner-muted: #aaa0bd; --owner-text: #ece7f5;
+  max-width: 1180px; padding-block: 30px 80px; color: var(--owner-text);
+}
+.owner-plans .owner-back { display: inline-flex; align-items: center; gap: 9px; color: var(--owner-muted); font-size: 12px; min-height: 36px; }
+.owner-plans .owner-back:hover { color: #f0e8ff; }
+.owner-plans .owner-plans-hero { text-align: center; padding: 38px 0 44px; }
+.owner-plans .owner-eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #bba6df; font-size: 10px; font-weight: 500; letter-spacing: .2em; line-height: 1.7; }
+.owner-plans .owner-eyebrow > span { width: 5px; height: 5px; border-radius: 50%; background: #c3adea; }
+html body .owner-plans.owner-plans.owner-plans h1 { margin: 18px 0 16px; font-size: clamp(29px, 3.7vw, 46px); line-height: 1.4; font-weight: 500; letter-spacing: -.035em; text-wrap: balance; }
+.owner-plans-hero > p { margin: 0; font-size: 14px; line-height: 1.95; color: var(--owner-muted); }
+.owner-hero-benefits { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 26px; margin-top: 24px; }
+.owner-hero-benefits > span { display: flex; align-items: center; gap: 7px; color: #bdb3cc; font-size: 11px; }
+.owner-hero-benefits svg { color: #a58bbd; }
+.owner-plans .owner-plan-current { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 30px; align-items: center; padding: 24px 28px; border: 1px solid var(--owner-border); border-radius: 16px; background: #151125; margin: 0 0 46px; }
+.owner-current-identity { display: flex; align-items: center; gap: 14px; }
+.owner-current-icon, .owner-history-icon, .owner-history-empty > span { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border: 1px solid #baa4df26; border-radius: 12px; background: #b79bdc0b; color: #c5afdf; }
+.owner-current-identity small { color: var(--owner-muted); font-size: 11px; }
+.owner-current-identity h2 { display: flex; align-items: center; gap: 10px; margin: 5px 0 0; font-size: 24px; font-weight: 500; }
+.owner-current-identity h2 > span { padding: 4px 7px; color: #b9d8ce; background: #9ac9b910; border-radius: 5px; font-size: 9px; font-weight: 400; }
+.owner-quota > div { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; align-items: center; }
+.owner-quota strong { color: #e3d6f5; font-size: 15px; font-weight: 500; }
+.owner-quota strong small { font-size: 10px; color: var(--owner-muted); font-weight: 400; }
+.owner-quota meter { display: block; width: 100%; height: 5px; margin: 12px 0 8px; border: 0; border-radius: 8px; background: #ffffff0a; }
+.owner-quota meter::-webkit-meter-bar { border: 0; border-radius: 8px; background: #ffffff0a; }
+.owner-quota meter::-webkit-meter-optimum-value { background: #bda2e3; border-radius: 8px; }
+.owner-quota meter::-moz-meter-bar { background: #bda2e3; border-radius: 8px; }
+.owner-quota p { font-size: 10px; color: var(--owner-muted); margin: 0; line-height: 1.8; }
+.owner-current-link { text-align: right; }
+.owner-current-link > span { display: block; font-size: 10px; color: var(--owner-muted); margin-bottom: 10px; }
+.owner-current-link a { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #dcd0ee; }
+.owner-plans-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 22px; }
+.owner-plans-section-heading h2 { font-size: 24px; font-weight: 500; letter-spacing: -.025em; margin: 8px 0 0; }
+.owner-plans-section-heading > span { color: var(--owner-muted); font-size: 11px; }
+.owner-plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+html body .owner-plans.owner-plans.owner-plans .owner-plan-card { display: flex; flex-direction: column; position: relative; min-width: 0; border: 1px solid var(--owner-border); border-radius: 18px; padding: 26px; background: #151124; }
+html body .owner-plans.owner-plans.owner-plans .owner-plan-featured { border-color: #ba9cde80; background: linear-gradient(155deg, #30213f, #1b152c 55%); }
+.owner-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.owner-plan-icon { width: 44px; height: 44px; border: 1px solid #ba9cde30; border-radius: 12px; display: grid; place-items: center; color: #bca5d8; background: #baa5df08; }
+.owner-card-category { color: #b5a8c7; font-size: 10px; }
+.owner-plan-featured .owner-card-category { color: #e0c9f4; padding: 6px 9px; background: #bc98e71a; border: 1px solid #bc98e726; border-radius: 6px; }
+.owner-plan-card h3 { font-size: 28px; font-weight: 500; letter-spacing: -.03em; margin: 0 0 8px; }
+.owner-plan-card h3 > span { font-size: 12px; font-weight: 400; color: #b8aacb; letter-spacing: 0; margin-left: 6px; }
+.owner-card-description { color: var(--owner-muted); font-size: 12px; line-height: 1.8; margin: 0; }
+.owner-price-block { margin: 28px 0 24px; min-height: 76px; }
+.owner-plans .owner-plan-price { display: flex; align-items: baseline; gap: 4px; font-size: 42px; font-weight: 500; letter-spacing: -.045em; margin: 0 0 7px; line-height: 1.2; color: #f0eaf9; }
+.owner-plan-price .owner-currency { font-size: 22px; margin-right: 1px; font-weight: 400; color: #b9abc9; }
+.owner-plan-price small { font-size: 11px; font-weight: 400; color: var(--owner-muted); letter-spacing: 0; margin-left: 3px; }
+.owner-price-block > span { color: #a89bb9; font-size: 10px; line-height: 1.8; }
+.owner-plan-featured .owner-price-block > span { color: #d7b8ee; }
+.owner-listing-allowance { display: flex; align-items: center; gap: 8px; padding: 14px 0; border-block: 1px solid var(--owner-border); font-size: 12px; }
+.owner-listing-allowance svg { color: #a693bd; margin-right: 3px; }
+.owner-listing-allowance strong { font-size: 16px; font-weight: 500; }
+.owner-listing-allowance > span { color: #c5b9d6; }
+.owner-listing-allowance small { margin-left: auto; color: #b7a4cc; font-size: 10px; }
+.owner-plan-card ul { display: grid; gap: 14px; list-style: none; padding: 0; margin: 22px 0 28px; flex: 1; }
+.owner-plan-card li { display: flex; align-items: flex-start; gap: 9px; color: #c1b6cf; font-size: 11px; line-height: 1.7; }
+.owner-plan-card li svg { width: 14px; height: 14px; flex-shrink: 0; color: #a8c8c0; margin-top: 2px; }
+html body .owner-plans.owner-plans.owner-plans .btn { display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 46px; width: 100%; padding: 12px 14px; border-radius: 9px; font-size: 12px; font-weight: 500; background: #282036; border: 1px solid #bda4dd40; color: #e3d7f2; box-shadow: none; text-decoration: none; transition: none; animation: none; transform: none; }
+html body .owner-plans.owner-plans.owner-plans .btn:hover { background: #352942; border-color: #c7afe366; transform: none; box-shadow: none; }
+html body .owner-plans.owner-plans.owner-plans .owner-plan-featured .btn { background: #d8c5ef; border-color: #d8c5ef; color: #25192f; }
+html body .owner-plans.owner-plans.owner-plans .owner-plan-featured .btn:hover { background: #e6d8f7; }
+html body .owner-plans.owner-plans.owner-plans .btn:disabled { cursor: not-allowed; opacity: .5; }
+.owner-card-footnote { text-align: center; color: #a497b5; font-size: 9px; line-height: 1.8; margin: 12px 0 0; }
+.owner-plan-action { display: grid; gap: 10px; }
+.owner-plan-action label { display: grid; gap: 6px; font-size: 12px; }
+.owner-plan-action input { width: 100%; min-width: 0; padding: 10px; }
+.owner-plan-action p { font-size: 12px; color: #f1b9d1; line-height: 1.8; }
+.owner-plan-action .btn { width: 100%; min-height: 44px; }
+.owner-plan-notice { display: flex; align-items: center; gap: 14px; margin: 22px 0 32px; padding: 20px 22px; border: 1px solid var(--owner-border); border-radius: 12px; background: #a891c707; }
+.owner-plan-notice > svg { color: #aa96c0; flex-shrink: 0; }
+.owner-plan-notice strong { font-size: 12px; font-weight: 500; }
+.owner-plan-notice p { color: var(--owner-muted); font-size: 11px; line-height: 1.9; margin: 4px 0 0; }
+.owner-plan-notice > span { margin-left: auto; white-space: nowrap; font-size: 8px; color: #a899b9; letter-spacing: .1em; }
+.owner-pending-notice { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border: 1px solid #d4b48230; background: #d4b48208; color: #d9c5a5; border-radius: 10px; padding: 16px; font-size: 12px; line-height: 1.8; }
+.owner-pending-notice a { margin-left: auto; text-decoration: underline; text-underline-offset: 4px; }
+.owner-details { border-block: 1px solid var(--owner-border); }
+.owner-details details + details { border-top: 1px solid var(--owner-border); }
+.owner-details summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 4px; cursor: pointer; list-style: none; font-size: 13px; color: #d1c6df; }
+.owner-details summary::-webkit-details-marker { display: none; }
+.owner-details summary svg { flex-shrink: 0; color: #9987af; }
+.owner-details details[open] summary svg { transform: rotate(180deg); }
+.owner-details details p { margin: 0; padding: 0 4px 22px; max-width: 880px; font-size: 12px; line-height: 2; color: var(--owner-muted); }
+.owner-plans a:focus-visible, .owner-plans button:focus-visible, .owner-plans summary:focus-visible { outline: 2px solid #c8afe7; outline-offset: 4px; }
+.owner-plan-history { margin-top: 48px; scroll-margin-top: 110px; }
+.owner-history-empty { display: flex; align-items: center; gap: 18px; padding: 28px; border: 1px dashed #b7a3d435; border-radius: 14px; }
+.owner-history-empty strong { font-size: 13px; font-weight: 500; }
+.owner-history-empty p { color: var(--owner-muted); font-size: 12px; line-height: 1.9; margin: 6px 0 0; }
+.owner-plan-history article { display: flex; align-items: center; gap: 20px; padding: 22px 6px; border-bottom: 1px solid var(--owner-border); }
+.owner-history-info { display: flex; align-items: flex-start; gap: 14px; flex: 1; min-width: 0; }
+.owner-history-info > div { min-width: 0; }
+.owner-history-info strong { font-size: 13px; font-weight: 500; }
+.owner-history-info p { color: var(--owner-muted); font-size: 11px; line-height: 1.8; margin: 5px 0 0; overflow-wrap: anywhere; }
+.owner-review-note { max-width: 640px; }
+.owner-status { display: flex; align-items: center; gap: 7px; white-space: nowrap; padding: 6px 10px; font-size: 10px; border-radius: 6px; background: #ffffff05; color: #b5a9c5; }
+.owner-status i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.owner-status[data-status=ACTIVE] { background: #8dc6b610; color: #a8d4c7; }
+.owner-status[data-status=PENDING] { background: #d7b78010; color: #dcc396; }
+.owner-status[data-status=REJECTED], .owner-status[data-status=REVOKED] { color: #d7a3b7; }
+.owner-plan-history article .owner-plan-action { flex-shrink: 0; }
+/* Shared administrative review controls remain independent of pricing cards. */
+.owner-admin-request { border: 1px solid var(--line); background: var(--surface); border-radius: 16px; padding: 24px; margin: 20px 0; }
+.owner-admin-request header { display: flex; gap: 20px; justify-content: space-between; flex-wrap: wrap; }
+.owner-admin-request p { font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
+.owner-admin-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+@media(max-width:1000px) { .owner-plans .owner-plan-card { padding: 21px; } .owner-card-top { gap: 7px; } .owner-card-category { font-size: 9px; } .owner-plans .owner-plan-current { gap: 20px; padding: 22px; } .owner-plans .owner-plan-price { font-size: 36px; } }
+@media(max-width:750px) {
+  html body .owner-plans.owner-plans.owner-plans { padding-block: 20px 50px; }
+  .owner-plans .owner-plans-hero { padding: 24px 0 30px; }
+  .owner-plans-hero > p { font-size: 12px; }
+  .owner-hero-benefits { gap: 12px 16px; }.owner-hero-benefits > span { font-size: 10px; }
+  .owner-plans .owner-plan-current { grid-template-columns: 1fr; gap: 22px; margin-bottom: 32px; }
+  .owner-current-link { display: flex; gap: 12px; justify-content: space-between; align-items: center; text-align: left; }
+  .owner-current-link > span { margin: 0; }.owner-current-link a { font-size: 11px; }
+  .owner-plans-section-heading { align-items: start; }.owner-plans-section-heading > span { display: none; }
+  .owner-plans-section-heading h2 { font-size: 22px; }
+  .owner-plan-grid { grid-template-columns: 1fr; gap: 16px; }
+  html body .owner-plans.owner-plans.owner-plans .owner-plan-card { padding: 25px; }
+  .owner-card-category { font-size: 10px; }
+  .owner-plan-notice { align-items: flex-start; padding: 18px; }.owner-plan-notice > span { display: none; }
+  .owner-plan-history article { flex-wrap: wrap; gap: 12px; }.owner-history-info { flex-basis: calc(100% - 120px); }
+  .owner-plan-history article .owner-plan-action { width: 100%; }
+  .owner-history-empty { padding: 22px 18px; }.owner-history-empty p { font-size: 11px; }
+  .owner-admin-actions { grid-template-columns: 1fr; }
+  .owner-pending-notice a { margin-left: 0; }
+}

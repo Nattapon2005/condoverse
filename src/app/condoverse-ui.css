@@ -1,0 +1,706 @@
+/* Shared visual language across collection, account, forms and viewing tools. */
+body {
+  --tech-ice: #a9e4ef;
+}
+body:not(:has(.earth-page)) {
+  background-image: radial-gradient(
+    ellipse at 90% 0%,
+    #173b4926,
+    transparent 55%
+  );
+}
+body :is(.site-header, .earth-header) nav a:hover {
+  text-shadow: 0 0 18px #a9e4ef55;
+}
+html
+  body:not(:has(.earth-page))
+  :is(
+    .panel,
+    .filter-bar,
+    .auth-panel,
+    .booking-summary,
+    .booking-card,
+    .condo-form,
+    .condo-login,
+    .submission-card,
+    .saved-card,
+    .admin-stat-grid > a,
+    .viewer-sidebar,
+    .selected-room,
+    .fx-dossier
+  ) {
+  border-color: #a9e4ef26;
+  box-shadow:
+    inset 0 1px 0 #d9f7ff08,
+    0 12px 35px #0002;
+  background-image: linear-gradient(140deg, #15334038, transparent 65%);
+}
+html
+  body:not(:has(.earth-page))
+  :is(.project-card, .saved-card, .admin-stat-grid > a):hover {
+  border-color: #a9e4ef70;
+  box-shadow:
+    0 12px 35px #0004,
+    0 0 22px #a9e4ef0a;
+}
+body:not(:has(.earth-page)) :is(.btn, .icon-btn, .fx-button) {
+  box-shadow: inset 0 1px 0 #ffffff12;
+}
+body:not(:has(.earth-page)) :is(input, select, textarea):focus-visible {
+  box-shadow: 0 0 0 4px #a9e4ef0d;
+}
+body:not(:has(.earth-page)) :is(.account-nav > a.active, .room-option.active) {
+  box-shadow: inset 2px 0 #a9e4ef;
+}
+body:not(:has(.earth-page)) tbody tr:hover {
+  box-shadow: inset 2px 0 #a9e4ef80;
+}
+body :is(.earth-discovery, .condo-preview) {
+  border: 1px solid #a9e4ef30;
+  box-shadow:
+    0 24px 60px #0005,
+    inset 0 1px 0 #a9e4ef20;
+  backdrop-filter: blur(16px);
+}
+body .region-nav button {
+  transition:
+    color 0.2s,
+    opacity 0.2s;
+}
+body .region-nav button:not(.active) {
+  opacity: 0.6;
+}
+body .region-nav button:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+body .region-nav button.active {
+  text-shadow: 0 0 18px #a9e4ef60;
+}
+body :is(.earth-header, .site-header) .brand {
+  text-shadow: 0 0 25px #a9e4ef15;
+}
+body :is(a, button, input, select, textarea):focus-visible {
+  outline-color: #a9e4ef;
+}
+
+/* Keep the existing Earth presentation isolated, including after client navigation. */
+body:not(:has(.earth-page)) {
+  --background: #02080d;
+  --surface: #081016;
+  --surface-secondary: #0c151d;
+  --ink: #f1f1ed;
+  --muted: #929aa2;
+  --accent: #c9ad7d;
+  --warm: #9d8764;
+  --line: rgba(255, 255, 255, 0.1);
+  --available: #64c99b;
+  --reserved: #d96060;
+  --sold: #b7827e;
+  color-scheme: dark;
+  background: var(--background);
+}
+
+/* Home: navbar only. No Earth, scene, content, or layout selectors. */
+.earth-page .earth-header nav > a,
+.earth-page .earth-header nav > a:first-child {
+  display: flex;
+  min-height: 40px;
+  transition:
+    color 200ms ease,
+    border-color 200ms ease;
+}
+.earth-page .earth-header nav > a:hover {
+  color: #c9ad7d;
+  border-color: #c9ad7d;
+}
+.earth-page .earth-header nav > a:focus-visible {
+  outline: 2px solid #c9ad7d;
+  outline-offset: 5px;
+}
+
+body:not(:has(.earth-page)) :is(input, select, textarea) {
+  background-color: var(--surface-secondary);
+  color: var(--ink);
+  border-color: var(--line);
+  border-radius: 5px;
+  accent-color: var(--accent);
+}
+body:not(:has(.earth-page)) :is(input, textarea)::placeholder {
+  color: var(--muted);
+}
+body:not(:has(.earth-page)) option {
+  background: #0c151d;
+  color: #f1f1ed;
+}
+body:not(:has(.earth-page)) :is(input, select, textarea):focus-visible {
+  border-color: var(--accent);
+  outline-offset: 2px;
+}
+body:not(:has(.earth-page)) .btn {
+  color: #17140e;
+  background: var(--accent);
+  border-color: var(--accent);
+  border-radius: 5px;
+  transition:
+    background 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease;
+}
+body:not(:has(.earth-page)) .btn:hover {
+  background: #dfc79e;
+  border-color: #dfc79e;
+}
+body:not(:has(.earth-page)) .btn:is(.light, .outline) {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+body:not(:has(.earth-page)) .btn:is(.light, .outline):hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+body:not(:has(.earth-page)) .icon-btn {
+  transition:
+    color 220ms ease,
+    border-color 220ms ease,
+    background 220ms ease;
+}
+body:not(:has(.earth-page)) .icon-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+body:not(:has(.earth-page))
+  :is(
+    .panel,
+    .residence-summary,
+    .booking-summary,
+    .booking-card,
+    .condo-form,
+    .condo-login,
+    .submission-card
+  ) {
+  background: linear-gradient(145deg, #0c151d, #081016);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+body:not(:has(.earth-page)) :is(.notice, .error-box) {
+  background: #c9ad7d0d;
+  border-color: #c9ad7d40;
+  color: var(--ink);
+}
+body:not(:has(.earth-page)) .badge {
+  background: #64c99b16;
+  color: #82dcb2;
+}
+body:not(:has(.earth-page)) .badge.RESERVED,
+body:not(:has(.earth-page)) .badge.REJECTED {
+  background: #d960601a;
+  color: #ee9292;
+}
+body:not(:has(.earth-page)) .badge.PENDING {
+  background: #c9ad7d1c;
+  color: #dfc79e;
+}
+body:not(:has(.earth-page)) .badge.SOLD {
+  background: #b7827e1a;
+  color: #d6aaa7;
+}
+body:not(:has(.earth-page)) .badge:is(.HIDDEN, .CANCELLED, .MAINTENANCE) {
+  background: #929aa21a;
+  color: #b0b8bf;
+}
+body:not(:has(.earth-page)) .site-header {
+  background: transparent;
+  border-bottom-color: #ffffff0d;
+}
+body:not(:has(.earth-page)) .site-header .brand {
+  font-size: 1.05rem;
+  letter-spacing: 0.32em;
+}
+body:not(:has(.earth-page)) .site-header nav {
+  gap: clamp(16px, 2.5vw, 38px);
+  font-size: 0.78rem;
+}
+body:not(:has(.earth-page)) .site-header nav a {
+  transition: color 200ms ease;
+}
+body:not(:has(.earth-page)) .site-header nav a[href="/list-your-condo"] {
+  order: 1;
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+  color: var(--accent);
+}
+body:not(:has(.earth-page)) .footer {
+  margin-top: 24px;
+}
+body:not(:has(.earth-page))
+  :is(
+    .collection-heading h1,
+    .project-title h1,
+    .room-heading h1,
+    .booking-heading h1,
+    .auth-form h2,
+    .condo-submission-page h1
+  ) {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.045em;
+  font-weight: 400;
+}
+body:not(:has(.earth-page)) .collection-heading {
+  padding-block: 26px 18px;
+}
+body:not(:has(.earth-page)) .collection-heading h1 {
+  font-size: clamp(2.8rem, 5vw, 5.1rem);
+  line-height: 1.08;
+}
+body:not(:has(.earth-page)) .collection-heading h1 span {
+  color: var(--muted);
+}
+body:not(:has(.earth-page)) .collection-heading > .muted {
+  line-height: 1.9;
+}
+body:not(:has(.earth-page)) .filter-bar {
+  background: linear-gradient(110deg, #0c151d, #081016);
+  border-radius: 9px;
+  padding: 24px 26px;
+  gap: 24px;
+}
+body:not(:has(.earth-page)) .filter-bar > div {
+  min-width: 0;
+}
+body:not(:has(.earth-page)) .filter-bar select {
+  background: transparent;
+  border-radius: 0;
+  border-bottom-color: var(--line);
+  padding-block: 10px;
+}
+body:not(:has(.earth-page)) .filter-bar label {
+  letter-spacing: 0.12em;
+}
+body:not(:has(.earth-page)) .availability-filter {
+  font-size: 0.7rem;
+  letter-spacing: 0;
+}
+body:not(:has(.earth-page)) .collection-count {
+  padding-block: 32px 24px;
+}
+body:not(:has(.earth-page)) .collection-count a:hover {
+  color: var(--accent);
+}
+body:not(:has(.earth-page)) .collection-label {
+  font-family: inherit;
+  font-size: 0.7rem;
+  margin: 14px 0 24px;
+}
+body:not(:has(.earth-page)) .project-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+body:not(:has(.earth-page)) .project-card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 500ms ease;
+}
+body:not(:has(.earth-page)) .project-card:hover {
+  border-color: #c9ad7d70;
+}
+body:not(:has(.earth-page)) .project-card-photo {
+  height: clamp(270px, 28vw, 390px);
+}
+body:not(:has(.earth-page)) .project-card-photo > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #02080d00 45%, #02080dbb);
+}
+body:not(:has(.earth-page)) .project-card-photo img {
+  transition: transform 600ms ease;
+}
+body:not(:has(.earth-page))
+  .project-card:is(:hover, :focus-within)
+  .project-card-photo
+  img {
+  transform: scale(1.03);
+}
+body:not(:has(.earth-page)) .project-photo-tag {
+  background: #02080dba;
+  backdrop-filter: blur(12px);
+  color: #a6e4c7;
+  border: 1px solid #ffffff24;
+  border-radius: 4px;
+  font-size: 0.67rem;
+}
+body:not(:has(.earth-page)) .favorite {
+  background: #02080da6;
+  border-color: #ffffff38;
+  color: #f1f1ed;
+  backdrop-filter: blur(12px);
+}
+body:not(:has(.earth-page)) .favorite.saved {
+  color: var(--accent);
+}
+body:not(:has(.earth-page)) .favorite-wrap small {
+  background: var(--surface-secondary);
+  border: 1px solid var(--line);
+}
+body:not(:has(.earth-page)) .project-card-info {
+  padding: 22px 20px;
+  gap: 12px;
+  transition: transform 500ms ease;
+}
+body:not(:has(.earth-page))
+  .project-card:is(:hover, :focus-within)
+  .project-card-info {
+  transform: translateY(-3px);
+}
+body:not(:has(.earth-page)) .project-card-info h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+body:not(:has(.earth-page)) .project-card-info .icon-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+}
+body:not(:has(.earth-page)) .project-card-bottom {
+  margin-inline: 20px;
+  padding-block: 17px 22px;
+  gap: 12px;
+  font-size: 0.8rem;
+}
+body:not(:has(.earth-page)) .project-card-bottom > span:last-child {
+  color: var(--accent);
+}
+body:not(:has(.earth-page)) .project-location {
+  background: var(--surface);
+}
+body:not(:has(.earth-page)) .residence-summary h2 {
+  color: var(--accent);
+}
+body:not(:has(.earth-page)) .description {
+  color: #b0b8bf;
+}
+body:not(:has(.earth-page)) .room-specs {
+  flex-wrap: wrap;
+}
+body:not(:has(.earth-page)) .room-overview > * {
+  min-width: 0;
+}
+
+/* Account, reservations, and the existing submission form. */
+body:not(:has(.earth-page)) .auth-panel {
+  background: var(--surface);
+}
+body:not(:has(.earth-page)) .booking-summary {
+  overflow: hidden;
+}
+body:not(:has(.earth-page)) .summary-price strong {
+  color: var(--accent);
+}
+body:not(:has(.earth-page)) .account-nav {
+  border-right: 1px solid var(--line);
+  padding-right: 20px;
+}
+body:not(:has(.earth-page)) .account-nav > a {
+  border-radius: 5px;
+  transition:
+    background 200ms ease,
+    color 200ms ease;
+}
+body:not(:has(.earth-page)) .account-nav > a:hover {
+  color: var(--ink);
+  background: #ffffff05;
+}
+body:not(:has(.earth-page)) .account-nav > a.active {
+  color: var(--accent);
+  background: #c9ad7d17;
+}
+body:not(:has(.earth-page)) .account-stats {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+body:not(:has(.earth-page)) .account-stats > a:first-child {
+  padding-left: 20px;
+}
+body:not(:has(.earth-page)) .account-stats strong {
+  color: var(--accent);
+}
+body:not(:has(.earth-page)) .booking-card {
+  overflow: hidden;
+}
+body:not(:has(.earth-page)) .saved-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  transition: border-color 250ms ease;
+}
+body:not(:has(.earth-page)) .saved-card:hover {
+  border-color: var(--accent);
+}
+body:not(:has(.earth-page)) .saved-card img {
+  border-radius: 5px;
+}
+
+/* Admin keeps its own navigation and all existing table/form controls. */
+body:not(:has(.earth-page)) .admin-layout {
+  background: var(--background);
+}
+body:not(:has(.earth-page))
+  :is(
+    .admin-sidebar,
+    .admin-header,
+    .admin-table,
+    .admin-stat-grid,
+    .bulk-panel,
+    .dialog-header,
+    .confirm-dialog,
+    .location-result
+  ) {
+  background: var(--surface);
+}
+body:not(:has(.earth-page)) .admin-sidebar {
+  overflow-y: auto;
+}
+body:not(:has(.earth-page)) .admin-sidebar nav > a:hover {
+  background: #c9ad7d17;
+  color: var(--accent);
+}
+body:not(:has(.earth-page)) .admin-user > span {
+  background: #c9ad7d20;
+  color: var(--accent);
+}
+body:not(:has(.earth-page)) .admin-stat-grid {
+  gap: 14px;
+  border: 0;
+  background: transparent;
+}
+body:not(:has(.earth-page)) .admin-stat-grid > a {
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, #0c151d, #081016);
+  border-radius: 8px;
+  padding: 24px;
+}
+body:not(:has(.earth-page)) .admin-stat-grid strong {
+  color: var(--ink);
+  font-size: 2.5rem;
+}
+body:not(:has(.earth-page)) .admin-table {
+  border-radius: 8px;
+}
+body:not(:has(.earth-page)) th {
+  background: var(--surface-secondary);
+}
+body:not(:has(.earth-page)) tbody tr {
+  transition: background 200ms ease;
+}
+body:not(:has(.earth-page)) tbody tr:hover {
+  background: #ffffff03;
+}
+body:not(:has(.earth-page)) :is(.record-dialog, .upload-panel, .mapping-guide) {
+  background: var(--surface-secondary);
+  border-color: #c9ad7d40;
+  border-radius: 8px;
+}
+body:not(:has(.earth-page)) .record-dialog::backdrop {
+  background: #02080dc9;
+  backdrop-filter: blur(8px);
+}
+body:not(:has(.earth-page)) .confirm-backdrop {
+  background: #02080dc9;
+  backdrop-filter: blur(8px);
+}
+body:not(:has(.earth-page)) .confirm-dialog {
+  border-radius: 10px;
+}
+
+/* 3D / panorama: only DOM panels and controls, never canvas or scene styles. */
+body:not(:has(.earth-page)) :is(.viewer-sidebar, .selected-room) {
+  background: var(--surface);
+}
+body:not(:has(.earth-page)) .viewer-header {
+  color: var(--ink);
+}
+body:not(:has(.earth-page)) .floor-option:hover {
+  background: #c9ad7d12;
+}
+body:not(:has(.earth-page)) .room-option.active {
+  background: #c9ad7d1c;
+}
+body:not(:has(.earth-page)) .mapping-note {
+  background: var(--surface-secondary);
+}
+body:not(:has(.earth-page))
+  :is(
+    .transition-label,
+    .room-toolbar,
+    .hotspot,
+    .walk-help,
+    .walk-pad button,
+    .panorama-scenes select
+  ) {
+  background: #081016ed;
+  color: var(--ink);
+  border: 1px solid #ffffff26;
+  border-radius: 6px;
+  backdrop-filter: blur(12px);
+}
+body:not(:has(.earth-page)) .room-toolbar button.active {
+  background: var(--accent);
+  color: #17140e;
+  border-radius: 3px;
+}
+body:not(:has(.earth-page)) :is(.viewer-title, .room-view-info) {
+  background: #081016de;
+  color: var(--ink);
+  padding: 18px 22px;
+  border: 1px solid #ffffff26;
+  border-radius: 8px;
+  backdrop-filter: blur(12px);
+  max-width: calc(100% - 70px);
+}
+body:not(:has(.earth-page)) :is(.viewer-title, .room-view-info) p:last-child {
+  margin-bottom: 0;
+}
+body:not(:has(.earth-page)) .viewer-stage-bottom > .row {
+  background: #081016de;
+  color: #c3c9cd;
+  padding: 10px 14px;
+  border-radius: 5px;
+}
+
+@media (max-width: 1100px) {
+  body:not(:has(.earth-page)) .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body:not(:has(.earth-page)) .filter-bar {
+    flex-wrap: wrap;
+  }
+  body:not(:has(.earth-page)) .filter-bar > div {
+    flex: 1 1 20%;
+  }
+}
+@media (min-width: 701px) and (max-width: 850px) {
+  .earth-page .earth-header nav {
+    gap: 18px;
+  }
+  .earth-page .earth-header .earth-brand {
+    font-size: 1.35rem;
+  }
+}
+@media (max-width: 700px) {
+  .earth-page .earth-header {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+  .earth-page .earth-header nav {
+    gap: 18px;
+    font-size: 0.7rem;
+  }
+  .earth-page .earth-header nav > a {
+    min-height: 36px;
+  }
+  .earth-page .earth-header .earth-account {
+    width: 36px;
+    height: 36px;
+  }
+  body:not(:has(.earth-page)) .site-header {
+    height: auto;
+    min-height: 100px;
+    padding-block: 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  body:not(:has(.earth-page)) .site-header nav {
+    width: 100%;
+    gap: 18px;
+    font-size: 0.72rem;
+    flex-wrap: wrap;
+  }
+  body:not(:has(.earth-page)) .site-header nav a[href="/list-your-condo"] {
+    padding-left: 12px;
+  }
+  body:not(:has(.earth-page)) .site-header .icon-btn {
+    height: 34px;
+    width: 34px;
+  }
+  body:not(:has(.earth-page)) .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body:not(:has(.earth-page)) .room-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body:not(:has(.earth-page)) .project-card-photo {
+    height: 350px;
+  }
+  body:not(:has(.earth-page)) .collection-heading {
+    padding-top: 12px;
+  }
+  body:not(:has(.earth-page)) .filter-bar {
+    gap: 18px;
+    padding: 20px;
+  }
+  body:not(:has(.earth-page)) .filter-bar > div {
+    flex: 1 1 40%;
+  }
+  body:not(:has(.earth-page)) .filter-bar .btn {
+    flex: 1;
+  }
+  body:not(:has(.earth-page)) .collection-count {
+    flex-wrap: wrap;
+  }
+  body:not(:has(.earth-page)) .account-nav {
+    border-right: 0;
+    padding-right: 0;
+  }
+  body:not(:has(.earth-page)) .account-stats > a:first-child {
+    padding-left: 12px;
+  }
+  body:not(:has(.earth-page)) .admin-stat-grid {
+    gap: 10px;
+  }
+  body:not(:has(.earth-page)) .admin-stat-grid > a {
+    padding: 18px 14px;
+  }
+  body:not(:has(.earth-page)) .availability-chart .row {
+    flex-wrap: wrap;
+  }
+  body:not(:has(.earth-page)) :is(.viewer-title, .room-view-info) {
+    padding: 12px 15px;
+    max-width: calc(100% - 40px);
+  }
+  body:not(:has(.earth-page)) .room-view-actions {
+    top: 165px;
+  }
+  body:not(:has(.earth-page)) .panorama-scenes {
+    top: 220px;
+  }
+  body:not(:has(.earth-page)) .table-pagination {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+@media (max-width: 420px) {
+  .earth-page .earth-header nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  body:not(:has(.earth-page)) .site-header nav {
+    gap: 12px;
+  }
+  body:not(:has(.earth-page)) .project-card-photo {
+    height: 300px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(:has(.earth-page))
+    .project-card:is(:hover, :focus-within)
+    :is(img, .project-card-info) {
+    transform: none;
+  }
+}

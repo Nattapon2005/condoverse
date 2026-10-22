@@ -1,0 +1,57 @@
+/* Native customizable selects preserve forms, validation, keyboard and touch behavior.
+   Unsupported engines retain a themed native control and their platform picker. */
+html body:not(:has(.earth-page)) select {
+  min-height: 46px; padding: 12px 14px; border: 1px solid #ffffff2e;
+  border-radius: 12px; background-color: #242424; color: #f1f1f1;
+  font-size: 14px; line-height: 1.4; cursor: pointer;
+  transition: background-color .18s, border-color .18s, box-shadow .18s;
+}
+html body:not(:has(.earth-page)) select:hover:not(:disabled) { background-color: #303030; border-color: #777; }
+html body:not(:has(.earth-page)) select:focus-visible { outline: 2px solid #3ea6ff; outline-offset: 3px; border-color: #3ea6ff; }
+html body:not(:has(.earth-page)) select:disabled { opacity: .5; cursor: not-allowed; }
+@supports (appearance: base-select) {
+  html body:not(:has(.earth-page)) select,
+  html body:not(:has(.earth-page)) select::picker(select) { appearance: base-select; }
+  html body:not(:has(.earth-page)) select { align-items: center; gap: 12px; }
+  html body:not(:has(.earth-page)) select::picker-icon { color: #aaa; transition: rotate .2s; }
+  html body:not(:has(.earth-page)) select:open { background-color: #24282c; border-color: #3ea6ff; }
+  html body:not(:has(.earth-page)) select:open::picker-icon { rotate: 180deg; color: #3ea6ff; }
+  html body:not(:has(.earth-page)) select::picker(select) {
+    margin-block: 8px; padding: 6px; border: 1px solid #ffffff30;
+    border-radius: 14px; background: #242424; color: #f1f1f1;
+    box-shadow: 0 16px 40px #0007, inset 0 1px #ffffff08;
+    max-height: min(360px, 55dvh); max-width: calc(100vw - 24px);
+    overflow-y: auto; scrollbar-width: thin; scrollbar-color: #666 transparent;
+    opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top;
+    transition: opacity .16s ease, transform .16s ease, display .16s allow-discrete, overlay .16s allow-discrete;
+  }
+  html body:not(:has(.earth-page)) select:open::picker(select) { opacity: 1; transform: none; }
+  @starting-style {
+    html body:not(:has(.earth-page)) select:open::picker(select) { opacity: 0; transform: translateY(-6px) scale(.98); }
+  }
+  html body:not(:has(.earth-page)) select option {
+    display: flex; align-items: center; gap: 10px; min-height: 44px;
+    padding: 11px 12px; margin: 2px 0; border: 1px solid transparent;
+    border-radius: 9px; background: transparent; color: #eee;
+    white-space: normal; overflow-wrap: anywhere; cursor: pointer;
+    transition: background-color .12s, border-color .12s;
+  }
+  html body:not(:has(.earth-page)) select option:is(:hover,:focus) { background: #383838; border-color: #ffffff20; outline: none; }
+  html body:not(:has(.earth-page)) select option:checked { background: #3ea6ff1c; color: #f1f1f1; border-color: #3ea6ff40; font-weight: 500; }
+  html body:not(:has(.earth-page)) select option::checkmark { color: #3ea6ff; order: 1; margin-left: auto; }
+  html body:not(:has(.earth-page)) select option:disabled { color: #777; cursor: not-allowed; }
+}
+/* Custom project/building menus follow the same palette and interaction states. */
+html body:not(:has(.earth-page)) :is(.collection-select-trigger,.building-select-trigger) { transition: border-color .18s, background .18s, box-shadow .18s; }
+html body:not(:has(.earth-page)) :is(.collection-select-popover,.building-select-menu) { background: #242424; border: 1px solid #ffffff30; border-radius: 14px; box-shadow: 0 16px 40px #0006; animation: none; }
+html body:not(:has(.earth-page)) :is(.collection-select-popover li,.building-select-menu li) { transition: background-color .14s, border-color .14s; }
+html body:not(:has(.earth-page)) .collection-select-popover li[aria-selected=true] { background: #3ea6ff1c; border-color: #3ea6ff40; color: #f1f1f1; }
+html body:not(:has(.earth-page)) .collection-select-popover li[aria-selected=true] > svg { color: #3ea6ff; }
+html body:not(:has(.earth-page)) .collection-select-trigger[aria-expanded=true] { border-color: #3ea6ff; background: #24282c; }
+html body:not(:has(.earth-page)) .collection-select-chevron { transition: transform .2s; }
+@media (prefers-reduced-motion: reduce) {
+  html body:not(:has(.earth-page)) select,
+  html body:not(:has(.earth-page)) select::picker(select),
+  html body:not(:has(.earth-page)) select::picker-icon,
+  html body:not(:has(.earth-page)) :is(.collection-select-trigger,.building-select-trigger,.collection-select-chevron,.collection-select-popover li,.building-select-menu li) { transition: none; }
+}

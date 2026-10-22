@@ -1,0 +1,42 @@
+import "dotenv/config";
+import { test, expect } from "@playwright/test";
+test.use({ trace: "off" });
+test("studio charts, admin sections and cascading address fields", async ({ page }, info) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto("/login?callbackUrl=/admin");
+  await page.getByLabel("Email address").fill(process.env.SEED_ADMIN_EMAIL!);
+  await page.getByLabel("Password", { exact: true }).fill(process.env.SEED_ADMIN_PASSWORD!);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(page).toHaveURL(/\/admin$/);
+  await expect(page.locator('.admin-sidebar [aria-current="page"]')).toHaveText("Overview");
+  await expect(page.locator(".studio-bars")).toBeVisible();
+  await page.getByLabel("ข้อมูลที่แสดง").selectOption("submissions");
+  await page.screenshot({ path: `artifacts/admin-studio-${info.project.name}.png`, fullPage: true });
+  for (const entity of ["projects", "submissions", "buildings", "floors", "rooms", "room-types", "assets", "mappings", "bookings", "users"]) {
+    await page.goto(`/admin/${entity}`);
+    await expect(page.locator(".admin-main")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBeTruthy();
+  }
+  await page.goto("/admin/projects");
+  await page.getByRole("button", { name: "Add project", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("ประเทศ", { exact: false }).selectOption("ประเทศไทย");
+  await dialog.getByLabel("จังหวัด", { exact: false }).selectOption("กรุงเทพมหานคร");
+  await dialog.getByLabel("เขต / อำเภอ", { exact: false }).selectOption("พระนคร");
+  await dialog.getByLabel("แขวง / ตำบล", { exact: false }).selectOption("พระบรมมหาราชวัง");
+  await expect(dialog.getByLabel("รหัสไปรษณีย์", { exact: false })).toHaveValue("10200");
+  await page.screenshot({ path: `artifacts/admin-address-${info.project.name}.png`, fullPage: true });
+  await dialog.getByLabel("จังหวัด", { exact: false }).selectOption("เชียงใหม่");
+  await expect(dialog.getByLabel("เขต / อำเภอ", { exact: false })).toHaveValue("");
+  await expect(dialog.getByLabel("แขวง / ตำบล", { exact: false })).toBeDisabled();
+  await expect(dialog.getByLabel("รหัสไปรษณีย์", { exact: false })).toHaveValue("");
+  await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
+  await page.goto("/list-your-condo");
+  await expect(page.locator("fieldset.address-fields")).toBeVisible();
+  await page.getByLabel("จังหวัด", { exact: false }).selectOption("กรุงเทพมหานคร");
+  await page.getByLabel("เขต / อำเภอ", { exact: false }).selectOption("พระนคร");
+  await page.getByLabel("แขวง / ตำบล", { exact: false }).selectOption("พระบรมมหาราชวัง");
+  await expect(page.getByLabel("รหัสไปรษณีย์", { exact: false })).toHaveValue("10200");
+  expect(errors).toEqual([]);
+});

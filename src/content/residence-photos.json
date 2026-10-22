@@ -1,0 +1,299 @@
+{
+  "/images/seoul-cinematic": [
+    {
+      "src": "/images/seoul-cinematic/photo-3.webp",
+      "title": "Sukhumvit at dusk",
+      "category": "Architecture",
+      "source": "https://lh-assets.lh.co.th/images/original/projects/94c66f67-f6c5-4ecb-9337-99d72ca58b38/projects-language/6e3ed7a6-e962-414e-861d-5d054e1293aa/thai/page-setting/d9da708a-59ed-4422-b001-4150370287d5/766b9c3a-eb21-46ff-9550-755bf4bc2ccd.jpeg",
+      "credit": "Land & Houses"
+    },
+    {
+      "src": "/images/seoul-cinematic/photo-7.webp",
+      "title": "Living and dining room",
+      "category": "Rooms",
+      "source": "https://lh-assets.lh.co.th/images/original/projects/94c66f67-f6c5-4ecb-9337-99d72ca58b38/projects-language/6e3ed7a6-e962-414e-861d-5d054e1293aa/thai/page-setting/45c0324d-8223-43ea-86cf-586e3eddaf32/c733966a-97da-4678-b91f-b56f88d90bb4.jpeg",
+      "credit": "Land & Houses"
+    },
+    {
+      "src": "/images/seoul-cinematic/photo-4.webp",
+      "title": "Bangkok skyline",
+      "category": "Views",
+      "source": "https://lh-assets.lh.co.th/images/original/projects/94c66f67-f6c5-4ecb-9337-99d72ca58b38/projects-language/6e3ed7a6-e962-414e-861d-5d054e1293aa/thai/page-setting/d9da708a-59ed-4422-b001-4150370287d5/69f1d59f-398d-465e-af52-8581b74c309b.jpeg",
+      "credit": "Land & Houses"
+    },
+    {
+      "src": "/images/seoul-cinematic/photo-14.webp",
+      "title": "Swimming pool",
+      "category": "Amenities",
+      "source": "https://lh-assets.lh.co.th/images/original/projects/94c66f67-f6c5-4ecb-9337-99d72ca58b38/projects-language/6e3ed7a6-e962-414e-861d-5d054e1293aa/thai/page-setting/13586dfc-d582-4687-aa96-7bea6fd8db4f/4e8eb631-edc3-422f-bc1e-884c94b4e2f2.jpeg",
+      "credit": "Land & Houses"
+    },
+    {
+      "src": "/images/seoul-cinematic/photo-17.webp",
+      "title": "Rooftop garden and city",
+      "category": "Views",
+      "source": "https://lh-assets.lh.co.th/images/original/projects/94c66f67-f6c5-4ecb-9337-99d72ca58b38/projects-language/6e3ed7a6-e962-414e-861d-5d054e1293aa/thai/page-setting/13586dfc-d582-4687-aa96-7bea6fd8db4f/c57c0947-3c72-437a-951d-735d88626ec0.jpeg",
+      "credit": "Land & Houses"
+    },
+    {
+      "src": "/images/seoul-cinematic/photo-12.webp",
+      "title": "Residents lounge",
+      "category": "Amenities",
+      "source": "https://lh-assets.lh.co.th/images/original/projects/94c66f67-f6c5-4ecb-9337-99d72ca58b38/projects-language/6e3ed7a6-e962-414e-861d-5d054e1293aa/thai/page-setting/13586dfc-d582-4687-aa96-7bea6fd8db4f/c0e5fbdd-448b-4fc0-a8fd-7c9a6a9a0dea.jpeg",
+      "credit": "Land & Houses"
+    },
+    {
+      "src": "/images/seoul-cinematic/photo-16.webp",
+      "title": "Sky lounge",
+      "category": "Amenities",
+      "source": "https://lh-assets.lh.co.th/images/original/projects/94c66f67-f6c5-4ecb-9337-99d72ca58b38/projects-language/6e3ed7a6-e962-414e-861d-5d054e1293aa/thai/page-setting/13586dfc-d582-4687-aa96-7bea6fd8db4f/d60d5efc-9dd1-45ab-86a7-e6762f1d3518.jpeg",
+      "credit": "Land & Houses"
+    },
+    {
+      "src": "/images/seoul-cinematic/photo-15.webp",
+      "title": "Games room",
+      "category": "Amenities",
+      "source": "https://lh-assets.lh.co.th/images/original/projects/94c66f67-f6c5-4ecb-9337-99d72ca58b38/projects-language/6e3ed7a6-e962-414e-861d-5d054e1293aa/thai/page-setting/13586dfc-d582-4687-aa96-7bea6fd8db4f/771f328e-aa00-41fb-8ae7-15cafc150870.jpeg",
+      "credit": "Land & Houses"
+    },
+    {
+      "src": "/images/seoul-cinematic/photo-13.webp",
+      "title": "Relaxation room",
+      "category": "Amenities",
+      "source": "https://lh-assets.lh.co.th/images/original/projects/94c66f67-f6c5-4ecb-9337-99d72ca58b38/projects-language/6e3ed7a6-e962-414e-861d-5d054e1293aa/thai/page-setting/13586dfc-d582-4687-aa96-7bea6fd8db4f/24ef144e-2199-4e3b-9890-4b25e0fdf36e.jpeg",
+      "credit": "Land & Houses"
+    },
+    {
+      "src": "/images/seoul-cinematic/photo-2.webp",
+      "title": "Garden lounge",
+      "category": "Amenities",
+      "source": "https://lh-assets.lh.co.th/images/original/projects/94c66f67-f6c5-4ecb-9337-99d72ca58b38/projects-language/6e3ed7a6-e962-414e-861d-5d054e1293aa/thai/page-setting/d9da708a-59ed-4422-b001-4150370287d5/4a54ad1c-fad0-4910-97d8-3a9b4f02d2e6.jpeg",
+      "credit": "Land & Houses"
+    },
+    {
+      "src": "/images/seoul-cinematic/photo-9.webp",
+      "title": "Poolside terrace",
+      "category": "Amenities",
+      "source": "https://lh-assets.lh.co.th/images/original/projects/94c66f67-f6c5-4ecb-9337-99d72ca58b38/projects-language/6e3ed7a6-e962-414e-861d-5d054e1293aa/thai/page-setting/45c0324d-8223-43ea-86cf-586e3eddaf32/63b67977-e51c-42db-926f-857bf7949f8b.jpeg",
+      "credit": "Land & Houses"
+    },
+    {
+      "src": "/images/seoul-cinematic/photo-20.webp",
+      "title": "Lobby interiors",
+      "category": "Amenities",
+      "source": "https://lh-assets.lh.co.th/images/original/projects/94c66f67-f6c5-4ecb-9337-99d72ca58b38/projects-language/6e3ed7a6-e962-414e-861d-5d054e1293aa/thai/page-setting/13586dfc-d582-4687-aa96-7bea6fd8db4f/9c1e6707-73ef-49a9-a71e-4de9b0cad67f.jpeg",
+      "credit": "Land & Houses"
+    }
+  ],
+  "/images/residences/dcondo": [
+    {
+      "src": "/images/residences/dcondo/photo-11.webp",
+      "title": "Modern Lanna arrival",
+      "category": "Architecture",
+      "source": "https://www.sansiri.com/uploads/gallery/2018/11/21/a2c0d168-3246-4fa6-acbe-982e3e8105bf.jpg",
+      "credit": "Sansiri"
+    },
+    {
+      "src": "/images/residences/dcondo/photo-12.webp",
+      "title": "Clubhouse lounge",
+      "category": "Amenities",
+      "source": "https://www.sansiri.com/uploads/gallery/2018/11/21/dbee6de0-55b3-4c79-b0e2-6f7ab2931f09.jpg",
+      "credit": "Sansiri"
+    },
+    {
+      "src": "/images/residences/dcondo/photo-13.webp",
+      "title": "Shared dining space",
+      "category": "Amenities",
+      "source": "https://www.sansiri.com/uploads/gallery/2018/11/21/6217837b-4b8b-429e-8c87-d46512c2be51.jpg",
+      "credit": "Sansiri"
+    },
+    {
+      "src": "/images/residences/dcondo/photo-14.webp",
+      "title": "Fitness room",
+      "category": "Amenities",
+      "source": "https://www.sansiri.com/uploads/gallery/2018/11/21/17da7e1f-51eb-46ce-bbc2-ff6be8bded97.jpg",
+      "credit": "Sansiri"
+    },
+    {
+      "src": "/images/residences/dcondo/photo-15.webp",
+      "title": "Garden swimming pool",
+      "category": "Amenities",
+      "source": "https://www.sansiri.com/uploads/gallery/2018/11/21/9b2f8e47-e8b7-46bf-b22f-a87512f914ba.jpg",
+      "credit": "Sansiri"
+    },
+    {
+      "src": "/images/residences/dcondo/photo-16.webp",
+      "title": "Pool and residences",
+      "category": "Views",
+      "source": "https://www.sansiri.com/uploads/gallery/2018/11/21/7d619d76-9a27-4097-9321-494d0316e22f.jpg",
+      "credit": "Sansiri"
+    },
+    {
+      "src": "/images/residences/dcondo/photo-10.webp",
+      "title": "Garden entrance",
+      "category": "Architecture",
+      "source": "https://www.sansiri.com/uploads/gallery/2018/11/21/8c74a01b-0415-46a9-930d-7545cf3ee39c.jpg",
+      "credit": "Sansiri"
+    }
+  ],
+  "/images/residences/toranomon": [
+    {
+      "src": "/images/residences/toranomon/photo-5.webp",
+      "title": "Toranomon skyline",
+      "category": "Architecture",
+      "source": "https://www.mori.co.jp/_mori_assets/images/assets/3f2dbd9a710d4daaaa8451a27e512959/1ec680d658144bcabc9f98425e89aa41/projects_toranomon_residentialtower_kv___fm_webp___width_1200.jpg",
+      "credit": "Mori Building"
+    },
+    {
+      "src": "/images/residences/toranomon/photo-7.webp",
+      "title": "Living room with a city view",
+      "category": "Rooms",
+      "source": "https://www.mori.co.jp/_mori_assets/images/assets/3f2dbd9a710d4daaaa8451a27e512959/33f44dc967b54573b6ca89e8e0e3f277/projects_toranomon_residentialtower_02___fm_webp___width_1200.JPG",
+      "credit": "Mori Building"
+    },
+    {
+      "src": "/images/residences/toranomon/photo-6.webp",
+      "title": "Indoor pool",
+      "category": "Amenities",
+      "source": "https://www.mori.co.jp/_mori_assets/images/assets/3f2dbd9a710d4daaaa8451a27e512959/b90fe14a087a4f53958c2fde3234de7b/projects_toranomon_residentialtower_01___fm_webp___width_1200.JPG",
+      "credit": "Mori Building"
+    },
+    {
+      "src": "/images/residences/toranomon/photo-14.webp",
+      "title": "Residents lounge",
+      "category": "Amenities",
+      "source": "https://www.mori.co.jp/_mori_assets/images/assets/3f2dbd9a710d4daaaa8451a27e512959/85b7cb7f989a434abdbb4071f5eb16bc/projects_toranomon_residentialtower_08___fm_webp___width_1200.JPG",
+      "credit": "Mori Building"
+    },
+    {
+      "src": "/images/residences/toranomon/photo-11.webp",
+      "title": "Residents dining",
+      "category": "Amenities",
+      "source": "https://www.mori.co.jp/_mori_assets/images/assets/3f2dbd9a710d4daaaa8451a27e512959/2912762a35924b5d8a03781e4094729c/projects_toranomon_residentialtower_05___fm_webp___width_1200.JPG",
+      "credit": "Mori Building"
+    },
+    {
+      "src": "/images/residences/toranomon/photo-9.webp",
+      "title": "Entrance lobby",
+      "category": "Amenities",
+      "source": "https://www.mori.co.jp/_mori_assets/images/assets/3f2dbd9a710d4daaaa8451a27e512959/5a709341fc90445f9e6cd3d3c34f7f2b/projects_toranomon_residentialtower_13___fm_webp___width_1200.jpg",
+      "credit": "Mori Building"
+    },
+    {
+      "src": "/images/residences/toranomon/photo-15.webp",
+      "title": "Art at the reception",
+      "category": "Amenities",
+      "source": "https://www.mori.co.jp/_mori_assets/images/assets/3f2dbd9a710d4daaaa8451a27e512959/50ae8424230644b5bc07f8f2cb57ce5f/projects_toranomon_residentialtower_03___fm_webp___width_1200.jpg",
+      "credit": "Mori Building"
+    },
+    {
+      "src": "/images/residences/toranomon/photo-16.webp",
+      "title": "Lobby art wall",
+      "category": "Amenities",
+      "source": "https://www.mori.co.jp/_mori_assets/images/assets/3f2dbd9a710d4daaaa8451a27e512959/8fa8fa5acd63449ebce392761686ff3d/projects_toranomon_residentialtower_10___fm_webp___width_1200.JPG",
+      "credit": "Mori Building"
+    }
+  ],
+  "/images/residences/acro": [
+    {
+      "src": "/images/residences/acro/photo-3.webp",
+      "title": "Seoul Forest towers",
+      "category": "Architecture",
+      "source": "https://junglim.com/wp-content/uploads/2025/10/2016_acro-seoul-forest_slide-01.jpg",
+      "credit": "JUNGLIM Architecture"
+    },
+    {
+      "src": "/images/residences/acro/photo-7.webp",
+      "title": "Han River and Seoul Forest",
+      "category": "Views",
+      "source": "https://junglim.com/wp-content/uploads/2025/10/2016_acro-seoul-forest_slide-05.jpg",
+      "credit": "JUNGLIM Architecture"
+    },
+    {
+      "src": "/images/residences/acro/photo-8.webp",
+      "title": "Interior with panoramic windows",
+      "category": "Rooms",
+      "source": "https://junglim.com/wp-content/uploads/2025/10/2016_acro-seoul-forest_slide-06.jpg",
+      "credit": "JUNGLIM Architecture"
+    },
+    {
+      "src": "/images/residences/acro/photo-9.webp",
+      "title": "Landscaped terrace",
+      "category": "Amenities",
+      "source": "https://junglim.com/wp-content/uploads/2025/10/2016_acro-seoul-forest_slide-07.jpg",
+      "credit": "JUNGLIM Architecture"
+    },
+    {
+      "src": "/images/residences/acro/photo-11.webp",
+      "title": "Shared interior space",
+      "category": "Amenities",
+      "source": "https://junglim.com/wp-content/uploads/2025/10/2016_acro-seoul-forest_slide-09.jpg",
+      "credit": "JUNGLIM Architecture"
+    },
+    {
+      "src": "/images/residences/acro/photo-13.webp",
+      "title": "Garden courtyard",
+      "category": "Amenities",
+      "source": "https://junglim.com/wp-content/uploads/2025/10/2016_acro-seoul-forest_slide-11.jpg",
+      "credit": "JUNGLIM Architecture"
+    },
+    {
+      "src": "/images/residences/acro/photo-14.webp",
+      "title": "Aerial city view",
+      "category": "Views",
+      "source": "https://junglim.com/wp-content/uploads/2016/01/2016_acro-seoul-forest_slide-12.jpg",
+      "credit": "JUNGLIM Architecture"
+    },
+    {
+      "src": "/images/residences/acro/photo-6.webp",
+      "title": "Cultural spaces",
+      "category": "Architecture",
+      "source": "https://junglim.com/wp-content/uploads/2025/10/2016_acro-seoul-forest_slide-03.jpg",
+      "credit": "JUNGLIM Architecture"
+    }
+  ],
+  "/images/residences/reflections": [
+    {
+      "src": "/images/residences/reflections/photo-0.webp",
+      "title": "Reflections at Keppel Bay",
+      "category": "Architecture",
+      "source": "https://kll-delivery.sitecorecontenthub.cloud/api/public/content/acac925ab1174241a1d3f3231a3152ff?v=0338956a",
+      "credit": "Keppel · Hufton+Crow"
+    },
+    {
+      "src": "/images/residences/reflections/photo-20.webp",
+      "title": "Waterfront and marina",
+      "category": "Views",
+      "source": "https://kll-delivery.sitecorecontenthub.cloud/api/public/content/236fc7ca45944588b19361011d51fac8?v=77ca6ed5",
+      "credit": "Keppel · Hufton+Crow"
+    },
+    {
+      "src": "/images/residences/reflections/photo-21.webp",
+      "title": "Landscaped residences",
+      "category": "Amenities",
+      "source": "https://kll-delivery.sitecorecontenthub.cloud/api/public/content/c83484b8e136481fa19f94a8724db437?v=72b70cfe",
+      "credit": "Keppel · Hufton+Crow"
+    },
+    {
+      "src": "/images/residences/reflections/photo-extra-0.webp",
+      "title": "Bay reflections",
+      "category": "Views",
+      "source": "https://libeskind.com/wp-content/uploads/SDL_Reflections_Singapore_©HuftonCrow_002rs.jpg",
+      "credit": "Studio Libeskind / Hufton+Crow"
+    },
+    {
+      "src": "/images/residences/reflections/photo-extra-3.webp",
+      "title": "Sculptural clubhouse",
+      "category": "Amenities",
+      "source": "https://libeskind.com/wp-content/uploads/SDL_Reflections_Singapore_©HuftonCrow_022.jpg",
+      "credit": "Studio Libeskind / Hufton+Crow"
+    },
+    {
+      "src": "/images/residences/reflections/photo-extra-4.webp",
+      "title": "Swimming pool and clubhouse",
+      "category": "Amenities",
+      "source": "https://libeskind.com/wp-content/uploads/SDL_Reflections_Singapore_©HuftonCrow_036-2280x1431.jpg",
+      "credit": "Studio Libeskind / Hufton+Crow"
+    }
+  ]
+}

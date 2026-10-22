@@ -1,0 +1,331 @@
+/* Keep the selection controls visible while the inventory scrolls. */
+body:not(:has(.earth-page)) .fx-viewer .residence-sidebar {
+  overflow: auto;
+  min-height: 0;
+  min-width: 0;
+  background: #0b1720;
+}
+.fx-viewer .residence-sidebar > :not(.floor-list) {
+  flex-shrink: 0;
+}
+.residence-summary {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 12px;
+  padding: 20px 30px;
+  border-bottom: 1px solid #aac9d51c;
+}
+.residence-summary img {
+  width: 48px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.residence-summary > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.residence-summary span {
+  color: #a5b9c4;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.residence-summary strong {
+  font-size: 16px;
+  font-weight: 550;
+  line-height: 1.35;
+  color: #eef4f5;
+}
+.residence-summary > small {
+  grid-column: 1 / -1;
+  color: #a5b9c4;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.fx-viewer .residence-sidebar .sidebar-top {
+  padding: 10px 16px;
+}
+.residence-sidebar .sidebar-top label {
+  display: block;
+  margin-bottom: 6px;
+  color: #a5b9c4;
+  font-size: 13px;
+}
+.residence-sidebar .sidebar-top select {
+  min-height: 42px;
+  padding: 9px 12px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+.fx-viewer .residence-sidebar .floor-heading {
+  padding: 10px 16px;
+  gap: 10px;
+  border-bottom: 0;
+  background: none;
+}
+.residence-list-heading {
+  display: grid;
+  gap: 5px;
+}
+.residence-list-heading > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.residence-list-heading small {
+  color: #a5b9c4;
+  font-size: 13px;
+}
+.residence-sidebar .text-button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  white-space: nowrap;
+  font-size: 13px;
+  text-decoration: none;
+}
+.residence-view-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 0 18px 12px;
+  padding: 4px;
+  background: #040d13;
+  border: 1px solid #aac9d522;
+  border-radius: 8px;
+}
+.residence-view-switch .btn.light {
+  min-width: 0;
+  min-height: 36px;
+  padding: 8px 5px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #a5b9c4;
+  font-size: 12px;
+  box-shadow: none;
+}
+.residence-view-switch .btn.light[aria-pressed="true"] {
+  background: #253945;
+  color: #f2f7f8;
+  border-color: #b7d9e333;
+}
+.fx-viewer .residence-sidebar .floor-list {
+  padding: 0 12px 12px;
+  min-height: 240px;
+  flex: 1 0 240px;
+  scrollbar-width: auto;
+  scrollbar-color: #8ba8b9 #101e28;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.fx-viewer .residence-sidebar .room-option,
+.fx-viewer .residence-sidebar .floor-option {
+  border: 1px solid #607e8e;
+  border-radius: 8px;
+  background: #182c39;
+  margin-bottom: 8px;
+  padding: 14px;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+body:not(:has(.earth-page)) .fx-viewer .residence-sidebar .room-option:hover,
+body:not(:has(.earth-page)) .fx-viewer .residence-sidebar .floor-option:hover {
+  background: #192d38;
+  border-color: #aac9d566;
+  padding-left: 14px;
+}
+body:not(:has(.earth-page)) .fx-viewer .residence-sidebar .room-option.active {
+  background: #37473e;
+  border-color: #f0d29c;
+  box-shadow: inset 3px 0 #d5ba87;
+}
+.residence-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.residence-sidebar .residence-card-heading strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: #edf3f6;
+}
+.residence-sidebar .room-option .badge {
+  padding: 4px 7px;
+  font-size: 12px;
+  line-height: 1.3;
+  border-radius: 4px;
+}
+.residence-card-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.residence-card-details span {
+  font-size: 13px;
+  color: #b9cbd4;
+  background: #b8d4e00a;
+  border: 1px solid #b8d4e015;
+  border-radius: 4px;
+  padding: 3px 7px;
+}
+.residence-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #a7beca;
+}
+.residence-card-footer > span {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.residence-card-footer small {
+  font-size: 12px;
+  color: #a5b9c4;
+}
+.residence-sidebar .residence-card-footer strong {
+  font-size: 15px;
+  font-weight: 550;
+  color: #f0e3ca;
+}
+.fx-viewer .residence-sidebar .floor-number {
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  min-height: 38px;
+  border-radius: 6px;
+  background: #9dccdf0b;
+  font-size: 19px;
+}
+.fx-viewer .residence-sidebar .floor-option small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+body:not(:has(.earth-page)) .fx-viewer .residence-sidebar .selected-room {
+  padding: 15px 30px;
+  background: #1a303e;
+}
+.residence-sidebar .selected-room .eyebrow {
+  font-size: 11px;
+  margin: 0 0 5px;
+  letter-spacing: 0.1em;
+}
+.fx-viewer .residence-sidebar .selected-room h2 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+.residence-sidebar .selected-room .btn {
+  min-height: 44px;
+  padding: 5px;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.fx-viewer .residence-sidebar .viewer-legend {
+  padding: 12px;
+  font-size: 12px;
+}
+.residence-sidebar :is(button, select, a, .floor-list):focus-visible {
+  outline: 2px solid #d5ba87;
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  body:not(:has(.earth-page)) .fx-viewer .residence-sidebar {
+    min-height: 0;
+    height: auto;
+  }
+  .fx-viewer .residence-sidebar .floor-list {
+    max-height: 400px;
+    min-height: 0;
+  }
+  .residence-view-switch .btn.light {
+    min-height: 42px;
+  }
+}
+
+/* Give inventory priority over decorative chrome, including at browser zoom. */
+@media (min-width: 1001px) {
+  body:not(:has(.earth-page)) .fx-viewer .viewer-main {
+    grid-template-columns: minmax(0, 1fr) 390px;
+  }
+}
+.residence-sidebar .sidebar-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.residence-sidebar .sidebar-top label {
+  margin: 0;
+}
+.residence-sidebar .sidebar-top select {
+  width: 100%;
+}
+.residence-sidebar .residence-card-heading strong,
+.residence-sidebar .selected-room h2 {
+  overflow-wrap: anywhere;
+}
+.residence-sidebar .residence-card-footer > span {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.residence-sidebar .room-option .badge.AVAILABLE {
+  color: #b3f6d9;
+  background: #174837;
+}
+.residence-sidebar .room-option .badge.RESERVED {
+  color: #ffe0a3;
+  background: #574321;
+}
+.residence-sidebar .room-option .badge.SOLD {
+  color: #ffd0d0;
+  background: #592e36;
+}
+.residence-sidebar .residence-selected-label {
+  color: #ffe0a3;
+  font-size: 12px;
+}
+.residence-sidebar .selected-room-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.residence-sidebar .selected-room-actions .btn {
+  height: 100%;
+  margin: 0;
+  line-height: 1.4;
+  gap: 6px;
+}
+.residence-sidebar .selected-room-actions .btn.light {
+  border: 1px solid #829ca9;
+  color: #f1f6f9;
+}
+.residence-sidebar .residence-scroll-hint {
+  margin: 0;
+  padding: 0 16px 8px;
+  color: #b9cbd4;
+  font-size: 12px;
+}
+@media (max-width: 1000px) and (min-width: 701px) {
+  .residence-sidebar .selected-room-actions {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .fx-viewer .residence-sidebar .floor-list {
+    flex: 0 1 auto;
+    min-height: 240px;
+    max-height: 420px;
+  }
+}

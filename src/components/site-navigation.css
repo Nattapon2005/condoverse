@@ -1,0 +1,190 @@
+/* One public navbar contract. The ID isolates it from route theme selectors. */
+:root {
+  --site-navigation-height: 90px;
+}
+#condoverse-navigation.site-header {
+  position: sticky;
+  top: 0;
+  left: auto;
+  right: auto;
+  z-index: 80;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--site-navigation-height);
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 24px;
+  margin: 0;
+  padding: 0 max(4vw, calc((100% - 1440px) / 2 + 58px));
+  background: linear-gradient(#030910e8, #0c1020e6);
+  border: 0;
+  /* border-bottom: 1px solid #ffffff20; */
+  backdrop-filter: blur(16px);
+  box-shadow: none;
+  color: #c9bfdc;
+  font-family: Arial, Helvetica, sans-serif;
+}
+#condoverse-navigation .brand {
+  flex: 0 0 auto;
+  color: #ee75de;
+  font:
+    500 1.05rem/1.4 Arial,
+    Helvetica,
+    sans-serif;
+  letter-spacing: 0.38em;
+  text-decoration: none;
+  text-shadow: none;
+  white-space: nowrap;
+}
+#condoverse-navigation nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: clamp(16px, 2.5vw, 38px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+#condoverse-navigation nav > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0;
+  margin: 0;
+  color: #c9bfdc;
+  border: 0;
+  background: none;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-shadow: none;
+  transition: color 180ms ease;
+}
+#condoverse-navigation nav > a:hover {
+  color: #f797e8;
+  text-shadow: none;
+}
+#condoverse-navigation nav > .site-navigation-owner {
+  order: 0;
+  padding-left: 20px;
+  min-height: 24px;
+  border-left: 1px solid #bfa5e329;
+  color: #e952d4;
+}
+#condoverse-navigation .account-menu-trigger {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  color: #f4f1ff;
+}
+#condoverse-navigation .account-signin {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid #bf9de978;
+  border-radius: 50%;
+}
+#condoverse-navigation :is(a, button):focus-visible {
+  outline: 2px solid #eaa3e2;
+  outline-offset: 4px;
+}
+/* Fixed member navigation uses the same header height on every route. */
+.member-universe {
+  --member-header-height: var(--site-navigation-height);
+}
+@media (max-width: 650px) {
+  :root {
+    --site-navigation-height: 132px;
+  }
+  #condoverse-navigation.site-header {
+    height: var(--site-navigation-height);
+    padding: 16px;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-content: center;
+  }
+  #condoverse-navigation .brand {
+    flex-basis: 100%;
+    font-size: 1rem;
+  }
+  #condoverse-navigation nav {
+    justify-content: flex-start;
+    gap: 14px;
+    font-size: 0.7rem;
+  }
+  #condoverse-navigation nav > .site-navigation-owner {
+    padding-left: 14px;
+  }
+}
+@media (max-width: 360px) {
+  #condoverse-navigation nav {
+    gap: 10px;
+    font-size: 0.65rem;
+  }
+  #condoverse-navigation nav > .site-navigation-owner {
+    padding-left: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #condoverse-navigation nav > a {
+    transition: none;
+  }
+}
+
+/* Earth landing only: blend the navigation into its cinematic black/gold scene. */
+.earth-page > #condoverse-navigation.site-header {
+  background: linear-gradient(
+    180deg,
+    #03090fe8 0%,
+    #03090f80 65%,
+    #03090f00 100%
+  );
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+  color: #d0d5d4;
+}
+.earth-page > #condoverse-navigation .brand {
+  color: #f1eee6;
+  font-weight: 400;
+}
+.earth-page > #condoverse-navigation nav > a {
+  color: #bfc8c9;
+}
+.earth-page > #condoverse-navigation nav > a:hover {
+  color: #ead3a8;
+}
+.earth-page > #condoverse-navigation nav > a[href="/"] {
+  color: #f3e3c6;
+}
+.earth-page > #condoverse-navigation nav > .site-navigation-owner {
+  color: #ddc69e;
+  border-left-color: #ddc69e30;
+}
+.earth-page
+  > #condoverse-navigation
+  :is(.account-menu-trigger, .account-signin) {
+  border-color: #ddc69e60;
+  background: #d9c8a808;
+  color: #e6d9c0;
+  box-shadow: 0 0 0 3px #ddc69e06;
+}
+.earth-page
+  > #condoverse-navigation
+  :is(.account-menu-trigger, .account-signin):hover {
+  border-color: #e7d2ab;
+  background: #ddc69e14;
+}
+.earth-page > #condoverse-navigation :is(a, button):focus-visible {
+  outline-color: #ead3a8;
+}
