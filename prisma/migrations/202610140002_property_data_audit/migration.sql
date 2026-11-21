@@ -22,16 +22,16 @@ ALTER TABLE `Project`
  ADD COLUMN `subdistrictCode` VARCHAR(191) NULL,
  ADD COLUMN `duplicateKey` VARCHAR(64) NULL,
  ADD COLUMN `lastVerifiedAt` DATETIME(3) NULL,
- ADD COLUMN `lastVerifiedBy` VARCHAR(191) NULL,
- ADD UNIQUE INDEX `Project_duplicateKey_key` (`duplicateKey`);
+ ADD COLUMN `lastVerifiedBy` VARCHAR(191) NULL;
+CREATE UNIQUE INDEX `Project_duplicateKey_key` ON `Project` (`duplicateKey`);
 ALTER TABLE `CondoSubmission`
  ADD COLUMN `details` JSON NULL,
  ADD COLUMN `countryCode` VARCHAR(191) NULL,
  ADD COLUMN `provinceCode` VARCHAR(191) NULL,
  ADD COLUMN `districtCode` VARCHAR(191) NULL,
  ADD COLUMN `subdistrictCode` VARCHAR(191) NULL,
- ADD COLUMN `duplicateKey` VARCHAR(64) NULL,
- ADD UNIQUE INDEX `CondoSubmission_duplicateKey_key` (`duplicateKey`);
+ ADD COLUMN `duplicateKey` VARCHAR(64) NULL;
+CREATE UNIQUE INDEX `CondoSubmission_duplicateKey_key` ON `CondoSubmission` (`duplicateKey`);
 ALTER TABLE `Room`
  ADD COLUMN `listingType` VARCHAR(191) NOT NULL DEFAULT 'SALE',
  ADD COLUMN `rentalPrice` DECIMAL(14,2) NULL,

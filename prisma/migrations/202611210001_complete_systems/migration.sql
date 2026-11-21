@@ -9,8 +9,8 @@ ALTER TABLE `Booking`
   ADD COLUMN `paymentStatus` VARCHAR(20) NOT NULL DEFAULT 'UNPAID',
   ADD COLUMN `contractNumber` VARCHAR(64) NULL,
   ADD COLUMN `contractSignerName` VARCHAR(191) NULL,
-  ADD COLUMN `contractSignedAt` DATETIME(3) NULL,
-  ADD UNIQUE INDEX `Booking_contractNumber_key`(`contractNumber`);
+  ADD COLUMN `contractSignedAt` DATETIME(3) NULL;
+CREATE UNIQUE INDEX `Booking_contractNumber_key` ON `Booking`(`contractNumber`);
 
 -- CreateTable PasswordResetToken
 CREATE TABLE `PasswordResetToken` (
