@@ -49,6 +49,9 @@ model User {
   favorites Favorite[]
   recentViews RecentView[]
   ownerSubscriptions OwnerSubscription[]
+  passwordResetTokens PasswordResetToken[]
+  notifications Notification[]
+  payments Payment[]
   condoSubmissions CondoSubmission[] @relation("SubmissionOwner")
   reviewedSubmissions CondoSubmission[] @relation("SubmissionReviewer")
   createdAt DateTime @default(now())
@@ -101,6 +104,8 @@ model Project {
   sequence Json?
   status String @default("ACTIVE")
   published Boolean @default(false)
+  boostedUntil DateTime?
+  viewCount Int @default(0)
   buildings Building[]
   assets Asset[]
   favorites Favorite[]
@@ -237,6 +242,11 @@ model Booking {
   transactionType String @default("SALE")
   phone String
   notes String? @db.Text
+  depositAmount Int?
+  paymentStatus String @default("UNPAID") @db.VarChar(20)
+  contractNumber String? @unique @db.VarChar(64)
+  contractSignerName String?
+  contractSignedAt DateTime?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@index([userId,createdAt])
@@ -348,4 +358,48 @@ model OwnerSubscription {
   updatedAt DateTime @updatedAt
   @@index([userId,status,endsAt])
   @@index([status,createdAt])
+}
+
+model PasswordResetToken {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String @unique @db.VarChar(64)
+  expiresAt DateTime
+  usedAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([userId, expiresAt])
+}
+
+model Notification {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type String @db.VarChar(40)
+  title String
+  message String @db.Text
+  link String?
+  readAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([userId, readAt, createdAt])
+}
+
+model Payment {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  purpose String @db.VarChar(24)
+  referenceId String @db.VarChar(191)
+  provider String @db.VarChar(24)
+  providerRef String? @unique @db.VarChar(191)
+  amount Int
+  currency String @default("THB") @db.VarChar(8)
+  status String @default("PENDING") @db.VarChar(20)
+  receiptNumber String? @unique @db.VarChar(64)
+  metadata Json?
+  paidAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([userId, createdAt])
+  @@index([purpose, referenceId])
 }

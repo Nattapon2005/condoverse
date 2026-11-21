@@ -117,6 +117,8 @@ export type ProjectData = {
   sequence: SequenceData | null;
   availableRoomCount: number;
   roomCount: number;
+  boostedUntil?: string | null;
+  viewCount?: number;
   buildings?: BuildingData[];
   overview?: import("./project-overview").ProjectOverviewData | null;
   published: boolean;

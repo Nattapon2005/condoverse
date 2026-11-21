@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Building2, Check, ChevronDown, Clock3, FileText, Layers3, ShieldCheck, Sparkles } from "lucide-react";
 import { Header, Footer } from "@/components/Header";
 import { currentUser } from "@/lib/auth";
@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { ownerEntitlement } from "@/lib/owner-subscriptions";
 import { OWNER_PRICES } from "@/lib/owner-plans";
 import OwnerPlanAction from "@/components/account/OwnerPlanAction";
+import CheckoutTriggerButton from "@/components/account/CheckoutTriggerButton";
 import styles from "./owner-plans.module.css";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "แพ็กเกจเจ้าของคอนโด" };
@@ -46,7 +47,7 @@ export default async function OwnerPlans() {
         <div className="owner-price-block"><p className="owner-plan-price"><span className="owner-currency">฿</span>{OWNER_PRICES[cycle].toLocaleString()}<small> / {cycle === "MONTHLY" ? "เดือน" : "ปี"}</small></p><span>{cycle === "YEARLY" ? `ประหยัด ${savings.toLocaleString()} บาท เทียบกับรายเดือน 12 เดือน` : "เลือกขอเปิดสิทธิ์เป็นรอบรายเดือน"}</span></div>
         <div className="owner-listing-allowance"><Layers3 size={17} /><strong>10</strong><span>ประกาศ</span>{cycle === "YEARLY" && <small>สิทธิ์ 12 เดือน</small>}</div>
         <ul><li><Check />จัดการได้สูงสุด 10 ประกาศ</li><li><Check />สิทธิ์เริ่มเมื่อแอดมินยืนยัน</li><li><Check />ต่ออายุสะสมจากวันหมดอายุเดิม</li></ul>
-        {user ? <OwnerPlanAction cycle={cycle} disabled={pending} /> : <Link className="btn owner-plan-cta" href="/login?callbackUrl=/owner-plans">เข้าสู่ระบบเพื่อเลือก <ArrowUpRight size={17} /></Link>}
+        {user ? <div style={{ display: "grid", gap: "8px" }}><CheckoutTriggerButton purpose="OWNER_PLAN" cycle={cycle} label={`ชำระเงินเปิดสิทธิ์ทันที (฿${OWNER_PRICES[cycle].toLocaleString()})`} className="btn owner-plan-cta" /><OwnerPlanAction cycle={cycle} disabled={pending} /></div> : <Link className="btn owner-plan-cta" href="/login?callbackUrl=/owner-plans">เข้าสู่ระบบเพื่อเลือก <ArrowUpRight size={17} /></Link>}
         <p className="owner-card-footnote">{pending ? "รอผลคำขอปัจจุบันก่อนเลือกใหม่" : "ส่งคำขอให้ทีมงานตรวจสอบก่อนเปิดสิทธิ์"}</p>
       </article>)}
     </section>

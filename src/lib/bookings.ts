@@ -2,6 +2,7 @@ import { Prisma } from "@prisma/client";
 import { db } from "./db";
 import { AppError } from "./security";
 import { audit, type Actor } from "./audit";
+import { notifyUser } from "./notifications";
 export function canReserve(room: {
   status: string;
   published: boolean;
@@ -25,7 +26,7 @@ export async function createBooking(
   transactionType: "SALE" | "RENT" = "SALE",
 ) {
   try {
-    return await db.$transaction(
+    const created = await db.$transaction(
       async (tx) => {
         await tx.$queryRaw`SELECT id FROM Room WHERE id = ${roomId} FOR UPDATE`;
         const room = await tx.room.findUnique({
@@ -72,10 +73,19 @@ export async function createBooking(
         const customer = await tx.user.findUniqueOrThrow({where:{id:userId},select:{id:true,name:true}});
         await audit(tx, customer, "bookings", booking.id, "CREATE", null, booking);
         await audit(tx, customer, "rooms", room.id, "RESERVE", {status:room.status}, {status:"RESERVED"});
-        return booking;
+        return { booking, roomNumber: room.roomNumber, projectName: room.floor.building.project.name };
       },
       { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
     );
+    await notifyUser({
+      userId,
+      type: "BOOKING_CREATED",
+      title: `ส่งคำขอจองห้อง ${created.roomNumber} สำเร็จ`,
+      message: `ระบบได้รับคำขอจองห้อง ${created.roomNumber} โครงการ ${created.projectName} แล้ว คุณสามารถดูสัญญาและชำระเงินมัดจำได้ในหน้าการจอง`,
+      link: `/bookings/${created.booking.id}/contract`,
+      actionLabel: "ดูใบยืนยันการจอง",
+    });
+    return created.booking;
   } catch (e) {
     if (
       e instanceof Prisma.PrismaClientKnownRequestError &&
@@ -119,6 +129,25 @@ export async function changeBooking(
     });
     await audit(tx, actor || { id:userId, name:userId ? "Customer" : "System" }, "bookings", id, status, booking, result, reason);
     if (status !== "APPROVED") await audit(tx, actor || { id:userId,name:"System" }, "rooms", booking.roomId, "RELEASE", {status:"RESERVED"}, {status:"AVAILABLE"}, reason);
+    return result;
+  }).then(async (result) => {
+    const titles: Record<string, string> = {
+      APPROVED: "คำขอจองห้องได้รับการอนุมัติแล้ว",
+      REJECTED: "คำขอจองห้องไม่ได้รับการอนุมัติ",
+      CANCELLED: "ยกเลิกคำขอจองเรียบร้อยแล้ว",
+    };
+    const messages: Record<string, string> = {
+      APPROVED: `คำขอจองของคุณได้รับการยืนยันแล้ว สามารถตรวจสอบเอกสารสัญญาและดำเนินการต่อได้${reason ? ` (หมายเหตุ: ${reason})` : ""}`,
+      REJECTED: `ขออภัย คำขอจองของคุณไม่ผ่านการอนุมัติ${reason ? ` เหตุผล: ${reason}` : ""}`,
+      CANCELLED: "คำขอจองของคุณถูกยกเลิกแล้ว และคืนสถานะห้องว่างเรียบร้อย",
+    };
+    await notifyUser({
+      userId: result.userId,
+      type: `BOOKING_${status}`,
+      title: titles[status],
+      message: messages[status],
+      link: status === "APPROVED" ? `/bookings/${result.id}/contract` : "/bookings",
+    });
     return result;
   });
 }

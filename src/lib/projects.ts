@@ -38,15 +38,22 @@ export async function getProjects(): Promise<ProjectData[]> {
       },
     },
   });
-  return projects.map((p) => {
-    const rooms = p.buildings.flatMap((b) => b.floors.flatMap((f) => f.rooms));
-    return serialize({
-      ...publicProject(p),
-      buildings: undefined,
-      roomCount: rooms.length,
-      availableRoomCount: rooms.filter((r) => r.status === "AVAILABLE").length,
+  const now = Date.now();
+  return projects
+    .map((p) => {
+      const rooms = p.buildings.flatMap((b) => b.floors.flatMap((f) => f.rooms));
+      return serialize({
+        ...publicProject(p),
+        buildings: undefined,
+        roomCount: rooms.length,
+        availableRoomCount: rooms.filter((r) => r.status === "AVAILABLE").length,
+      });
+    })
+    .sort((a, b) => {
+      const aBoosted = a.boostedUntil && new Date(a.boostedUntil).getTime() > now ? 1 : 0;
+      const bBoosted = b.boostedUntil && new Date(b.boostedUntil).getTime() > now ? 1 : 0;
+      return bBoosted - aBoosted;
     });
-  });
 }
 export async function getProject(slug: string): Promise<ProjectData | null> {
   const p = await db.project.findFirst({

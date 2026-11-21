@@ -11,8 +11,10 @@ import { safeAccountPath } from "@/lib/account-navigation";
 type Values = { name: string; email: string; password: string };
 export default function AuthForm({
   registering = false,
+  googleEnabled = false,
 }: {
   registering?: boolean;
+  googleEnabled?: boolean;
 }) {
   const {
     register,
@@ -143,8 +145,14 @@ export default function AuthForm({
                   {show ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
-              {registering && (
+              {registering ? (
                 <small className="muted">Use at least 10 characters.</small>
+              ) : (
+                <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "6px" }}>
+                  <Link href="/forgot-password" className="muted" style={{ fontSize: "0.85rem", textDecoration: "underline" }}>
+                    ลืมรหัสผ่าน?
+                  </Link>
+                </div>
               )}
             </div>
             {error && (
@@ -161,6 +169,18 @@ export default function AuthForm({
               {isSubmitting ? <LoaderCircle className="auth-spinner" size={18} aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}
             </button>
           </form>
+          {googleEnabled && (
+            <div style={{ marginTop: "14px" }}>
+              <button
+                type="button"
+                className="btn light"
+                style={{ width: "100%", justifyContent: "center" }}
+                onClick={() => signIn("google", { callbackUrl: safeCallback })}
+              >
+                ดำเนินการต่อด้วย Google
+              </button>
+            </div>
+          )}
           <p className="auth-switch">
             {registering ? "Already feel at home?" : "New to CondoVerse?"}{" "}
             <Link

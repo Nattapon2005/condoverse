@@ -4,8 +4,9 @@ import { listingPrice } from "@/lib/format";
 import type { ProjectData } from "@/lib/types";
 import FavoriteButton from "./account/FavoriteButton";
 export default function ProjectCard({ project: p }: { project: ProjectData }) {
+  const isBoosted = Boolean(p.boostedUntil && new Date(p.boostedUntil) > new Date());
   return (
-    <article className="project-card">
+    <article className={`project-card ${isBoosted ? "is-boosted" : ""}`}>
       <div className="project-card-photo">
         <Link href={`/projects/${p.slug}`}>
           <img
@@ -15,7 +16,7 @@ export default function ProjectCard({ project: p }: { project: ProjectData }) {
           />
         </Link>
         <span className="project-photo-tag">
-          Architectural collection
+          {isBoosted ? "★ Featured · แนะนำ" : "Architectural collection"}
         </span>
         <FavoriteButton projectId={p.id} />
       </div>

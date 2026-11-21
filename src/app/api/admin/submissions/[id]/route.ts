@@ -6,6 +6,7 @@ import { AppError, errorResponse, sameOrigin } from "@/lib/security";
 import { propertyIdentity } from "@/lib/property-identity";
 import { projectDetailsSchema } from "@/lib/property-details";
 import { audit } from "@/lib/audit";
+import { notifyUser } from "@/lib/notifications";
 
 type Context = { params: Promise<{ id: string }> };
 const reviewSchema = z.object({
@@ -67,6 +68,15 @@ export async function PATCH(request: Request, { params }: Context) {
       });
       await audit(tx, admin, "submissions", id, "APPROVE", submission, result, reviewNote);
       return result;
+    });
+    await notifyUser({
+      userId: result.ownerId,
+      type: result.status === "APPROVED" ? "SUBMISSION_APPROVED" : "SUBMISSION_REJECTED",
+      title: result.status === "APPROVED" ? `ประกาศ "${result.projectName}" ได้รับการอนุมัติแล้ว` : `ประกาศ "${result.projectName}" ไม่ผ่านการอนุมัติ`,
+      message: result.status === "APPROVED"
+        ? `ทีมงานอนุมัติประกาศของคุณเป็นโครงการฉบับร่างแล้ว${reviewNote ? ` (${reviewNote})` : ""}`
+        : `ประกาศของคุณยังไม่ผ่านการตรวจสอบ${reviewNote ? ` เหตุผล: ${reviewNote}` : ""}`,
+      link: result.status === "APPROVED" ? "/owner-analytics" : "/dashboard/submissions",
     });
     return Response.json({ id: result.id, status: result.status, projectId: result.projectId });
   } catch (error) { return errorResponse(error); }

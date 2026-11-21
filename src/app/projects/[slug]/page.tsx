@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import FutureProject from "@/components/project/FutureProject";
+import ProjectViewTracker from "@/components/project/ProjectViewTracker";
 import { getProject } from "@/lib/projects";
 import "../../residences.css";
 export const dynamic = "force-dynamic";
@@ -32,5 +33,5 @@ export default async function Project({
 }) {
   const p = await getProject((await params).slug);
   if (!p) notFound();
-  return <FutureProject project={p} />;
+  return <><ProjectViewTracker slug={p.slug} /><FutureProject project={p} /></>;
 }

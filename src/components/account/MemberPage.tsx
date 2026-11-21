@@ -10,6 +10,8 @@ import { MemberReveal } from "./MemberMotion";
 import Avatar from "./Avatar";
 import ProfileEditor from "./ProfileEditor";
 import { CancelBooking } from "./AccountActions";
+import CheckoutTriggerButton from "./CheckoutTriggerButton";
+import { bookingDepositAmount } from "@/lib/payments";
 
 const pages = {
   profile: { path: "/profile", kicker: "A LITTLE MORE YOU", title: "Your profile.", accent: "Your own space.", description: "ให้ทุกการค้นพบเริ่มต้นจากคุณ ดูแลโปรไฟล์และข้อมูลติดต่อของคุณได้ที่นี่", icon: UserRound },
@@ -46,7 +48,9 @@ export default async function MemberPage({ section, confirmed }: { section: keyo
       {confirmed && bookings.some(booking => booking.id === confirmed) && <p className="member-notice" role="status">Your reservation request has been received. ทีมงานจะตรวจสอบและติดต่อกลับ</p>}
       <div className="member-bookings">{bookings.map(booking => {
         const project = booking.room.floor.building.project;
-        return <article className="member-booking" key={booking.id}><Link href={`/rooms/${booking.room.id}`}><img src={project.coverImage} alt={project.name} /></Link><div><div className="member-booking-meta"><span><MapPin size={13} /> {project.province}</span><span className={`member-status status-${booking.status.toLowerCase()}`}>{pretty(booking.status)}</span></div><Link href={`/rooms/${booking.room.id}`}><h3>{project.name} · {booking.room.roomNumber}</h3></Link><p>{booking.room.floor.building.name} · {booking.room.floor.name}</p><div className="member-booking-meta"><strong>{money(String(booking.price))}{booking.transactionType === "RENT" ? " / เดือน · เช่า" : " · ซื้อ"}</strong><span>{booking.createdAt.toLocaleDateString("th-TH")}</span></div>{booking.status === "PENDING" && <CancelBooking id={booking.id} />}</div></article>;
+        const deposit = booking.depositAmount || bookingDepositAmount(booking.transactionType);
+        const canPay = booking.paymentStatus !== "PAID" && (booking.status === "PENDING" || booking.status === "APPROVED");
+        return <article className="member-booking" key={booking.id}><Link href={`/rooms/${booking.room.id}`}><img src={project.coverImage} alt={project.name} /></Link><div><div className="member-booking-meta"><span><MapPin size={13} /> {project.province}</span><span className={`member-status status-${booking.status.toLowerCase()}`}>{pretty(booking.status)}</span></div><Link href={`/rooms/${booking.room.id}`}><h3>{project.name} · {booking.room.roomNumber}</h3></Link><p>{booking.room.floor.building.name} · {booking.room.floor.name}</p><div className="member-booking-meta"><strong>{money(String(booking.price))}{booking.transactionType === "RENT" ? " / เดือน · เช่า" : " · ซื้อ"}</strong><span>{booking.paymentStatus === "PAID" ? "ชำระมัดจำแล้ว" : booking.createdAt.toLocaleDateString("th-TH")}</span></div><div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "10px", alignItems: "center" }}><Link href={`/bookings/${booking.id}/contract`} className="btn light" style={{ padding: "8px 14px", fontSize: "0.85rem" }}>ดูสัญญา / พิมพ์ใบจอง</Link>{canPay && <CheckoutTriggerButton purpose="BOOKING_DEPOSIT" referenceId={booking.id} label={`ชำระมัดจำ ฿${deposit.toLocaleString()}`} className="btn" />}{booking.status === "PENDING" && <CancelBooking id={booking.id} />}</div></div></article>;
       })}</div>
       {!bookings.length && <div className="saved-empty"><Bookmark size={36} /><h2>ก้าวแรกสู่ที่พักใหม่ของคุณ</h2><p>เมื่อคุณส่งคำขอจอง สามารถกลับมาติดตามสถานะได้ที่นี่</p><Link href="/explore" className="btn">ค้นหาที่พัก <ArrowUpRight size={16} /></Link></div>}
     </MemberReveal>}

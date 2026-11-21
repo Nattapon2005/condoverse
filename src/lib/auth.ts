@@ -1,10 +1,15 @@
 import { getServerSession, type NextAuthOptions } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import { compare } from "bcryptjs";
+import Google from "next-auth/providers/google";
+import { compare, hash } from "bcryptjs";
+import { randomBytes } from "node:crypto";
 import { z } from "zod";
 import { db } from "./db";
 import { AppError, limit } from "./security";
 import {redirect} from 'next/navigation';
+export function isGoogleOAuthConfigured() {
+  return Boolean(process.env.GOOGLE_CLIENT_ID?.trim() && process.env.GOOGLE_CLIENT_SECRET?.trim());
+}
 export const credentialsSchema = z.object({
   email: z
     .email()
@@ -35,8 +40,37 @@ export const authOptions: NextAuthOptions = {
         return { id: user.id, name: user.name, email: user.email };
       },
     }),
+    ...(isGoogleOAuthConfigured()
+      ? [
+          Google({
+            clientId: process.env.GOOGLE_CLIENT_ID!.trim(),
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET!.trim(),
+          }),
+        ]
+      : []),
   ],
   callbacks: {
+    async signIn({ user, account }) {
+      if (account?.provider === "google") {
+        const email = user.email?.trim().toLowerCase();
+        if (!email) return false;
+        const existing = await db.user.findUnique({ where: { email } });
+        if (!existing) {
+          const created = await db.user.create({
+            data: {
+              email,
+              name: user.name?.trim() || email.split("@")[0] || "CondoVerse Member",
+              passwordHash: await hash(randomBytes(32).toString("hex"), 12),
+              avatar: user.image || null,
+            },
+          });
+          user.id = created.id;
+        } else {
+          user.id = existing.id;
+        }
+      }
+      return true;
+    },
     async jwt({ token, user }) {
       if (user) token.sub = user.id;
       return token;

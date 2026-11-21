@@ -104,6 +104,7 @@ export default function AccountSettings({ user, admin = false, variant = "settin
               <p className="settings-section-label">PROPERTY OWNERS</p>
               <Link href="/list-your-condo" className="settings-owner-cta" onClick={close}><Building2 size={23} /><span><strong>ลงประกาศคอนโดของคุณ</strong><small>ส่งข้อมูลให้ทีมงานตรวจสอบก่อนเผยแพร่</small></span><ArrowUpRight size={18} /></Link>
               <Link href="/dashboard/submissions" className="settings-submissions-link" onClick={close}><ClipboardList size={18} />คำขอลงประกาศของฉัน<ChevronRight size={16} /></Link>
+              <Link href="/owner-analytics" className="settings-submissions-link" onClick={close}><Layers3 size={18} />สถิติผู้เข้าชมและดันประกาศ<ChevronRight size={16} /></Link>
             </section>
             {user.role === "ADMIN" && <nav aria-label="เมนูผู้ดูแลระบบ"><Link href={admin ? "/my-space" : "/admin"} onClick={close}><ShieldCheck size={21} /><span><strong>{admin ? "ไปพื้นที่ผู้ใช้" : "เปิด Admin studio"}</strong><small>{admin ? "โปรไฟล์และรายการส่วนตัว" : "จัดการข้อมูลและอนุมัติคำขอ"}</small></span><ChevronRight size={18} /></Link>
             </nav>

@@ -22,6 +22,7 @@ export default async function ListYourCondo() {
       <Link className="btn" href="/login?callbackUrl=/list-your-condo">เข้าสู่ระบบ</Link>
       <Link className="btn light" href="/register?callbackUrl=/list-your-condo">สมัครสมาชิก</Link></div> : <>
       <Link href="/dashboard/submissions" className="owner-track-link">ติดตามคำขอลงประกาศของฉัน<ArrowUpRight size={17} /></Link>
+      <Link href="/owner-analytics" className="owner-track-link">สถิติผู้เข้าชมและดันประกาศ<ArrowUpRight size={17} /></Link>
       <div className="owner-entry-banner"><Link href="/owner-plans">ดูแพ็กเกจเจ้าของคอนโด / จัดการสิทธิ์ลงประกาศ →</Link><p>Free ลงได้ 1 รายการ • Pro ลงได้ 10 รายการ • ทุกประกาศผ่านการตรวจสอบ</p></div>
       <CondoSubmissionForm />
       <section className="condo-history"><h2>คำขอของคุณ</h2>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AccountMenu from "@/components/account/AccountMenu";
+import NotificationBell from "@/components/account/NotificationBell";
 import type { ProfileUser } from "@/components/account/ProfileEditor";
 
 /** Shared public navigation, including the client-rendered Earth experience. */
@@ -10,6 +11,7 @@ export default function SiteNavigation({ user }: { user?: ProfileUser | null }) 
       <Link href="/">Explore</Link>
       <Link href="/explore">Residences</Link>
       <Link href="/favorites">Saved</Link>
+      {user && <NotificationBell />}
       <AccountMenu user={user} />
       <Link href="/list-your-condo" className="site-navigation-owner">ลงคอนโด</Link>
     </nav>
