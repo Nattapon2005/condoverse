@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, ArrowLeft, Eye, EyeOff, Mail, LockKeyhole, UserRound, LoaderCircle, Building2, Heart, Box } from "lucide-react";
+import { ArrowRight, ArrowLeft, Eye, EyeOff, Mail, LockKeyhole, UserRound, LoaderCircle, Building2, Heart, Box, ShieldCheck, Sparkles } from "lucide-react";
 import "./account.css";
 import "./auth-experience.css";
 import { safeAccountPath } from "@/lib/account-navigation";
@@ -23,11 +23,41 @@ export default function AuthForm({
   } = useForm<Values>();
   const [error, setError] = useState("");
   const [show, setShow] = useState(false);
+  const [demoRole, setDemoRole] = useState<string | null>(null);
   const router = useRouter();
   const q = useSearchParams();
   const callback = q.get("callbackUrl");
   const requested = safeAccountPath(callback);
   const safeCallback = requested ? `/account?next=${encodeURIComponent(requested)}` : "/account";
+
+  async function loginDemo(role: "admin" | "owner" | "buyer") {
+    setError("");
+    setDemoRole(role);
+    try {
+      const demoConfig = {
+        admin: { email: "admin@condoverse.local", target: "/admin" },
+        owner: { email: "owner@condoverse.local", target: "/owner-analytics" },
+        buyer: { email: "resident@condoverse.local", target: "/explore" },
+      }[role];
+
+      const result = await signIn("credentials", {
+        email: demoConfig.email,
+        password: "CondoDemo2026!",
+        redirect: false,
+        callbackUrl: demoConfig.target,
+      });
+
+      if (result?.error) {
+        throw new Error("เข้าสู่ระบบ Demo ไม่สำเร็จ กรุณาลองใหม่อีกครั้ง");
+      }
+
+      router.push(demoConfig.target);
+      router.refresh();
+    } catch (e: any) {
+      setError(e?.message || "เข้าสู่ระบบ Demo ขัดข้อง");
+      setDemoRole(null);
+    }
+  }
   async function submit(values: Values) {
     setError("");
     try {
@@ -160,7 +190,7 @@ export default function AuthForm({
                 {error}
               </div>
             )}
-            <button type="submit" className="btn auth-submit auth-action" disabled={isSubmitting} aria-busy={isSubmitting}>
+            <button type="submit" className="btn auth-submit auth-action" disabled={isSubmitting || Boolean(demoRole)} aria-busy={isSubmitting}>
               {isSubmitting
                 ? "Please wait…"
                 : registering
@@ -169,6 +199,145 @@ export default function AuthForm({
               {isSubmitting ? <LoaderCircle className="auth-spinner" size={18} aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}
             </button>
           </form>
+
+          {!registering && (
+            <div className="demo-access-section" style={{ marginTop: "24px" }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  marginBottom: "14px",
+                  color: "#9cb3c2",
+                  fontSize: "11px",
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                }}
+              >
+                <span style={{ flex: 1, height: "1px", background: "rgba(175, 198, 210, 0.2)" }} />
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", color: "#dfc598", fontWeight: 600 }}>
+                  <Sparkles size={13} /> ทดลองใช้งานด่วน (1-Click Demo)
+                </span>
+                <span style={{ flex: 1, height: "1px", background: "rgba(175, 198, 210, 0.2)" }} />
+              </div>
+
+              <div style={{ display: "grid", gap: "8px" }}>
+                <button
+                  type="button"
+                  className="demo-btn admin"
+                  onClick={() => loginDemo("admin")}
+                  disabled={Boolean(demoRole) || isSubmitting}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    width: "100%",
+                    padding: "10px 14px",
+                    borderRadius: "12px",
+                    border: "1px solid rgba(227, 184, 136, 0.35)",
+                    background: "rgba(227, 184, 136, 0.08)",
+                    color: "#f5dac0",
+                    cursor: "pointer",
+                    textAlign: "left",
+                    transition: "all 0.2s ease",
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                    <ShieldCheck size={20} style={{ color: "#dfc598", flexShrink: 0 }} />
+                    <div>
+                      <div style={{ fontSize: "13px", fontWeight: 600, color: "#fff" }}>
+                        ผู้ดูแลระบบ (Admin Demo)
+                      </div>
+                      <div style={{ fontSize: "11px", color: "#b8c9d4" }}>
+                        เข้าถึง Admin Studio, อนุมัติประกาศ, ดูภาพรวมระบบ
+                      </div>
+                    </div>
+                  </div>
+                  {demoRole === "admin" ? (
+                    <LoaderCircle className="auth-spinner" size={16} />
+                  ) : (
+                    <span style={{ fontSize: "11px", color: "#dfc598", fontWeight: 600 }}>คลิกเดียวเข้าใช้งาน &rarr;</span>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  className="demo-btn owner"
+                  onClick={() => loginDemo("owner")}
+                  disabled={Boolean(demoRole) || isSubmitting}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    width: "100%",
+                    padding: "10px 14px",
+                    borderRadius: "12px",
+                    border: "1px solid rgba(56, 189, 248, 0.3)",
+                    background: "rgba(56, 189, 248, 0.08)",
+                    color: "#7dd3fc",
+                    cursor: "pointer",
+                    textAlign: "left",
+                    transition: "all 0.2s ease",
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                    <Building2 size={20} style={{ color: "#38bdf8", flexShrink: 0 }} />
+                    <div>
+                      <div style={{ fontSize: "13px", fontWeight: 600, color: "#fff" }}>
+                        เจ้าของโครงการ (Property Owner)
+                      </div>
+                      <div style={{ fontSize: "11px", color: "#b8c9d4" }}>
+                        ดูสถิติคนเข้าชม (Analytics), จัดการประกาศ, บูสต์โครงการ
+                      </div>
+                    </div>
+                  </div>
+                  {demoRole === "owner" ? (
+                    <LoaderCircle className="auth-spinner" size={16} />
+                  ) : (
+                    <span style={{ fontSize: "11px", color: "#38bdf8", fontWeight: 600 }}>คลิกเดียวเข้าใช้งาน &rarr;</span>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  className="demo-btn buyer"
+                  onClick={() => loginDemo("buyer")}
+                  disabled={Boolean(demoRole) || isSubmitting}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    width: "100%",
+                    padding: "10px 14px",
+                    borderRadius: "12px",
+                    border: "1px solid rgba(74, 222, 128, 0.3)",
+                    background: "rgba(74, 222, 128, 0.08)",
+                    color: "#86efac",
+                    cursor: "pointer",
+                    textAlign: "left",
+                    transition: "all 0.2s ease",
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                    <UserRound size={20} style={{ color: "#4ade80", flexShrink: 0 }} />
+                    <div>
+                      <div style={{ fontSize: "13px", fontWeight: 600, color: "#fff" }}>
+                        ลูกค้า / ผู้ซื้อ (Buyer Demo)
+                      </div>
+                      <div style={{ fontSize: "11px", color: "#b8c9d4" }}>
+                        สำรวจห้อง 3D, ทดลองจองห้อง, ชำระเงินมัดจำ และเซ็นสัญญา
+                      </div>
+                    </div>
+                  </div>
+                  {demoRole === "buyer" ? (
+                    <LoaderCircle className="auth-spinner" size={16} />
+                  ) : (
+                    <span style={{ fontSize: "11px", color: "#4ade80", fontWeight: 600 }}>คลิกเดียวเข้าใช้งาน &rarr;</span>
+                  )}
+                </button>
+              </div>
+            </div>
+          )}
           {googleEnabled && (
             <div style={{ marginTop: "14px" }}>
               <button

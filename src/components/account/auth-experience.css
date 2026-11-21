@@ -67,3 +67,13 @@ body:not(:has(.earth-page)) .auth-experience .auth-submit { width: 100%; min-hei
   .auth-experience .auth-form { max-width: 460px; padding: 24px 20px; border-radius: 18px; }
   .auth-experience .auth-emblem { width: 44px; height: 44px; margin-bottom: 20px; }
 }
+
+.demo-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+.demo-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
